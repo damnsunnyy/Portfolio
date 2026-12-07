@@ -56,6 +56,10 @@ Open the standalone [Apply Desk live app](https://damnsunnyy.github.io/ApplyDesk
 
 The public portfolio includes [Shubham Meghani’s one-page Data Scientist I resume PDF](assets/Shubham-Meghani-Resume-2026.pdf), with a matching [HTML source](assets/resume-source.html).
 
+## Commit register
+
+The [2026 commit register](assets/commit-register-2026.xlsx) lists commits found in the local Git histories of Portfolio, ApplyDesk, and Stanford Dog Breed Recognition from January 1 through December 7, 2026. It records author and committer names as stored in Git, and notes that some entries may not be pushed to GitHub.
+
 ## Project imagery
 
 The `assets/project-captures/` directory stores compressed interface previews and research figures used by the selected project cards.
