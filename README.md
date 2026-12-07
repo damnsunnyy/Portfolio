@@ -16,7 +16,7 @@ Ten selected projects are grouped by system scope, technical integration, comple
 
 - [ModelBench](https://github.com/damnsunnyy/ModelBench) — leakage-safe local-first tabular ML experiments, cross-validation, and portable reports
 - [Apply Desk](https://github.com/damnsunnyy/ApplyDesk) — role discovery, resume preparation, and application tracking with account-scoped records
-- [Stanford Dog Breed Recognition](https://github.com/damnsunnyy/stanford-dog-breed-recognition) — 120-class EfficientNet-B0 study with a saved checkpoint; 82.26% top-1 accuracy and 81.22% macro F1 on the official held-out test split
+- [Stanford Dog Breed Recognition](https://github.com/damnsunnyy/stanford-dog-breed-recognition) — 120-class EfficientNet-B0 study with a saved checkpoint, single-image top-k prediction CLI, and 82.26% top-1 accuracy / 81.22% macro F1 on the official held-out test split
 - [SANA / Echo](https://github.com/damnsunnyy/Echo) — local voice-assistant prototype joining speech recognition, Ollama, FastAPI, and React/Electron
 
 ### Tier 2 — broad systems and specialist builds
@@ -58,7 +58,7 @@ The public portfolio includes [Shubham Meghani’s one-page Data Scientist I res
 
 ## Commit register
 
-The [2026 commit register](assets/commit-register-2026.xlsx) lists commits found in the local Git histories of Portfolio, ApplyDesk, and Stanford Dog Breed Recognition from January 1 through December 7, 2026. It records author and committer names as stored in Git, and notes that some entries may not be pushed to GitHub.
+The [2026 commit register](assets/commit-register-2026.xlsx) is a December 7 snapshot of local Git history for Portfolio, ApplyDesk, and Stanford Dog Breed Recognition, covering January 1 through December 7, 2026. It records author and committer names as stored in Git; some listed commits may not be pushed to GitHub, so this is not a GitHub contribution export.
 
 ## Project imagery
 
