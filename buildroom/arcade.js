@@ -9,7 +9,9 @@ export function createArcade({ scene, mats, box, cylinder, interactables, focusP
   const cabinetBody = new THREE.MeshStandardMaterial({ color: '#293a34', roughness: 0.48 });
   const cabinetTrim = new THREE.MeshStandardMaterial({ color: '#b69a67', metalness: 0.48, roughness: 0.38 });
   const cabinetAccent = new THREE.MeshStandardMaterial({ color: '#17231f', roughness: 0.34 });
-  box(cabinet, 'arcade-base-plinth', [1.34, 0.24, 0.86], [0, 0.12, 0], cabinetAccent);
+  box(cabinet, 'arcade-base-plinth', [1.42, 0.24, 0.98], [0, 0.12, 0], cabinetAccent);
+  box(cabinet, 'arcade-foot-front', [1.16, 0.17, 0.055], [0, 0.115, 0.505], cabinetTrim);
+  for (const side of [-1, 1]) box(cabinet, 'arcade-foot-cap', [0.12, 0.19, 0.9], [side * 0.65, 0.105, 0], cabinetAccent);
   box(cabinet, 'arcade-body', [1.18, 1.72, 0.72], [0, 0.98, 0], cabinetBody);
   box(cabinet, 'arcade-top', [1.34, 0.2, 0.86], [0, 1.91, -0.02], cabinetAccent);
   // Framed marquee and inset side panels give the cabinet a finished arcade silhouette.
