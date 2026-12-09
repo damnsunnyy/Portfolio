@@ -49,12 +49,12 @@ let rubik;
 let rubikPieces = [];
 
 const mats = {
-  wall: new THREE.MeshStandardMaterial({ color: '#777f75', roughness: 0.94 }),
-  wallSide: new THREE.MeshStandardMaterial({ color: '#303b38', roughness: 0.92 }),
-  floor: new THREE.MeshStandardMaterial({ color: '#292d2a', roughness: 0.76 }),
-  wood: new THREE.MeshStandardMaterial({ color: '#49352a', roughness: 0.55 }),
-  woodTop: new THREE.MeshStandardMaterial({ color: '#79583d', roughness: 0.42 }),
-  dark: new THREE.MeshStandardMaterial({ color: '#17211e', roughness: 0.38, metalness: 0.12 }),
+  wall: new THREE.MeshStandardMaterial({ color: '#354640', roughness: 0.9 }),
+  wallSide: new THREE.MeshStandardMaterial({ color: '#182925', roughness: 0.88 }),
+  floor: new THREE.MeshStandardMaterial({ color: '#111a18', roughness: 0.34, metalness: 0.18 }),
+  wood: new THREE.MeshStandardMaterial({ color: '#33251f', roughness: 0.46 }),
+  woodTop: new THREE.MeshStandardMaterial({ color: '#8b4f31', roughness: 0.34, metalness: 0.08 }),
+  dark: new THREE.MeshStandardMaterial({ color: '#101b19', roughness: 0.3, metalness: 0.24 }),
   black: new THREE.MeshStandardMaterial({ color: '#080d0c', roughness: 0.24, metalness: 0.18 }),
   metal: new THREE.MeshStandardMaterial({ color: '#89958e', metalness: 0.78, roughness: 0.22 }),
   green: new THREE.MeshStandardMaterial({ color: '#425e4b', roughness: 0.68 }),
@@ -105,6 +105,31 @@ function buildRoom() {
   ceiling.rotation.x = Math.PI / 2;
   ceiling.position.y = 7;
   scene.add(ceiling);
+
+
+  // Architectural LED channels frame the room in teal, with warm shelf accents.
+  const neonTeal = new THREE.MeshStandardMaterial({
+    name: 'neon-teal-strip', color: '#72fff0', emissive: '#12d9c6',
+    emissiveIntensity: 2.1, metalness: 0.18, roughness: 0.24,
+  });
+  const neonAmber = new THREE.MeshStandardMaterial({
+    name: 'neon-amber-strip', color: '#ffd09a', emissive: '#ff8b3d',
+    emissiveIntensity: 1.65, metalness: 0.12, roughness: 0.28,
+  });
+  for (const x of [-6.34, 6.34]) {
+    for (const z of [-4.62, 4.45]) {
+      box(scene, 'neon-wall-edge', [0.055, 5.55, 0.045], [x, 2.85, z], neonTeal, { castShadow: false, receiveShadow: false });
+    }
+  }
+  box(scene, 'neon-shelf-amber', [2.85, 0.025, 0.035], [2.1, 3.235, -4.25], neonAmber, { castShadow: false, receiveShadow: false });
+  const leftNeonFill = new THREE.PointLight(0x12e6d0, 9, 7, 2);
+  leftNeonFill.name = 'neon-fill-left';
+  leftNeonFill.position.set(-5.75, 2.9, -1.5);
+  scene.add(leftNeonFill);
+  const rightNeonFill = new THREE.PointLight(0x12e6d0, 8, 7, 2);
+  rightNeonFill.name = 'neon-fill-right';
+  rightNeonFill.position.set(5.75, 2.8, -1.2);
+  scene.add(rightNeonFill);
 
   // A framed window and soft daylight anchor the desk against the back wall.
   box(scene, 'window-frame', [2.6, 1.88, 0.13], [-4.35, 3.85, -4.88], mats.wood);
@@ -210,6 +235,13 @@ function buildFurniture() {
     for (const z of [-0.58, 0.58]) box(desk, 'desk-leg', [0.12, 1.02, 0.12], [x, 0.5, z], mats.dark);
   }
   box(desk, 'desk-front-drawer', [1.4, 0.3, 0.08], [0.25, 0.82, 0.8], mats.wood);
+
+  const deskNeon = new THREE.MeshStandardMaterial({
+    name: 'neon-desk-strip', color: '#b9fff0', emissive: '#0ee4cf',
+    emissiveIntensity: 1.8, metalness: 0.1, roughness: 0.25,
+  });
+  box(desk, 'neon-desk-edge', [5.9, 0.025, 0.025], [0, 0.18, 0.79], deskNeon, { castShadow: false, receiveShadow: false });
+
   box(desk, 'drawer-pull', [0.36, 0.025, 0.025], [0.25, 0.82, 0.855], mats.metal);
   scene.add(desk);
 
