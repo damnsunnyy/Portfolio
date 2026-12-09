@@ -163,6 +163,13 @@ function setupEvents() {
     if (event.key.toLowerCase() === 'r' && !event.target.closest('input,textarea,button,a')) resetCamera();
   });
   $('#reset-camera').addEventListener('click', resetCamera);
+  const soundToggle = $('#sound-toggle');
+  soundToggle?.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    soundToggle.textContent = soundEnabled ? 'SOUND ON' : 'SOUND OFF';
+    soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+    if (soundEnabled) startAmbience(); else stopAmbience();
+  });
   document.querySelectorAll('[data-focus]').forEach((button) => button.addEventListener('click', () => focus(button.dataset.focus)));
 
 }
