@@ -257,10 +257,10 @@ function buildFurniture() {
 function createYouTubeMiniScreen() {
   const albums = [
     { key: 'more-life', name: 'MORE LIFE', tracks: [{ id: 'LDN_CuuUl2I', name: 'PASSIONFRUIT' }] },
-    { key: 'iceman', name: 'ICEMAN', tracks: [{ id: 'uxNuuys19XE', name: 'MAKE THEM CRY' }] },
+    { key: 'iceman', name: 'ICEMAN', tracks: [\n      { id: 'uxNuuys19XE', name: 'MAKE THEM CRY' },\n      { id: 'spjUd9KtIbo', name: 'DUST' },\n    ] },
     { key: 'habibti', name: 'HABIBTI / FOMO', tracks: [
       { id: 'eTRERWG3oNk', name: 'CLASSIC PT2' },
-      { id: 'vBk30V8AukM', name: 'SOLAR ECLIPSE' },
+      { id: 'vBk30V8AukM', name: 'SOLAR ECLIPSE' },\n      { id: 'AzUzdpHSUTo', name: 'COLD SHOULDER' },
     ] },
   ];
   const root = document.createElement('section');
