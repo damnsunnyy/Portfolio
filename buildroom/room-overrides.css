@@ -312,3 +312,8 @@
   .scene-title {top:88px;}
   .room-nav {bottom:10px;}
 }
+
+
+/* Keep the floating intro out of the way when a monitor is opened. */
+.scene-title { transition: opacity .28s ease, transform .28s ease, visibility .28s ease; }
+.scene-title.is-dismissed { opacity: 0; visibility: hidden; transform: translateY(-10px); }
