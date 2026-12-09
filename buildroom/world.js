@@ -256,7 +256,7 @@ function buildFurniture() {
 
 function createYouTubeMiniScreen() {
   const albums = [
-    { key: 'more-life', name: 'MORE LIFE', tracks: [{ id: 'LDN_CuuUl2I', name: 'PASSIONFRUIT' }] },
+    { key: 'more-life', name: 'MORE LIFE', tracks: [\n      { list: 'OLAK5uy_m6m5tNMzZKfMWV61Sx8X-HmlW1La4M7qM', name: 'ALBUM PLAYLIST' },\n      { id: 'LDN_CuuUl2I', name: 'PASSIONFRUIT' },\n    ] },
     { key: 'iceman', name: 'ICEMAN', tracks: [\n      { id: 'uxNuuys19XE', name: 'MAKE THEM CRY' },\n      { id: 'spjUd9KtIbo', name: 'DUST' },\n    ] },
     { key: 'habibti', name: 'HABIBTI / FOMO', tracks: [
       { id: 'eTRERWG3oNk', name: 'CLASSIC PT2' },
@@ -285,13 +285,13 @@ function createYouTubeMiniScreen() {
     });
     const frame = document.createElement('iframe');
     frame.title = `Drake - ${track.name}`;
-    frame.src = `https://www.youtube.com/embed/${track.id}?playsinline=1&rel=0&modestbranding=1`;
+    frame.src = track.list\n      ? `https://www.youtube.com/embed/videoseries?list=${track.list}&playsinline=1&rel=0&modestbranding=1`\n      : `https://www.youtube.com/embed/${track.id}?playsinline=1&rel=0&modestbranding=1`;
     frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     frame.allowFullscreen = true;
     frame.loading = 'lazy';
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     player.replaceChildren(frame);
-    root.querySelector('.youtube-mini-foot a').href = `https://www.youtube.com/watch?v=${track.id}`;
+    root.querySelector('.youtube-mini-foot a').href = track.list\n      ? `https://www.youtube.com/playlist?list=${track.list}`\n      : `https://www.youtube.com/watch?v=${track.id}`;
     root.querySelector('.youtube-mini-foot a').textContent = 'OPEN VIDEO ↗';
   };
   const renderTracks = () => {
