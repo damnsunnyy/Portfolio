@@ -103,9 +103,11 @@ function setupRenderers() {
 
   const viewHeight = innerWidth < 700 ? 12.8 : 10.6;
   camera = new THREE.OrthographicCamera(-viewHeight * innerWidth / innerHeight / 2, viewHeight * innerWidth / innerHeight / 2, viewHeight / 2, -viewHeight / 2, 0.1, 100);
-  // Orthographic, elevated three-quarter framing gives the studio a Blender-style miniature / isometric feel.
-  // Keep the camera near the open front rather than outside either side wall, so the room's interior remains visible.
-  camera.position.set(innerWidth < 700 ? 7.0 : 7.6, innerWidth < 700 ? 13.0 : 13.4, innerWidth < 700 ? 19.5 : 18.5);
+  // Centered front-right three-quarter view: lower the elevation so the room reads as a room,
+  // not a top-down floor plan. A modest orthographic zoom brings the whole set 15% closer.
+  camera.position.set(innerWidth < 700 ? 4.2 : 5.2, innerWidth < 700 ? 10.0 : 10.5, innerWidth < 700 ? 22.8 : 21.8);
+  camera.zoom = 1.15;
+  camera.updateProjectionMatrix();
 }
 
 function setupLighting() {
