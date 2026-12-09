@@ -62,8 +62,17 @@ const mats = {
   plant: new THREE.MeshStandardMaterial({ color: '#3d7452', roughness: 0.78 }),
 };
 
+const boxGeometryCache = new Map();
+const cylinderGeometryCache = new Map();
+
 function box(parent, name, size, position, material, options = {}) {
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
+  const geometryKey = size.join('|');
+  let geometry = boxGeometryCache.get(geometryKey);
+  if (!geometry) {
+    geometry = new THREE.BoxGeometry(...size);
+    boxGeometryCache.set(geometryKey, geometry);
+  }
+  const mesh = new THREE.Mesh(geometry, material);
   mesh.name = name;
   mesh.position.set(...position);
   mesh.castShadow = options.castShadow !== false;
@@ -73,7 +82,13 @@ function box(parent, name, size, position, material, options = {}) {
 }
 
 function cylinder(parent, name, radiusTop, radiusBottom, height, position, material, segments = 16) {
-  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radiusTop, radiusBottom, height, segments), material);
+  const geometryKey = [radiusTop, radiusBottom, height, segments].join('|');
+  let geometry = cylinderGeometryCache.get(geometryKey);
+  if (!geometry) {
+    geometry = new THREE.CylinderGeometry(radiusTop, radiusBottom, height, segments);
+    cylinderGeometryCache.set(geometryKey, geometry);
+  }
+  const mesh = new THREE.Mesh(geometry, material);
   mesh.name = name;
   mesh.position.set(...position);
   mesh.castShadow = true;
@@ -172,30 +187,40 @@ function makePinboard(x, y) {
 }
 
 function makeCarpet() {
-  const carpet = new THREE.Group();
+  // One textured surface replaces 32 individually compiled shell shaders.
+  // The woven canvas keeps the warm carpet detail without a shader-per-layer startup cost.
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 384;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#765747';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  let seed = 9173;
+  const random = () => {
+    seed = (seed * 16807) % 2147483647;
+    return (seed - 1) / 2147483646;
+  };
+  for (let i = 0; i < 2600; i += 1) {
+    const x = random() * canvas.width;
+    const y = random() * canvas.height;
+    const length = 2 + random() * 11;
+    const light = random() > 0.52;
+    ctx.strokeStyle = light ? 'rgba(222,188,157,0.12)' : 'rgba(35,23,18,0.13)';
+    ctx.lineWidth = 0.5 + random() * 1.2;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + length, y + (random() - 0.5) * 2);
+    ctx.stroke();
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 2;
+  const material = new THREE.MeshStandardMaterial({ map: texture, color: '#ffffff', roughness: 0.98 });
+  const carpet = new THREE.Mesh(new THREE.PlaneGeometry(3.45, 2.35), material);
+  carpet.name = 'woven-carpet';
   carpet.position.set(-1.45, 0.035, 1.45);
   carpet.rotation.x = -Math.PI / 2;
-  const count = 32;
-  const geometry = new THREE.PlaneGeometry(3.45, 2.35, 1, 1);
-  for (let i = 0; i < count; i += 1) {
-    const material = new THREE.ShaderMaterial({
-      vertexShader: carpetVertex,
-      fragmentShader: carpetFragment,
-      side: THREE.DoubleSide,
-      uniforms: {
-        uColor: { value: new THREE.Color('#976d58') },
-        uShellCount: { value: count },
-        uShellIndex: { value: i },
-        uShellLength: { value: 0.045 },
-        uDensity: { value: 92 },
-        uThickness: { value: 1.65 },
-      },
-    });
-    const shell = new THREE.Mesh(geometry, material);
-    shell.position.z = i * 0.0007;
-    shell.castShadow = i === count - 1;
-    carpet.add(shell);
-  }
+  carpet.receiveShadow = true;
   scene.add(carpet);
 }
 
@@ -214,7 +239,7 @@ function buildFurniture() {
   const screenContext = { scene, box, mats, interactables, focusPoints, addCSSScreen };
   createMonitor(screenContext, -1.35, 'leftScreen', 'ABOUT / SYSTEM');
   createMonitor(screenContext, 1.0, 'rightScreen', 'PROJECTS / INDEX');
-  buildSpotifyMiniDisplay(desk);
+  buildYouTubeMiniDisplay(desk);
   buildKeyboard(desk, 0.15, 1.29, 0.34);
   buildMouse(1.18, 1.28, -1.37);
   buildSpeaker(-2.55, 1.39, -2.03);
@@ -229,51 +254,88 @@ function buildFurniture() {
   buildRubiksCube();
 }
 
-function createSpotifyMiniScreen() {
+function createYouTubeMiniScreen() {
   const albums = [
-    { id: '0OAv7DCME2AV4q1KPO95HY', name: 'ICEMAN' },
-    { id: '4gvyJRNQPBb1kOWqwZjUYI', name: 'HABIBTI / FOMO' },
-    { id: '1lXY618HWkwYKJWBRYR4MK', name: 'MORE LIFE' },
+    { key: 'more-life', name: 'MORE LIFE', tracks: [{ id: 'LDN_CuuUl2I', name: 'PASSIONFRUIT' }] },
+    { key: 'iceman', name: 'ICEMAN', tracks: [{ id: 'uxNuuys19XE', name: 'MAKE THEM CRY' }] },
+    { key: 'habibti', name: 'HABIBTI / FOMO', tracks: [
+      { id: 'eTRERWG3oNk', name: 'CLASSIC PT2' },
+      { id: 'vBk30V8AukM', name: 'SOLAR ECLIPSE' },
+    ] },
   ];
   const root = document.createElement('section');
-  root.className = 'spotify-mini-screen';
-  root.setAttribute('aria-label', 'Spotify mini player');
+  root.className = 'youtube-mini-screen';
+  root.setAttribute('aria-label', 'Drake YouTube desk player');
   root.innerHTML = `
-    <header class="spotify-mini-head"><span class="spotify-mini-brand"><i></i> SPOTIFY</span><span>DESK PLAYER</span></header>
-    <nav class="spotify-mini-albums" aria-label="Choose album">
-      ${albums.map((album, index) => `<button type="button" data-album="${album.id}" class="${index === 0 ? 'selected' : ''}" aria-pressed="${index === 0}">${album.name}</button>`).join('')}
+    <header class="youtube-mini-head"><span class="youtube-mini-brand"><i></i> YOUTUBE</span><span>DRAKE / DESK PLAYER</span></header>
+    <nav class="youtube-mini-albums" aria-label="Choose Drake album">
+      ${albums.map((album, index) => `<button type="button" data-album="${album.key}" class="${index === 0 ? 'selected' : ''}" aria-pressed="${index === 0}">${album.name}</button>`).join('')}
     </nav>
-    <iframe title="Spotify album player" src="https://open.spotify.com/embed/album/0OAv7DCME2AV4q1KPO95HY?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="eager"></iframe>
-    <footer class="spotify-mini-foot"><span>LISTEN ON SPOTIFY</span><a href="https://open.spotify.com/album/0OAv7DCME2AV4q1KPO95HY" target="_blank" rel="noopener noreferrer">FULL PLAYER ↗</a></footer>`;
-  root.addEventListener('pointerdown', event => event.stopPropagation());
-  root.addEventListener('wheel', event => event.stopPropagation());
-  root.addEventListener('click', event => {
+    <nav class="youtube-mini-tracks" aria-label="Choose track"></nav>
+    <div class="youtube-mini-player" aria-live="polite"><div class="youtube-mini-placeholder"><b>SELECT A TRACK</b><span>Official Drake uploads · Full videos</span></div></div>
+    <footer class="youtube-mini-foot"><span>YOUTUBE · FREE</span><a href="https://www.youtube.com/results?search_query=Drake+More+Life+official+album" target="_blank" rel="noopener noreferrer">FIND MORE ↗</a></footer>`;
+  let activeAlbum = albums[0];
+  const player = root.querySelector('.youtube-mini-player');
+  const trackNav = root.querySelector('.youtube-mini-tracks');
+  const loadTrack = (track, button) => {
+    trackNav.querySelectorAll('button').forEach(item => {
+      const selected = item === button;
+      item.classList.toggle('selected', selected);
+      item.setAttribute('aria-pressed', String(selected));
+    });
+    const frame = document.createElement('iframe');
+    frame.title = `Drake - ${track.name}`;
+    frame.src = `https://www.youtube.com/embed/${track.id}?playsinline=1&rel=0&modestbranding=1`;
+    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.allowFullscreen = true;
+    frame.loading = 'lazy';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    player.replaceChildren(frame);
+    root.querySelector('.youtube-mini-foot a').href = `https://www.youtube.com/watch?v=${track.id}`;
+    root.querySelector('.youtube-mini-foot a').textContent = 'OPEN VIDEO ↗';
+  };
+  const renderTracks = () => {
+    trackNav.replaceChildren();
+    activeAlbum.tracks.forEach((track, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = track.name;
+      button.setAttribute('aria-pressed', 'false');
+      button.addEventListener('click', () => loadTrack(track, button));
+      trackNav.append(button);
+    });
+    player.innerHTML = '<div class="youtube-mini-placeholder"><b>SELECT A TRACK</b><span>Tap a track to start playback</span></div>';
+    root.querySelector('.youtube-mini-foot a').href = `https://www.youtube.com/results?search_query=${encodeURIComponent('Drake ' + activeAlbum.name + ' official')}`;
+    root.querySelector('.youtube-mini-foot a').textContent = 'FIND MORE ↗';
+  };
+  root.querySelector('.youtube-mini-albums').addEventListener('click', event => {
     const button = event.target.closest('[data-album]');
     if (!button) return;
-    const album = albums.find(item => item.id === button.dataset.album);
-    if (!album) return;
+    activeAlbum = albums.find(album => album.key === button.dataset.album) || albums[0];
     root.querySelectorAll('[data-album]').forEach(item => {
       const selected = item === button;
       item.classList.toggle('selected', selected);
       item.setAttribute('aria-pressed', String(selected));
     });
-    root.querySelector('iframe').src = `https://open.spotify.com/embed/album/${album.id}?utm_source=generator&theme=0`;
-    root.querySelector('.spotify-mini-foot a').href = `https://open.spotify.com/album/${album.id}`;
+    renderTracks();
   });
+  root.addEventListener('pointerdown', event => event.stopPropagation());
+  root.addEventListener('wheel', event => event.stopPropagation());
+  renderTracks();
   return root;
 }
 
-function buildSpotifyMiniDisplay(parent) {
-  // A small, third display physically placed on the right side of the desk.
+function buildYouTubeMiniDisplay(parent) {
+  // A small third display physically mounted on the right side of the desk.
   const display = new THREE.Group();
   display.position.set(2.05, 0, 0.345);
-  box(display, 'spotify-mini-display-shell', [1.04, 0.82, 0.09], [0, 1.78, 0], mats.dark);
-  box(display, 'spotify-mini-display-bezel', [0.99, 0.77, 0.025], [0, 1.78, 0.052], mats.black);
-  box(display, 'spotify-mini-display-stand', [0.13, 0.27, 0.13], [0, 1.305, -0.005], mats.metal);
-  box(display, 'spotify-mini-display-base', [0.43, 0.045, 0.25], [0, 1.25, 0.025], mats.metal);
+  box(display, 'youtube-mini-display-shell', [1.04, 0.95, 0.09], [0, 1.78, 0], mats.dark);
+  box(display, 'youtube-mini-display-bezel', [0.99, 0.90, 0.025], [0, 1.78, 0.052], mats.black);
+  box(display, 'youtube-mini-display-stand', [0.13, 0.27, 0.13], [0, 1.305, -0.005], mats.metal);
+  box(display, 'youtube-mini-display-base', [0.43, 0.045, 0.25], [0, 1.25, 0.025], mats.metal);
   parent.add(display);
-  const screen = createSpotifyMiniScreen();
-  addCSSScreen(screen, [2.30, 1.78, -1.35], [0.96 / 320, 0.75 / 245, 1]);
+  const screen = createYouTubeMiniScreen();
+  addCSSScreen(screen, [2.30, 1.78, -1.35], [0.96 / 320, 0.87 / 290, 1]);
 }
 
 function buildKeyboard(parent, x, y, z) {
