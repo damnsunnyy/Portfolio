@@ -430,3 +430,55 @@
   .room-nav,.top-actions button { transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
   .room-nav:hover { box-shadow: 0 22px 65px #0009, inset 0 1px #ffffff16; }
 }
+
+
+/* Compact floating Sound Deck — matching the warm, cinematic studio UI. */
+#deck-toggle { cursor:pointer; }
+.sound-deck[hidden] { display:none !important; }
+.sound-deck {
+  position:fixed; z-index:30; top:88px; right:clamp(16px,4vw,58px);
+  width:min(370px,calc(100vw - 28px)); padding:21px;
+  color:#eee9dc; background:linear-gradient(150deg,#1b2823f5,#101917f7 72%);
+  border:1px solid #d5bd875e; border-radius:13px;
+  box-shadow:0 28px 90px #000b,inset 0 1px #ffffff13;
+  backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
+  font-family:'DM Sans',Arial,sans-serif;
+}
+.deck-head {display:flex;align-items:flex-start;justify-content:space-between}
+.deck-kicker,.deck-links-title,.deck-controls label {
+  color:#a7cfc5;font:500 8px 'DM Mono',monospace;letter-spacing:.16em
+}
+.deck-head h2 {margin:5px 0 0;color:#f2eddf;font:500 25px 'DM Sans',sans-serif;letter-spacing:-.045em}
+.deck-head>button {width:30px;height:30px;border:1px solid #d5bd8745;border-radius:50%;background:#ffffff08;color:#eadfc7;font-size:19px;cursor:pointer}
+.deck-subtitle {margin:8px 0 15px;color:#aeb9b1;font-size:11px}
+.deck-status {display:flex;align-items:center;gap:8px;margin-bottom:11px;color:#aeb9b1;font:8px 'DM Mono',monospace;letter-spacing:.1em}
+.deck-status i {width:6px;height:6px;border-radius:50%;background:#6f7b70}
+.deck-status i.is-live {background:#c7ed9b;box-shadow:0 0 12px #c7ed9b;animation:deck-pulse 1.8s infinite}
+@keyframes deck-pulse {50%{opacity:.45;box-shadow:0 0 3px #c7ed9b}}
+.deck-presets {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.deck-presets button {min-width:0;min-height:76px;padding:9px 8px;text-align:left;border:1px solid #b8cbb51f;border-radius:7px;background:#ffffff06;color:#eee9dc;cursor:pointer;transition:.2s}
+.deck-presets button b {display:block;margin-bottom:8px;color:#a7cfc5;font:8px 'DM Mono',monospace}
+.deck-presets button span {display:block;font:600 9px 'DM Sans',sans-serif;letter-spacing:.04em}
+.deck-presets button small {display:block;margin-top:5px;color:#9eaaa1;font-size:8px}
+.deck-presets button:hover,.deck-presets button.selected {border-color:#d5bd8799;background:linear-gradient(145deg,#d5bd8720,#a7cfc50b)}
+.deck-presets button.selected b {color:#e3ca91}
+.deck-controls {display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-top:15px}
+.deck-play {min-height:39px;padding:0 13px;border:1px solid #d5bd8790;border-radius:5px;background:#c5ae7b;color:#17201a;font:600 9px 'DM Mono',monospace;letter-spacing:.06em;cursor:pointer}
+.deck-play:hover {background:#e0ca98}
+.deck-play span {margin-right:6px}
+.deck-controls label {display:flex;gap:8px;align-items:center}
+.deck-controls output {color:#eee9dc}
+.deck-controls input {grid-column:1/-1;width:100%;accent-color:#d5bd87;cursor:pointer}
+.deck-divider {height:1px;margin:15px 0;background:#d5bd8726}
+.deck-links-title {display:flex;justify-content:space-between;margin-bottom:8px}
+.deck-links {display:grid;gap:6px}
+.deck-links a {display:flex;justify-content:space-between;gap:8px;padding:9px 10px;border:1px solid #c4d2c21c;border-radius:5px;color:#eee9dc;text-decoration:none;background:#ffffff05}
+.deck-links a:hover {border-color:#d5bd8770;background:#d5bd8710}
+.deck-links a span {font:600 9px 'DM Sans',sans-serif;letter-spacing:.08em}
+.deck-links a small {color:#9eaaa1;font-size:9px}
+.deck-footnote {margin:11px 0 0;color:#7f8d83;font-size:8px;line-height:1.5}
+@media(max-width:600px) {
+  .sound-deck {top:72px;right:12px;padding:16px}
+  .deck-presets button {min-height:70px;padding:7px 6px}
+  .deck-links a {align-items:flex-start;flex-direction:column;gap:3px}
+}
