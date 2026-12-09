@@ -43,7 +43,6 @@ try {
   const world = buildWorld({ scene, interactables, focusPoints, addCSSScreen });
   ({ mats, box, cylinder, chair, steamUniform, rubik, rubikPieces } = world);
   createArcade({ scene, mats, box, cylinder, interactables, focusPoints, addCSSScreen });
-  buildDirectory();
   setupControls();
   setupEvents();
   loadingStatus.textContent = 'Finishing the room…';
@@ -110,10 +109,6 @@ function addCSSScreen(element, position, scale, rotation = [0, 0, 0]) {
   object.rotation.set(...rotation);
   object.scale.set(...scale);
   scene.add(object);
-}
-
-function buildDirectory() {
-  $('#project-directory').innerHTML = projects.map((project, index) => `<a class="directory-link" href="${project.repo}" target="_blank" rel="noreferrer"><small>${String(index + 1).padStart(2, '0')} / ${escapeHTML(project.area)}</small><b>${escapeHTML(project.name)}</b><span>${escapeHTML(project.description)}</span><i>↗</i></a>`).join('');
 }
 
 function setupControls() {
