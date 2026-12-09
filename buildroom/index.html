@@ -46,11 +46,19 @@
     <div class="vignette" aria-hidden="true"></div>
     <header class="hud-top">
       <a class="brand" href="../" aria-label="Shubham Meghani portfolio home"><span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 48 48" focusable="false">
-          <path class="mark-frame" d="M24 2.8 43.5 14v20L24 45.2 4.5 34V14Z"/>
-          <path class="mark-cut" d="m31.7 13.2-13.1 0-4.4 5.1 4.1 5.1 11.8 0 4.1 5.1-4.5 6.2H16.1"/>
-          <path class="mark-m" d="M15.4 34.7V20.1l8.4 8.2 8.8-8.2v14.6"/>
-          <circle cx="36.8" cy="11.4" r="2.1"/>
+        <svg viewBox="0 0 64 64" focusable="false" aria-hidden="true">
+          <defs>
+            <linearGradient id="sm-metal" x1="8" y1="5" x2="54" y2="59" gradientUnits="userSpaceOnUse"><stop stop-color="#E5FFF0"/><stop offset=".28" stop-color="#8DEBC7"/><stop offset=".62" stop-color="#55B9C5"/><stop offset="1" stop-color="#9AD875"/></linearGradient>
+            <linearGradient id="sm-edge" x1="10" y1="4" x2="55" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#F4FFF8"/><stop offset=".5" stop-color="#4E9E9A"/><stop offset="1" stop-color="#254D4A"/></linearGradient>
+            <filter id="sm-shadow" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="blur"/><feOffset dy="3" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".65"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <path d="M32 3.5 55.5 17v30L32 60.5 8.5 47V17Z" fill="#102B31" fill-opacity=".28" stroke="url(#sm-edge)" stroke-width="2.1" filter="url(#sm-shadow)"/>
+          <path d="M32 7.5 51.8 19v25.8L32 56.2 12.2 44.8V19Z" fill="#16363A" fill-opacity=".26" stroke="#C4F6D8" stroke-opacity=".48" stroke-width=".8"/>
+          <path d="M42.7 17.5H25.1l-6.2 7.1 5.9 7.2h16.5l5.9 7.2-6.4 8.4H20.5" fill="none" stroke="#123D43" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 2.2)"/>
+          <path d="M42.7 17.5H25.1l-6.2 7.1 5.9 7.2h16.5l5.9 7.2-6.4 8.4H20.5" fill="none" stroke="url(#sm-metal)" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M19.2 47.5V25.1l12.8 12.4 13.2-12.4v22.4" fill="none" stroke="#DFFFF0" stroke-opacity=".95" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M19.2 47.5V25.1l12.8 12.4 13.2-12.4v22.4" fill="none" stroke="#63BDAE" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="49.7" cy="13.8" r="3" fill="#D7FF9B" stroke="#F2FFF0" stroke-width="1"/>
         </svg>
       </span><span>SHUBHAM MEGHANI<small>INTERACTIVE PORTFOLIO</small></span></a>
       <div class="room-state"><i></i><span>STUDIO ONLINE</span><b>·</b><span>SOFTWARE / DATA / AI</span></div>
