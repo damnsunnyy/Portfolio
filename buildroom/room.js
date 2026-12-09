@@ -47,29 +47,12 @@ try {
   createArcade({ scene, mats, box, cylinder, interactables, focusPoints, addCSSScreen });
   setupControls();
   setupEvents();
-  loadingStatus.textContent = 'Rendering the studio…';
+  loadingStatus.textContent = 'Finishing the room…';
   resize();
-
-  // Do not await compileAsync here. On some browsers / GPUs its parallel
-  // shader compilation promise can take an excessive time, leaving the
-  // loading overlay covering an otherwise usable scene.
-  renderer.render(scene, camera);
-  cssRenderer.render(scene, camera);
-
-  $('#fallback').hidden = true;
-  loading.classList.add('done');
-  window.dispatchEvent(new Event('studio-ready'));
-  animate();
-
-  // Warm shaders only after the first visible frame; this is strictly
-  // optional and must never gate the interactive room.
-  if (renderer.compileAsync) {
-    requestAnimationFrame(() => {
-      renderer.compileAsync(scene, camera).catch((error) => {
-        console.warn('Background shader warm-up skipped:', error);
-      });
-    });
-  }
+  requestAnimationFrame(() => {
+    loading.classList.add('done');
+    animate();
+  });
 } catch (error) {
   console.error('Buildroom could not start:', error.stack || error);
   const fallback = $('#fallback');
@@ -77,20 +60,19 @@ try {
   if (note) note.textContent = `3D startup error: ${error?.message || String(error)}. Please refresh once; if it persists, this diagnostic identifies the exact failure.`;
   fallback.hidden = false;
   loading.classList.add('done');
-  window.dispatchEvent(new CustomEvent('studio-failed', { detail: error?.message || String(error) }));
 }
 
 function setupRenderers() {
   try {
-    renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
   } catch (error) {
     throw new Error(`WebGL is unavailable. ${error.message}`);
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1 : 1.25));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.6 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.04;
-  renderer.shadowMap.enabled = innerWidth >= 760;
+  renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   webglHost.appendChild(renderer.domElement);
 
@@ -109,7 +91,7 @@ function setupLighting() {
   const key = new THREE.DirectionalLight(0xffe9cd, 3.1);
   key.position.set(-5, 9, 6);
   key.castShadow = true;
-  key.shadow.mapSize.set(512, 512);
+  key.shadow.mapSize.set(2048, 2048);
   key.shadow.camera.left = -7;
   key.shadow.camera.right = 7;
   key.shadow.camera.top = 8;
@@ -163,13 +145,6 @@ function setupEvents() {
     if (event.key.toLowerCase() === 'r' && !event.target.closest('input,textarea,button,a')) resetCamera();
   });
   $('#reset-camera').addEventListener('click', resetCamera);
-  const soundToggle = $('#sound-toggle');
-  soundToggle?.addEventListener('click', () => {
-    soundEnabled = !soundEnabled;
-    soundToggle.textContent = soundEnabled ? 'SOUND ON' : 'SOUND OFF';
-    soundToggle.setAttribute('aria-pressed', String(soundEnabled));
-    if (soundEnabled) startAmbience(); else stopAmbience();
-  });
   document.querySelectorAll('[data-focus]').forEach((button) => button.addEventListener('click', () => focus(button.dataset.focus)));
 
 }
