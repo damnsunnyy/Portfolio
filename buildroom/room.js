@@ -233,6 +233,8 @@ function focus(key) {
   };
   focusAnimation = requestAnimationFrame(tick);
   document.querySelectorAll('[data-focus]').forEach((button) => button.classList.toggle('active', button.dataset.focus === key));
+  // The floating intro belongs to the overview composition; hide it when a monitor or arcade is in focus.
+  $('.scene-title')?.classList.toggle('is-dismissed', key !== 'overview');
 }
 
 function resetCamera() { focus('overview'); }
