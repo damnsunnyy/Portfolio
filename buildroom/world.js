@@ -107,104 +107,54 @@ function buildRoom() {
   scene.add(ceiling);
 
 
-  // Bright architectural LED channels are mounted directly on the visible wall faces.
-  const neonTeal = new THREE.MeshStandardMaterial({
-    name: 'neon-teal-strip', color: '#a5fff7', emissive: '#00f4dc',
-    emissiveIntensity: 5.5, metalness: 0.04, roughness: 0.16,
+  // Recessed architectural LED channels: one precise luminous line per fixture.
+  // Dark aluminium housings keep the emitters integrated into the room instead of
+  // stacking broad glowing bars and oversized additive halos over the wall faces.
+  const channelBody = new THREE.MeshStandardMaterial({
+    color: '#111d1b', metalness: 0.72, roughness: 0.34,
+  });
+  const cyanEmitter = new THREE.MeshStandardMaterial({
+    name: 'neon-cyan-emitter', color: '#c9fff8', emissive: '#00cdbb',
+    emissiveIntensity: 2.65, metalness: 0.08, roughness: 0.22,
     toneMapped: false,
   });
-  const neonAmber = new THREE.MeshStandardMaterial({
-    name: 'neon-amber-strip', color: '#ffe1b0', emissive: '#ff8a36',
-    emissiveIntensity: 3.2, metalness: 0.04, roughness: 0.2,
+  const amberEmitter = new THREE.MeshStandardMaterial({
+    name: 'neon-amber-emitter', color: '#fff0d2', emissive: '#ff9a4a',
+    emissiveIntensity: 1.75, metalness: 0.06, roughness: 0.24,
     toneMapped: false,
   });
-  const neonGlow = new THREE.MeshBasicMaterial({
-    name: 'neon-glow-teal', color: '#00e8d2', transparent: true, opacity: 0.22,
-    blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
-  });
-  const amberGlow = new THREE.MeshBasicMaterial({
-    name: 'neon-glow-amber', color: '#ff9a43', transparent: true, opacity: 0.2,
-    blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
-  });
-  function led(name, size, position, material = neonTeal, glow = neonGlow, glowSize = 2.8) {
-    box(scene, name, size, position, material, { castShadow: false, receiveShadow: false });
-    const longAxis = size.indexOf(Math.max(...size));
-    const haloSize = size.map((value, index) => index === longAxis ? value : value * glowSize);
-    const halo = box(scene, name + '-halo', haloSize, position, glow, { castShadow: false, receiveShadow: false });
-    halo.renderOrder = 3;
+  function channel(name, length, position, orientation = 'x', emitter = cyanEmitter) {
+    const horizontal = orientation === 'x';
+    const housingSize = horizontal ? [length, 0.075, 0.105] : [0.105, 0.075, length];
+    const emitterSize = horizontal ? [length - 0.12, 0.014, 0.018] : [0.018, 0.014, length - 0.12];
+    box(scene, name + '-housing', housingSize, position, channelBody, { castShadow: false, receiveShadow: false });
+    const strip = box(scene, name + '-emitter', emitterSize, [position[0], position[1] + 0.039, position[2]], emitter, { castShadow: false, receiveShadow: false });
+    strip.renderOrder = 3;
   }
-  // Back wall: full-width ceiling and baseboard runs plus two vertical corner bars.
-  led('neon-back-ceiling', [12.1, 0.055, 0.045], [0, 6.58, -4.82]);
-  led('neon-back-baseboard', [12.1, 0.045, 0.045], [0, 0.38, -4.82]);
-  led('neon-back-left', [0.055, 5.95, 0.045], [-6.08, 3.48, -4.82]);
-  led('neon-back-right', [0.055, 5.95, 0.045], [6.08, 3.48, -4.82]);
-  // Side walls: long continuous LED runs, visible in the default room camera.
-  for (const x of [-6.38, 6.38]) {
-    led('neon-side-ceiling', [0.045, 0.055, 9.15], [x, 6.58, 0]);
-    led('neon-side-baseboard', [0.045, 0.045, 9.15], [x, 0.38, 0]);
-    led('neon-side-corner', [0.055, 5.95, 0.055], [x, 3.48, -4.42]);
+  // Back wall perimeter: restrained upper and lower runs with clean corner returns.
+  channel('neon-back-upper', 12.0, [0, 6.55, -4.91]);
+  channel('neon-back-lower', 12.0, [0, 0.42, -4.91]);
+  for (const x of [-6.08, 6.08]) {
+    const housing = box(scene, 'neon-back-return-housing', [0.075, 5.92, 0.105], [x, 3.48, -4.91], channelBody, { castShadow: false, receiveShadow: false });
+    box(scene, 'neon-back-return-emitter', [0.014, 5.78, 0.018], [x, 3.48, -4.872], cyanEmitter, { castShadow: false, receiveShadow: false }).renderOrder = 3;
   }
-  // Warm amber shelf light, plus a bright cyan line along the desk's front fascia.
-  led('neon-shelf-amber', [2.9, 0.045, 0.055], [2.1, 3.23, -4.23], neonAmber, amberGlow, 3.2);
-  const leftNeonFill = new THREE.PointLight(0x00f4dc, 18, 9, 1.7);
+  // Side wall channels run front-to-back, so both walls read clearly from the room entrance.
+  for (const x of [-6.42, 6.42]) {
+    channel('neon-side-upper', 9.1, [x, 6.55, 0], 'z');
+    channel('neon-side-lower', 9.1, [x, 0.42, 0], 'z');
+  }
+  // A single warm, recessed shelf fixture gives the back wall a contrasting practical light.
+  channel('neon-shelf-amber', 2.72, [2.1, 3.27, -4.48], 'x', amberEmitter);
+
+  // Low-intensity local fills tint nearby surfaces without washing out furniture.
+  const leftNeonFill = new THREE.PointLight(0x00cdbb, 4.2, 6.2, 2);
   leftNeonFill.name = 'neon-fill-left';
-  leftNeonFill.position.set(-5.75, 3.0, -1.5);
+  leftNeonFill.position.set(-5.85, 3.1, -1.5);
   scene.add(leftNeonFill);
-  const rightNeonFill = new THREE.PointLight(0x00f4dc, 18, 9, 1.7);
+  const rightNeonFill = new THREE.PointLight(0x00cdbb, 4.2, 6.2, 2);
   rightNeonFill.name = 'neon-fill-right';
-  rightNeonFill.position.set(5.75, 3.0, -1.2);
+  rightNeonFill.position.set(5.85, 3.1, -1.2);
   scene.add(rightNeonFill);
-
-  // Additional high-visibility architectural neon tubes sit on the room's inner edges.
-  // Tube geometry gives the LEDs a rounded, physically present profile instead of thin flat bars.
-  function neonTube(name, points, radius, material) {
-    const curve = new THREE.CatmullRomCurve3(points.map(([x, y, z]) => new THREE.Vector3(x, y, z)));
-    const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, radius, 8, false), material);
-    mesh.name = name;
-    mesh.frustumCulled = false;
-    mesh.renderOrder = 4;
-    scene.add(mesh);
-    return mesh;
-  }
-  const tubeCore = new THREE.MeshBasicMaterial({
-    name: 'neon-tube-core', color: '#8ffff4', toneMapped: false
-  });
-  const tubeHalo = new THREE.MeshBasicMaterial({
-    name: 'neon-glow-tube-halo', color: '#00e8d2', transparent: true,
-    opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false
-  });
-  const amberCore = new THREE.MeshBasicMaterial({
-    name: 'neon-amber-tube-core', color: '#ffd09a', toneMapped: false
-  });
-  const amberHalo = new THREE.MeshBasicMaterial({
-    name: 'neon-glow-amber-tube-halo', color: '#ff8b3d', transparent: true,
-    opacity: 0.28, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false
-  });
-  for (const side of [-1, 1]) {
-    const x = side * 6.27;
-    neonTube('neon-tube-side-core', [[x, 6.48, 4.35], [x, 6.48, -4.7], [x, 0.48, -4.7]], 0.028, tubeCore);
-    neonTube('neon-tube-side-halo', [[x, 6.48, 4.35], [x, 6.48, -4.7], [x, 0.48, -4.7]], 0.105, tubeHalo);
-    neonTube('neon-tube-front-vertical', [[x, 0.48, 4.35], [x, 6.48, 4.35]], 0.018, tubeCore);
-    neonTube('neon-tube-front-vertical-halo', [[x, 0.48, 4.35], [x, 6.48, 4.35]], 0.075, tubeHalo);
-  }
-  neonTube('neon-tube-back-top', [[-6.15, 6.55, -4.72], [6.15, 6.55, -4.72]], 0.024, tubeCore);
-  neonTube('neon-tube-back-top-halo', [[-6.15, 6.55, -4.72], [6.15, 6.55, -4.72]], 0.09, tubeHalo);
-  neonTube('neon-tube-shelf-amber', [[0.75, 3.26, -4.18], [3.45, 3.26, -4.18]], 0.022, amberCore);
-  neonTube('neon-tube-shelf-amber-halo', [[0.75, 3.26, -4.18], [3.45, 3.26, -4.18]], 0.09, amberHalo);
-
-  // Soft translucent floor wash makes the side LEDs visibly reflect into the room.
-  const floorWashMaterial = new THREE.MeshBasicMaterial({
-    color: '#00bfae', transparent: true, opacity: 0.105,
-    blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
-    side: THREE.DoubleSide
-  });
-  for (const side of [-1, 1]) {
-    const wash = new THREE.Mesh(new THREE.PlaneGeometry(1.45, 8.6), floorWashMaterial.clone());
-    wash.name = 'neon-floor-wash';
-    wash.rotation.x = -Math.PI / 2;
-    wash.position.set(side * 5.35, 0.018, -0.1);
-    scene.add(wash);
-  }
 
   // A framed window and soft daylight anchor the desk against the back wall.
   box(scene, 'window-frame', [2.6, 1.88, 0.13], [-4.35, 3.85, -4.88], mats.wood);
