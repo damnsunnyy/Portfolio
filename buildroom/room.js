@@ -27,6 +27,8 @@ let chair;
 let steamUniform;
 let windowLightRef;
 let lampLightRef;
+let neonLights = [];
+let neonMaterials = [];
 let mats;
 let box;
 let cylinder;
@@ -44,6 +46,19 @@ try {
   setupLighting();
   const world = buildWorld({ scene, interactables, focusPoints, addCSSScreen });
   ({ mats, box, cylinder, chair, steamUniform, rubik, rubikPieces } = world);
+  neonLights = [];
+  neonMaterials = [];
+  scene.traverse((object) => {
+    if (object.isPointLight && object.name.startsWith('neon-fill')) neonLights.push({ light: object, base: object.intensity });
+    if (object.material) {
+      const materials = Array.isArray(object.material) ? object.material : [object.material];
+      materials.forEach((material) => {
+        if (material.name?.startsWith('neon-') && !neonMaterials.some((entry) => entry.material === material)) {
+          neonMaterials.push({ material, base: material.emissiveIntensity || 1 });
+        }
+      });
+    }
+  });
   createArcade({ scene, mats, box, cylinder, interactables, focusPoints, addCSSScreen });
   setupControls();
   setupEvents();
@@ -82,8 +97,8 @@ function setupRenderers() {
   cssRenderer.domElement.style.pointerEvents = 'none';
   cssHost.appendChild(cssRenderer.domElement);
 
-  camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
-  camera.position.set(innerWidth < 700 ? 7.3 : 8.6, innerWidth < 700 ? 5.3 : 6.2, innerWidth < 700 ? 11.3 : 10.2);
+  camera = new THREE.PerspectiveCamera(39, 1, 0.1, 100);
+  camera.position.set(innerWidth < 700 ? 7.3 : 8.4, innerWidth < 700 ? 5.1 : 5.25, innerWidth < 700 ? 11.3 : 11.2);
 }
 
 function setupLighting() {
@@ -263,6 +278,12 @@ function animate() {
   if (steamUniform) steamUniform.uTime.value += delta;
   if (windowLightRef) windowLightRef.intensity = 33 + Math.sin(elapsed * 0.42) * 1.3;
   if (lampLightRef) lampLightRef.intensity = 24 + Math.sin(elapsed * 0.8 + 1.4) * 0.7;
+  neonLights.forEach(({ light, base }, index) => {
+    light.intensity = base * (0.88 + 0.12 * Math.sin(elapsed * 1.15 + index * 1.7));
+  });
+  neonMaterials.forEach(({ material, base }, index) => {
+    material.emissiveIntensity = base * (0.9 + 0.1 * Math.sin(elapsed * 1.35 + index * 0.6));
+  });
   if (activeTurn) updateRubikTurn(delta);
   controls?.update();
   renderer.render(scene, camera);
