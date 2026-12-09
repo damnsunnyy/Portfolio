@@ -492,3 +492,24 @@
 .deck-albums button.selected {border-color:#d5bd87;background:#d5bd8719}
 .spotify-frame {overflow:hidden;border-radius:12px;background:#121212;min-height:352px}
 .spotify-frame iframe {display:block;width:100%;max-width:100%;border:0;border-radius:12px}
+
+
+/* Spotify Free desk: curated albums with an honest hand-off to Spotify. */
+.sound-deck {width:min(410px,calc(100vw - 28px));padding:20px;max-height:min(84vh,790px)}
+.deck-live-label {display:flex;align-items:center;gap:7px;margin-top:14px;color:#a7cfc5;font:8px 'DM Mono',monospace;letter-spacing:.14em}
+.deck-live-label>i {width:6px;height:6px;border-radius:50%;background:#b8d99a;box-shadow:0 0 10px #b8d99a88}
+.deck-account {margin-left:auto;padding:5px 7px;border:1px solid #d5bd8745;border-radius:4px;color:#d7c69f;font-size:7px}
+.deck-subtitle {margin:9px 0 13px}
+.deck-albums button {min-height:62px;transition:border-color .18s,background .18s,transform .18s}
+.deck-albums button:hover {transform:translateY(-1px);border-color:#d5bd8799}
+.deck-albums button:focus-visible,.deck-open-spotify:focus-visible {outline:2px solid #d5bd87;outline-offset:3px}
+.deck-albums button.selected {border-color:#d5bd87;background:linear-gradient(145deg,#d5bd8725,#a7cfc509);box-shadow:inset 0 0 0 1px #d5bd8718}
+.spotify-frame {min-height:352px;border:1px solid #ffffff12;box-shadow:0 12px 34px #0005}
+.deck-open-spotify {display:flex;align-items:center;justify-content:space-between;min-height:42px;margin-top:11px;padding:0 13px;border:1px solid #d5bd8790;border-radius:6px;background:linear-gradient(110deg,#d5bd87,#b9a06c);color:#17201a;text-decoration:none;font:700 9px 'DM Mono',monospace;letter-spacing:.1em;transition:filter .18s,transform .18s}
+.deck-open-spotify:hover {filter:brightness(1.08);transform:translateY(-1px)}
+.deck-open-spotify span {font-size:14px}
+.deck-footnote {margin:10px 1px 0;color:#a0aaa1;font-size:9px;line-height:1.6}
+@media(max-width:600px) {
+  .sound-deck {width:calc(100vw - 24px);right:12px;padding:15px}
+  .deck-albums button {min-height:58px}
+}
