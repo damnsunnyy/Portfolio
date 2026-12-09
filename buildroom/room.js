@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS3DObject, CSS3DRenderer } from 'three/addons/renderers/CSS3DRenderer.js';
 import { createArcade } from './arcade.js';
-import { buildWorld } from './world.js?v=neon-studio-20261209';
+import { buildWorld } from './world.js?v=neon-studio-20261209b';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const loading = $('#loading');
