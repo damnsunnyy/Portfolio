@@ -513,3 +513,28 @@
   .sound-deck {width:calc(100vw - 24px);right:12px;padding:15px}
   .deck-albums button {min-height:58px}
 }
+
+
+/* Browser chrome rendered inside each portfolio monitor. */
+.portfolio-screen {position:relative;overflow:hidden}
+.monitor-browser {position:absolute;z-index:20;inset:30px 0 0;display:flex;flex-direction:column;min-width:0;background:#0d1411;color:#e3ebdf;font:9px 'DM Mono',monospace}
+.monitor-browser-bar {height:29px;flex:none;display:flex;align-items:center;gap:4px;padding:3px 5px;background:#1c2822;border-bottom:1px solid #405247}
+.monitor-browser-bar button,.monitor-browser-bottom button {height:21px;padding:0 7px;border:1px solid #53665a;border-radius:3px;background:#25342b;color:#dcebd7;font:8px 'DM Mono',monospace;cursor:pointer;white-space:nowrap}
+.monitor-browser-bar button:disabled {opacity:.35;cursor:default}
+.monitor-address {display:flex;flex:1;min-width:0;gap:3px}
+.monitor-address input {width:100%;min-width:0;height:21px;padding:0 6px;border:1px solid #46584d;border-radius:3px;outline:0;background:#101915;color:#cfe0d0;font:8px 'DM Mono',monospace}
+.monitor-address input:focus {border-color:#a6d57f}
+.monitor-address button {background:#9dbb78;color:#111b13;border-color:#9dbb78;font-weight:700}
+.monitor-browser-frame {display:block;flex:1;width:100%;min-height:0;border:0;background:#fff}
+.monitor-browser-bottom {height:28px;flex:none;display:flex;align-items:center;gap:5px;padding:3px 5px;background:#1b2721;border-top:1px solid #405247}
+.monitor-browser-label {flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a9c79a;font-size:8px}
+.monitor-browser-bottom button {font-size:7px}
+.monitor-browser-bottom button[data-browser="same-tab"] {border-color:#9dbb78;background:#9dbb78;color:#111b13;font-weight:700}
+.monitor-browser-note {flex:none;margin:0;padding:3px 6px;background:#111a15;color:#aab7a9;font:7px/1.3 'DM Mono',monospace;text-align:center}
+.monitor-browser[hidden] {display:none}
+@media(max-width:700px) {
+  .monitor-browser-bar {gap:2px;padding-inline:3px}
+  .monitor-browser-bar button {padding-inline:5px}
+  .monitor-browser-bottom {gap:3px;padding-inline:3px}
+  .monitor-browser-bottom button {padding-inline:4px;font-size:6px}
+}
