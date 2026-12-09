@@ -39,7 +39,7 @@
       import('./room.js').catch(fail);
       setTimeout(() => {
         if (!settled) fail(new Error('3D startup exceeded 12 seconds; check WebGL support or the module CDN connection'));
-      }, 12000);
+      }, 4500);
     })();
   </script>
 </head>
@@ -52,7 +52,7 @@
     <header class="hud-top">
       <a class="brand" href="../" aria-label="Shubham Meghani portfolio home"><span class="brand-mark">S<span>.</span></span><span>SHUBHAM MEGHANI<small>INTERACTIVE PORTFOLIO</small></span></a>
       <div class="room-state"><i></i><span>STUDIO ONLINE</span><b>·</b><span>SOFTWARE / DATA / AI</span></div>
-      <div class="top-actions"><a href="../assets/Shubham-Meghani-Resume-2026.pdf" target="_blank" rel="noreferrer">Resume ↗</a></div>
+      <div class="top-actions"><button type="button" id="sound-toggle" aria-pressed="false">SOUND OFF</button><a href="../assets/Shubham-Meghani-Resume-2026.pdf" target="_blank" rel="noreferrer">Resume ↗</a></div>
     </header><nav class="room-nav" aria-label="Portfolio shortcuts">
       <button type="button" data-focus="overview"><span>⌂</span> STUDIO</button>
       <button type="button" data-focus="leftScreen"><span>▣</span> ABOUT</button>
