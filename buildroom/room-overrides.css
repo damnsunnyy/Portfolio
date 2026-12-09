@@ -102,3 +102,213 @@
   .portfolio-screen .screen-icons { gap: 5px; flex-wrap: wrap; }
   .portfolio-screen .screen-icons button { width: 76px; height: 58px; }
 }
+
+
+/* Unified studio interface — one visual system across every in-world screen. */
+:root {
+  --acid: #c7f27a;
+  --blue: #8ed9e6;
+  --room: #111619;
+  --ink: #f1f4ee;
+  --muted: #a5b1a9;
+}
+.experience {
+  background: radial-gradient(ellipse at 48% 43%, #47504a 0, #282f30 38%, #171d20 76%, #101416 100%);
+}
+.hud-top {
+  background: linear-gradient(180deg, #10191be8, #10191b80);
+  border-bottom-color: #d5e6d31c;
+}
+.brand-mark {
+  border-color: #c7f27a75;
+  background: linear-gradient(145deg,#26362d,#17221f);
+  box-shadow: 0 0 24px #c7f27a12;
+}
+.room-state i,.hint-dot { background: var(--acid); box-shadow: 0 0 12px #c7f27a99; }
+.scene-title>span { color: var(--blue); }
+.scene-title h1 em { color: var(--acid); }
+.room-nav {
+  border: 1px solid #c8e6d52e;
+  border-radius: 9px;
+  background: #111b1be8;
+  box-shadow: 0 16px 48px #0008, inset 0 1px #ffffff0b;
+}
+.room-nav button,.room-nav a { border-radius: 5px; }
+.room-nav button span,.room-nav a span { color: var(--blue); }
+.room-nav button:hover,.room-nav a:hover,.room-nav button.active {
+  color: var(--acid);
+  background: #c7f27a17;
+}
+.room-nav #reset-camera { border-left-color: #d4e8df25; }
+.top-actions button {
+  border-color: #c7f27a55;
+  background: #1a2924;
+  color: var(--acid);
+}
+.top-actions button:hover { background:#263a2e; }
+.object-label { color:var(--acid); }
+
+/* Monitor displays share a refined app-shell, typography, cards and controls. */
+.portfolio-screen,.arcade-screen {
+  width:560px;height:330px;
+  border:1px solid #b6d6c54d;
+  border-radius:9px;
+  overflow:hidden;
+  background:#101a1b;
+  color:#edf4ee;
+  font-family:'DM Sans',Arial,sans-serif;
+  box-shadow:0 0 0 5px #18211f,0 0 0 7px #53645a66,0 18px 42px #0009;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.portfolio-screen .screen-top,.arcade-screen .screen-top {
+  height:35px;flex:none;padding:0 15px;
+  background:linear-gradient(90deg,#1d302b,#182728);
+  border-bottom:1px solid #8db6a333;
+  color:#dcebdc;font:500 10px 'DM Mono',monospace;letter-spacing:.08em;
+}
+.portfolio-screen .screen-top span:last-child,.arcade-screen .screen-top span:last-child {
+  color:#c7f27a;
+}
+.portfolio-screen .screen-content {
+  position:relative;height:295px;overflow:auto;
+  padding:18px 20px;
+  background:
+    radial-gradient(ellipse at 94% 0%,#244139 0,transparent 46%),
+    linear-gradient(145deg,#142020,#101819 65%,#111b1b);
+  scrollbar-width:thin;scrollbar-color:#769b76 #172322;
+  overscroll-behavior:contain;user-select:text;
+}
+.portfolio-screen .screen-kicker {
+  color:#8ed9e6;font:500 9px 'DM Mono',monospace;
+  letter-spacing:.15em;margin-bottom:9px;
+}
+.portfolio-screen .screen-content h2 {
+  color:#f2f6ef;font:600 27px/1.08 'Space Grotesk',sans-serif;
+  letter-spacing:-.055em;margin:0 0 7px;
+}
+.portfolio-screen .screen-content>p {
+  max-width:490px;color:#b6c5bc;font-size:12px;line-height:1.55;margin:7px 0;
+}
+.portfolio-screen .screen-icons {
+  display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0 12px;
+}
+.portfolio-screen .screen-icons button {
+  min-width:0;width:auto;height:76px;padding:9px 7px;
+  border:1px solid #9cc4a52e;border-radius:6px;
+  background:linear-gradient(145deg,#20332e,#182724);
+  color:#e8f0e8;font:500 10px 'DM Sans',sans-serif;
+  cursor:pointer;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;
+}
+.portfolio-screen .screen-icons button:hover {
+  transform:translateY(-3px);border-color:#c7f27a99;
+  background:linear-gradient(145deg,#2b4538,#1c302a);
+  box-shadow:0 8px 20px #0004;
+}
+.portfolio-screen .screen-icons button span {
+  display:block;margin-bottom:7px;color:#c7f27a;font-size:20px;
+}
+.portfolio-screen .screen-actions {display:flex;gap:9px;margin:13px 0;}
+.portfolio-screen .screen-actions a,.portfolio-screen .screen-actions button {
+  display:inline-flex;align-items:center;gap:7px;padding:9px 12px;
+  border:1px solid #9fc98c66;border-radius:5px;
+  background:#263c30;color:#dff4c9;
+  font:500 9px 'DM Mono',monospace;letter-spacing:.04em;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.portfolio-screen .screen-actions a:hover,.portfolio-screen .screen-actions button:hover {
+  background:#35523c;border-color:#c7f27a;transform:translateY(-1px);
+}
+.portfolio-screen .os-window {
+  inset:48px 12px 12px;padding:18px;
+  border:1px solid #a5c99b70;border-radius:7px;
+  background:linear-gradient(145deg,#182725f7,#101a1af7);
+  box-shadow:0 16px 40px #000b;
+  backdrop-filter:blur(12px);
+}
+.portfolio-screen .os-window>button {
+  width:27px;height:27px;border:1px solid #b2d1b544;border-radius:5px;
+  background:#253a32;color:#dff4d4;font-size:18px;
+}
+.portfolio-screen .os-window h3 {
+  margin:2px 0 12px;color:#f2f6ef;
+  font:600 21px 'Space Grotesk',sans-serif;letter-spacing:-.04em;
+}
+.portfolio-screen .os-window p,.portfolio-screen .os-window li {
+  color:#c0cec4;font-size:12px;line-height:1.65;
+}
+.portfolio-screen .os-window a {color:#c7f27a;}
+.portfolio-screen .project-list {display:grid;gap:8px;padding-bottom:8px;}
+.portfolio-screen .project-row {
+  position:relative;padding:10px 12px;
+  border:1px solid #8eb9a52b;border-radius:6px;
+  background:linear-gradient(110deg,#1a2b29,#172322);
+  transition:transform .18s,border-color .18s,background .18s;
+}
+.portfolio-screen .project-row:hover {
+  transform:translateX(3px);border-color:#c7f27a80;background:#20352d;
+}
+.portfolio-screen .project-row h3 {
+  margin:0 0 4px;color:#f0f5ed;
+  font:600 13px 'Space Grotesk',sans-serif;letter-spacing:-.02em;
+}
+.portfolio-screen .project-row p {
+  margin:0 0 7px;color:#b1c1b7;font-size:10px;line-height:1.45;
+}
+.portfolio-screen .project-row a {
+  display:inline-block;margin:0 12px 0 0;color:#c7f27a;
+  font:500 9px 'DM Mono',monospace;letter-spacing:.05em;
+  text-decoration:none;
+}
+.portfolio-screen .project-row a:hover {color:#fff;text-decoration:underline;}
+.arcade-screen {
+  background:linear-gradient(145deg,#111e1b,#0d1717);
+}
+.arcade-screen .screen-top {background:linear-gradient(90deg,#20372d,#142625);}
+.arcade-main {height:295px;grid-template-columns:1fr 155px;}
+.arcade-board-wrap {padding:10px;}
+.arcade-board {
+  border:1px solid #8ebd8266;border-radius:5px;
+  background:#0a1512;box-shadow:0 0 25px #a9e7790c;
+}
+.arcade-side {
+  padding:12px 11px;border-left:1px solid #8eb6a52b;
+  background:linear-gradient(180deg,#172724,#111c1c);
+  color:#b7c8bc;font:10px 'DM Mono',monospace;
+}
+.arcade-score {color:#c7f27a;font:600 22px 'Space Grotesk',sans-serif;}
+.arcade-side p {color:#aebfb5;font-size:9px;line-height:1.5;}
+.arcade-controls button,.arcade-side .restart,.game-modes button {
+  border:1px solid #83ad815c;border-radius:4px;
+  background:#20362c;color:#e2f1d9;cursor:pointer;
+  transition:background .16s,border-color .16s,transform .16s;
+}
+.arcade-controls button:hover,.arcade-side .restart:hover,.game-modes button:hover,.game-modes button.selected {
+  background:#35513a;border-color:#c7f27a;color:#f2ffdf;
+}
+.arcade-side .restart {width:100%;padding:7px 5px;font:500 9px 'DM Mono',monospace;}
+.game-modes {display:flex;gap:3px;margin:7px 0;}
+.game-modes button {flex:1;padding:5px 2px;font:8px 'DM Mono',monospace;}
+.arcade-controls {margin-top:7px;}
+.portfolio-screen a:focus-visible,.portfolio-screen button:focus-visible,.arcade-screen button:focus-visible {
+  outline:2px solid #c7f27a;outline-offset:2px;
+}
+@media(max-width:780px) {
+  .experience {height:100svh;min-height:560px;max-height:none;}
+  .scene-title {top:100px;}
+}
+@media(max-width:560px) {
+  .portfolio-screen .screen-content {padding:14px;}
+  .portfolio-screen .screen-content h2 {font-size:23px;}
+  .portfolio-screen .screen-icons {gap:6px;}
+  .portfolio-screen .screen-icons button {height:67px;padding:7px 4px;font-size:9px;}
+}
+@media(max-width:420px) {
+  .hud-top {height:60px;padding:0 13px;}
+  .brand {font-size:8px;gap:7px;}
+  .brand-mark {width:31px;height:31px;}
+  .brand small {font-size:7px;}
+  .top-actions {gap:8px;font-size:8px;}
+  .scene-title {top:88px;}
+  .room-nav {bottom:10px;}
+}
