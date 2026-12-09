@@ -16,6 +16,20 @@
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"}}</script>
   <script defer src="fallback.js"></script>
   <script type="module" src="room.js"></script>
+
+  <style>
+    html.embedded-room, html.embedded-room body { min-height: 100%; overflow-x: hidden; }
+    html.embedded-room .below-room { display: none; }
+    html.embedded-room .experience { height: 100svh; min-height: 600px; max-height: none; }
+    @media (max-width: 780px) {
+      html.embedded-room .experience { height: 100svh; min-height: 600px; }
+    }
+  </style>
+  <script>
+    if (new URLSearchParams(location.search).has('embed')) {
+      document.documentElement.classList.add('embedded-room');
+    }
+  </script>
 </head>
 <body>
   <div class="loading" id="loading" role="status"><span class="loading-mark">S<span>.</span></span><p>Setting up the room</p><div class="loading-track"><i></i></div><small id="loading-status">Preparing WebGL…</small></div>
