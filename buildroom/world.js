@@ -107,30 +107,50 @@ function buildRoom() {
   scene.add(ceiling);
 
 
-  // Architectural LED channels frame the room in teal, with warm shelf accents.
+  // Bright architectural LED channels are mounted directly on the visible wall faces.
   const neonTeal = new THREE.MeshStandardMaterial({
-    name: 'neon-teal-strip', color: '#72fff0', emissive: '#12d9c6',
-    emissiveIntensity: 4.2, metalness: 0.08, roughness: 0.18,
+    name: 'neon-teal-strip', color: '#a5fff7', emissive: '#00f4dc',
+    emissiveIntensity: 5.5, metalness: 0.04, roughness: 0.16,
+    toneMapped: false,
   });
   const neonAmber = new THREE.MeshStandardMaterial({
-    name: 'neon-amber-strip', color: '#ffd09a', emissive: '#ff8b3d',
-    emissiveIntensity: 1.65, metalness: 0.12, roughness: 0.28,
+    name: 'neon-amber-strip', color: '#ffe1b0', emissive: '#ff8a36',
+    emissiveIntensity: 3.2, metalness: 0.04, roughness: 0.2,
+    toneMapped: false,
   });
-  for (const x of [-6.34, 6.34]) {
-    for (const z of [-4.62, 4.45]) {
-      box(scene, 'neon-wall-edge', [0.055, 5.55, 0.045], [x, 2.85, z], neonTeal, { castShadow: false, receiveShadow: false });
-    }
+  const neonGlow = new THREE.MeshBasicMaterial({
+    color: '#00e8d2', transparent: true, opacity: 0.2,
+    blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
+  });
+  const amberGlow = new THREE.MeshBasicMaterial({
+    color: '#ff9a43', transparent: true, opacity: 0.18,
+    blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
+  });
+  function led(name, size, position, material = neonTeal, glow = neonGlow, glowSize = 2.8) {
+    box(scene, name, size, position, material, { castShadow: false, receiveShadow: false });
+    const halo = box(scene, name + '-halo', size.map((v, i) => i === 1 ? v * glowSize : i === 0 ? v * glowSize : v * glowSize), position, glow, { castShadow: false, receiveShadow: false });
+    halo.renderOrder = 3;
   }
-  box(scene, 'neon-back-left', [0.055, 5.65, 0.035], [-6.18, 2.85, -4.78], neonTeal, { castShadow: false, receiveShadow: false });
-  box(scene, 'neon-back-right', [0.055, 5.65, 0.035], [6.18, 2.85, -4.78], neonTeal, { castShadow: false, receiveShadow: false });
-  box(scene, 'neon-shelf-amber', [2.85, 0.035, 0.035], [2.1, 3.22, -4.23], neonAmber, { castShadow: false, receiveShadow: false });
-  const leftNeonFill = new THREE.PointLight(0x12e6d0, 9, 7, 2);
+  // Back wall: full-width ceiling and baseboard runs plus two vertical corner bars.
+  led('neon-back-ceiling', [12.1, 0.055, 0.045], [0, 6.58, -4.82]);
+  led('neon-back-baseboard', [12.1, 0.045, 0.045], [0, 0.38, -4.82]);
+  led('neon-back-left', [0.055, 5.95, 0.045], [-6.08, 3.48, -4.82]);
+  led('neon-back-right', [0.055, 5.95, 0.045], [6.08, 3.48, -4.82]);
+  // Side walls: long continuous LED runs, visible in the default room camera.
+  for (const x of [-6.38, 6.38]) {
+    led('neon-side-ceiling', [0.045, 0.055, 9.15], [x, 6.58, 0]);
+    led('neon-side-baseboard', [0.045, 0.045, 9.15], [x, 0.38, 0]);
+    led('neon-side-corner', [0.055, 5.95, 0.055], [x, 3.48, -4.42]);
+  }
+  // Warm amber shelf light, plus a bright cyan line along the desk's front fascia.
+  led('neon-shelf-amber', [2.9, 0.045, 0.055], [2.1, 3.23, -4.23], neonAmber, amberGlow, 3.2);
+  const leftNeonFill = new THREE.PointLight(0x00f4dc, 18, 9, 1.7);
   leftNeonFill.name = 'neon-fill-left';
-  leftNeonFill.position.set(-5.75, 2.9, -1.5);
+  leftNeonFill.position.set(-5.75, 3.0, -1.5);
   scene.add(leftNeonFill);
-  const rightNeonFill = new THREE.PointLight(0x12e6d0, 8, 7, 2);
+  const rightNeonFill = new THREE.PointLight(0x00f4dc, 18, 9, 1.7);
   rightNeonFill.name = 'neon-fill-right';
-  rightNeonFill.position.set(5.75, 2.8, -1.2);
+  rightNeonFill.position.set(5.75, 3.0, -1.2);
   scene.add(rightNeonFill);
 
   // A framed window and soft daylight anchor the desk against the back wall.
@@ -242,7 +262,7 @@ function buildFurniture() {
     name: 'neon-desk-strip', color: '#b9fff0', emissive: '#0ee4cf',
     emissiveIntensity: 1.8, metalness: 0.1, roughness: 0.25,
   });
-  box(desk, 'neon-desk-edge', [5.9, 0.025, 0.025], [0, 0.18, 0.79], deskNeon, { castShadow: false, receiveShadow: false });
+  box(desk, 'neon-desk-edge', [5.9, 0.035, 0.035], [0, 1.075, 0.79], deskNeon, { castShadow: false, receiveShadow: false });
 
   box(desk, 'drawer-pull', [0.36, 0.025, 0.025], [0.25, 0.82, 0.855], mats.metal);
   scene.add(desk);
