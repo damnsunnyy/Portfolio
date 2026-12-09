@@ -37,7 +37,7 @@ function makePortfolioScreen(type) {
   root.innerHTML = `<div class="screen-top"><span>${type === 'about' ? 'SHUBHAM / PROFILE' : 'WORKSPACE / PROJECT INDEX'}</span><span>● STUDIO SESSION</span></div><div class="screen-content"></div>`;
   const content = $('.screen-content', root);
   if (type === 'about') {
-    content.innerHTML = `<div class="screen-kicker">PROFILE / PUNE, INDIA</div><h2>${profile.name}</h2><p>MCA candidate building practical software across full-stack development, applied machine learning, data, and local AI. Web Design Intern at Poho.</p><div class="screen-icons"><button data-window="education"><span>▤</span>Education</button><button data-window="experience"><span>▣</span>Experience</button><button data-window="skills"><span>⌘</span>Toolkit</button><button data-window="contact"><span>✉</span>Contact</button></div><div class="screen-actions"><a href="${profile.resume}" target="_blank" rel="noreferrer">OPEN RÉSUMÉ ↗</a><a href="${profile.linkedin}" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="${profile.github}" target="_blank" rel="noreferrer">GITHUB ↗</a></div><p>Open a tile to explore the details, or switch to Projects for demos and source code.</p><div class="os-window" hidden><button type="button" aria-label="Close window">×</button><div class="os-body"></div></div>`;
+    content.innerHTML = `<div class="screen-kicker">PROFILE / PUNE, INDIA</div><h2>${profile.name}</h2><p>MCA candidate building practical software across full-stack development, applied machine learning, data, and local AI. Web Design Intern at Poho.</p><div class="screen-icons"><button data-window="education"><span>▤</span>Education</button><button data-window="experience"><span>▣</span>Experience</button><button data-window="skills"><span>⌘</span>Toolkit</button><button data-window="contact"><span>✉</span>Contact</button></div><div class="screen-actions"><a href="${profile.resume}" target="_blank" rel="noopener noreferrer">OPEN RÉSUMÉ ↗</a><a href="${profile.linkedin}" target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="${profile.github}" target="_blank" rel="noreferrer">GITHUB ↗</a></div><p>Open a tile to explore the details, or switch to Projects for demos and source code.</p><div class="os-window" hidden><button type="button" aria-label="Close window">×</button><div class="os-body"></div></div>`;
     $('.screen-icons', root).addEventListener('click', (event) => {
       const button = event.target.closest('[data-window]');
       if (!button) return;
@@ -47,14 +47,6 @@ function makePortfolioScreen(type) {
   } else {
     content.innerHTML = `<div class="screen-kicker">SELECT A BUILD / VERIFIED DESTINATIONS</div><h2>Selected projects</h2><div class="project-list">${projects.map((project) => `<article class="project-row"><h3>${escapeHTML(project.name)}</h3><p>${escapeHTML(project.description)}</p><a href="${project.repo}" target="_blank" rel="noreferrer">SOURCE ↗</a>${project.live ? `<a href="${project.live}" target="_blank" rel="noreferrer">LIVE DEMO ↗</a>` : ''}</article>`).join('')}</div>`;
   }
-  root.addEventListener('click', (event) => {
-    const link = event.target.closest('a[href]');
-    if (!link || !root.contains(link)) return;
-    const href = link.href;
-    if (!/^https?:/i.test(href)) return;
-    event.preventDefault();
-    openMonitorBrowser(root, href, link.textContent.trim() || 'External page');
-  });
   return root;
 }
 
