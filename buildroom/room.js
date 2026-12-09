@@ -147,27 +147,16 @@ function setupEvents() {
   $('#reset-camera').addEventListener('click', resetCamera);
   document.querySelectorAll('[data-focus]').forEach((button) => button.addEventListener('click', () => focus(button.dataset.focus)));
   const deck = $('#sound-deck');
-  let selectedMood = 'afterhours';
-  let deckVolume = 0.28;
   const deckToggle = $('#deck-toggle');
-  const deckPlay = $('#deck-play');
-  const volume = $('#deck-volume');
-  const volumeValue = $('#deck-volume-value');
-  const deckStatus = $('#deck-status');
-  const deckLed = $('#deck-led');
-  const setDeckState = (playing) => {
-    soundEnabled = playing;
-    deckPlay.innerHTML = playing ? '<span>Ⅱ</span> PAUSE ROOM MIX' : '<span>▶</span> PLAY ROOM MIX';
-    deckStatus.textContent = playing ? 'PLAYING · ORIGINAL ROOM MIX' : 'STANDBY · SELECT A MOOD';
-    deckLed.classList.toggle('is-live', playing);
-    if (playing) startAmbience(selectedMood, deckVolume);
-    else stopAmbience();
-  };
   document.querySelectorAll('[data-album]').forEach((button) => button.addEventListener('click', () => {
     const albumId = button.dataset.album;
-    document.querySelectorAll('[data-album]').forEach((item) => item.classList.toggle('selected', item === button));
-    const player = $('#spotify-player');
-    player.src = 'https://open.spotify.com/embed/album/' + albumId + '?utm_source=generator&theme=0';
+    document.querySelectorAll('[data-album]').forEach((item) => {
+      const selected = item === button;
+      item.classList.toggle('selected', selected);
+      item.setAttribute('aria-pressed', String(selected));
+    });
+    $('#spotify-player').src = 'https://open.spotify.com/embed/album/' + albumId + '?utm_source=generator&theme=0';
+    $('#spotify-open').href = button.dataset.url;
   }));
   deckToggle.addEventListener('click', () => {
     const open = deck.hidden;
@@ -178,20 +167,6 @@ function setupEvents() {
     deck.hidden = true;
     deckToggle.setAttribute('aria-expanded', 'false');
   });
-  deckPlay.addEventListener('click', () => setDeckState(!soundEnabled));
-  volume.addEventListener('input', () => {
-    deckVolume = Number(volume.value) / 100;
-    volumeValue.value = volume.value + '%';
-    volumeValue.textContent = volume.value + '%';
-    const master = ambienceNodes[ambienceNodes.length - 1];
-    if (master?.gain && audioContext) master.gain.setTargetAtTime(deckVolume * 0.12, audioContext.currentTime, 0.12);
-  });
-  document.querySelectorAll('[data-mood]').forEach((button) => button.addEventListener('click', () => {
-    selectedMood = button.dataset.mood;
-    document.querySelectorAll('[data-mood]').forEach((item) => item.classList.toggle('selected', item === button));
-    if (soundEnabled) { stopAmbience(); startAmbience(selectedMood, deckVolume); }
-    deckStatus.textContent = soundEnabled ? 'PLAYING · ' + button.querySelector('span').textContent : 'READY · ' + button.querySelector('span').textContent + ' SELECTED';
-  }));
 }
 
 function onPointerDown(event) {
