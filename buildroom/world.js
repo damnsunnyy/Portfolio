@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 import { createMonitor } from './portfolio-screens.js';
-import { createSpotifyMiniScreen } from './spotify-mini-screen.js';
 
 // The layered carpet follows Joan Ramos Refusta's MIT-licensed shell-texturing
 // approach. See THIRD_PARTY_NOTICES.md for attribution and the full notice.
@@ -228,6 +227,40 @@ function buildFurniture() {
   buildChair();
   buildLamp();
   buildRubiksCube();
+}
+
+function createSpotifyMiniScreen() {
+  const albums = [
+    { id: '0OAv7DCME2AV4q1KPO95HY', name: 'ICEMAN' },
+    { id: '4gvyJRNQPBb1kOWqwZjUYI', name: 'HABIBTI / FOMO' },
+    { id: '1lXY618HWkwYKJWBRYR4MK', name: 'MORE LIFE' },
+  ];
+  const root = document.createElement('section');
+  root.className = 'spotify-mini-screen';
+  root.setAttribute('aria-label', 'Spotify mini player');
+  root.innerHTML = `
+    <header class="spotify-mini-head"><span class="spotify-mini-brand"><i></i> SPOTIFY</span><span>DESK PLAYER</span></header>
+    <nav class="spotify-mini-albums" aria-label="Choose album">
+      ${albums.map((album, index) => `<button type="button" data-album="${album.id}" class="${index === 0 ? 'selected' : ''}" aria-pressed="${index === 0}">${album.name}</button>`).join('')}
+    </nav>
+    <iframe title="Spotify album player" src="https://open.spotify.com/embed/album/0OAv7DCME2AV4q1KPO95HY?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="eager"></iframe>
+    <footer class="spotify-mini-foot"><span>LISTEN ON SPOTIFY</span><a href="https://open.spotify.com/album/0OAv7DCME2AV4q1KPO95HY" target="_blank" rel="noopener noreferrer">FULL PLAYER ↗</a></footer>`;
+  root.addEventListener('pointerdown', event => event.stopPropagation());
+  root.addEventListener('wheel', event => event.stopPropagation());
+  root.addEventListener('click', event => {
+    const button = event.target.closest('[data-album]');
+    if (!button) return;
+    const album = albums.find(item => item.id === button.dataset.album);
+    if (!album) return;
+    root.querySelectorAll('[data-album]').forEach(item => {
+      const selected = item === button;
+      item.classList.toggle('selected', selected);
+      item.setAttribute('aria-pressed', String(selected));
+    });
+    root.querySelector('iframe').src = `https://open.spotify.com/embed/album/${album.id}?utm_source=generator&theme=0`;
+    root.querySelector('.spotify-mini-foot a').href = `https://open.spotify.com/album/${album.id}`;
+  });
+  return root;
 }
 
 function buildSpotifyMiniDisplay(parent) {
