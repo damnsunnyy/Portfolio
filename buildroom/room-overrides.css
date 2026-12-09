@@ -490,3 +490,111 @@
 .room-nav #reset-camera{border-left:1px solid #d4e8df25;margin-left:2px;padding-left:10px}
 @media(max-width:780px){.room-nav{gap:1px;padding:4px}.room-nav button,.room-nav a{height:32px;padding:0 7px;min-width:42px}}
 @media(max-width:420px){.room-nav{gap:0;padding:3px 4px;max-width:calc(100vw - 12px)}.room-nav button,.room-nav a{height:30px;padding:0 5px;min-width:37px}.room-nav button b,.room-nav a b{font-size:5.5px}.room-nav .nav-icon,.room-nav .nav-icon svg{width:13px;height:13px}}
+
+
+/* Bespoke studio HUD — precision metal, warm glass, restrained mint. */
+.hud-top{
+  height:82px;padding:0 clamp(22px,5vw,72px);
+  border-bottom:1px solid #d7e7d51a;
+  background:linear-gradient(180deg,#0b1110e8 0%,#111a17a8 72%,#111a1700 100%);
+  backdrop-filter:blur(16px) saturate(125%);
+  -webkit-backdrop-filter:blur(16px) saturate(125%);
+}
+.brand{gap:14px;position:relative;letter-spacing:.16em;color:#f1f1e9;font-size:10px}
+.brand-mark{
+  width:58px;height:58px;flex-basis:58px;border-radius:17px;
+  border:1px solid #b7e2cb55;
+  background:linear-gradient(145deg,#c4f4df18,#17342f8c 54%,#0a1514c9);
+  box-shadow:0 8px 24px #0008,inset 0 1px #ffffff32,inset 0 -9px 18px #65b9a512,0 0 28px #55c5c51c;
+}
+.brand-mark::before{inset:4px;border:1px solid #c5f3d51c;border-radius:12px;transform:none}
+.brand-mark::after{content:"";position:absolute;top:8px;left:11px;width:17px;height:1px;background:#effff0a8;transform:rotate(-35deg);box-shadow:0 0 8px #c7f5df80}
+.brand-mark svg{width:53px;height:53px;filter:drop-shadow(0 4px 5px #020b0baa) drop-shadow(0 0 8px #6bd6c044)}
+.brand>span:last-child{position:relative;padding-left:13px}
+.brand>span:last-child:before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:1px;background:linear-gradient(180deg,transparent,#a5d6bc80,transparent)}
+.brand small{margin-top:6px;color:#9db2a6;font-size:7px;letter-spacing:.25em}
+.top-actions a{
+  display:inline-flex;align-items:center;gap:12px;padding:10px 15px;
+  border:1px solid #d6e6d52b;border-radius:4px;
+  background:linear-gradient(135deg,#ffffff0c,#ffffff03);
+  box-shadow:inset 0 1px #ffffff12;
+  color:#dce9df;font-size:8px;letter-spacing:.16em;
+  transition:all .22s ease;
+}
+.top-actions a:after{content:"↗";color:#c5ee79;font-size:12px}
+.top-actions a:hover{border-color:#b9e4bd8a;background:#b9e4bd12;transform:translateY(-2px);box-shadow:0 8px 22px #0005,inset 0 1px #ffffff20}
+.room-nav{
+  left:50%;bottom:25px;gap:4px;padding:7px;
+  border:1px solid #d5e8dc38;border-radius:13px;
+  background:linear-gradient(155deg,#1c2925f2 0%,#101916ee 52%,#0a1110f5 100%);
+  box-shadow:0 18px 52px #0009,0 3px 12px #0007,inset 0 1px #ffffff24,inset 0 -1px #0008;
+  backdrop-filter:blur(22px) saturate(145%);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+}
+.room-nav:before{
+  content:"";position:absolute;left:13px;right:13px;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,#d8f1df5c 20%,#d8f1df20 80%,transparent);
+  pointer-events:none;
+}
+.room-nav button,.room-nav a{
+  position:relative;min-width:59px;height:49px;padding:5px 10px 4px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  border:1px solid transparent;border-radius:8px;background:transparent;
+  color:#aebdb3;font-size:7px;letter-spacing:.13em;
+  transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.room-nav .nav-icon{width:19px;height:19px;display:grid;place-items:center;color:#b4cbbd}
+.room-nav .nav-icon svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.55;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.room-nav button b,.room-nav a b{font:500 6.5px var(--mono);letter-spacing:.14em}
+.room-nav button:hover,.room-nav a:hover,.room-nav button.active{
+  transform:translateY(-3px);color:#f0f6ec;
+  border-color:#c9e8d13d;
+  background:linear-gradient(180deg,#d8f5e51c,#d8f5e507);
+  box-shadow:0 7px 17px #0005,inset 0 1px #ffffff20;
+}
+.room-nav button:hover .nav-icon,.room-nav a:hover .nav-icon,.room-nav button.active .nav-icon{color:#d4f0bd}
+.room-nav button[data-focus="spotify"]{min-width:67px;color:#d3e6d7}
+.room-nav button[data-focus="spotify"] .nav-icon{color:#1ed760}
+.room-nav button[data-focus="spotify"] .nav-icon svg{stroke:#1ed760;filter:drop-shadow(0 0 4px #1ed76055)}
+.room-nav button[data-focus="spotify"]:hover,.room-nav button[data-focus="spotify"].active{
+  border-color:#1ed76066;background:linear-gradient(180deg,#1ed76022,#1ed76009);
+  box-shadow:0 7px 20px #0006,0 0 16px #1ed76012,inset 0 1px #b9ffd52a;
+}
+.room-nav #reset-camera{
+  min-width:52px;margin-left:5px;padding-left:12px;
+  border-left:1px solid #d5e8dc28;border-radius:0 7px 7px 0;
+}
+.room-nav #reset-camera .nav-icon{color:#d1bd91}
+.room-nav #reset-camera:hover{border-color:#d6c18b55;background:#d6c18b12}
+@media(max-width:780px){
+ .hud-top{height:67px;padding:0 17px}
+ .brand{gap:9px;font-size:8px}
+ .brand-mark{width:43px;height:43px;flex-basis:43px;border-radius:13px}
+ .brand-mark svg{width:43px;height:43px}
+ .brand>span:last-child{padding-left:9px}
+ .brand small{font-size:6px;letter-spacing:.18em}
+ .top-actions a{padding:8px 10px;font-size:7px}
+ .room-nav{bottom:12px;gap:2px;padding:5px;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}
+ .room-nav::-webkit-scrollbar{display:none}
+ .room-nav button,.room-nav a{min-width:48px;height:43px;padding:4px 7px}
+ .room-nav button[data-focus="spotify"]{min-width:55px}
+ .room-nav #reset-camera{min-width:44px;margin-left:2px;padding-left:8px}
+}
+@media(max-width:420px){
+ .hud-top{height:59px;padding:0 11px}
+ .brand{font-size:7px;gap:7px}
+ .brand-mark{width:38px;height:38px;flex-basis:38px}
+ .brand-mark svg{width:39px;height:39px}
+ .brand small{font-size:5.5px;letter-spacing:.14em}
+ .top-actions a{padding:7px 8px;font-size:6.5px}
+ .room-nav{bottom:9px;gap:1px;padding:4px}
+ .room-nav button,.room-nav a{min-width:42px;height:39px;padding:3px 5px}
+ .room-nav button[data-focus="spotify"]{min-width:49px}
+ .room-nav button b,.room-nav a b{font-size:5.5px}
+ .room-nav .nav-icon,.room-nav .nav-icon svg{width:16px;height:16px}
+ .room-nav #reset-camera{min-width:39px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .brand-mark{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease}
+ .brand:hover .brand-mark{transform:translateY(-2px) rotate(-2deg);box-shadow:0 12px 30px #0009,inset 0 1px #ffffff38,0 0 30px #62d5c34a}
+}
