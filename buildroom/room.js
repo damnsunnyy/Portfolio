@@ -205,6 +205,11 @@ function onSceneClick(event) {
   const data = hit.object.userData.action ? hit.object.userData : hit.object.parent.userData;
   if (data.action === 'arcade') focus('arcade');
   if (data.action === 'leftScreen' || data.action === 'rightScreen') focus(data.action);
+  if (data.action === 'poster') {
+    const poster = hit.object;
+    poster.scale.setScalar(1.035);
+    setTimeout(() => poster.scale.setScalar(1), 220);
+  }
   $('#object-label').textContent = data.label;
   setTimeout(() => { $('#object-label').textContent = ''; }, 1900);
 }
