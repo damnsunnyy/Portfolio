@@ -53,6 +53,7 @@ try {
   if (renderer.compileAsync) await renderer.compileAsync(scene, camera);
   renderer.render(scene, camera);
   cssRenderer.render(scene, camera);
+  $('#fallback').hidden = true;
   loading.classList.add('done');
   animate();
 } catch (error) {
