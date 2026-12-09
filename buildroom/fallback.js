@@ -1,15 +1,4 @@
 (() => {
-  // Never leave visitors behind an endless loading screen if the CDN or GPU is slow.
-  window.setTimeout(() => {
-    const loading = document.querySelector('#loading');
-    const fallback = document.querySelector('#fallback');
-    if (!loading || loading.classList.contains('done') || !fallback) return;
-    fallback.hidden = false;
-    const note = fallback.querySelector('p');
-    if (note) note.textContent = 'The 3D room is taking longer than expected to initialize. You can still browse the portfolio links while it finishes.';
-    loading.classList.add('done');
-  }, 9000);
-
   const showFallback = (message) => {
     const fallback = document.querySelector('#fallback');
     const loading = document.querySelector('#loading');
