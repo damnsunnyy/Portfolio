@@ -317,3 +317,8 @@
 /* Keep the floating intro out of the way when a monitor is opened. */
 .scene-title { transition: opacity .28s ease, transform .28s ease, visibility .28s ease; }
 .scene-title.is-dismissed { opacity: 0; visibility: hidden; transform: translateY(-10px); }
+
+
+/* The 3D room's floating hero sits in front of the CSS3D monitor plane. Keep the monitor readable by removing those world-overlay labels; the monitor already contains the profile introduction and navigation. */
+.experience > .scene-title,
+.experience > .interaction-hint { display: none !important; }
