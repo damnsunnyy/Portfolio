@@ -146,27 +146,7 @@ function setupEvents() {
   });
   $('#reset-camera').addEventListener('click', resetCamera);
   document.querySelectorAll('[data-focus]').forEach((button) => button.addEventListener('click', () => focus(button.dataset.focus)));
-  const deck = $('#sound-deck');
-  const deckToggle = $('#deck-toggle');
-  document.querySelectorAll('[data-album]').forEach((button) => button.addEventListener('click', () => {
-    const albumId = button.dataset.album;
-    document.querySelectorAll('[data-album]').forEach((item) => {
-      const selected = item === button;
-      item.classList.toggle('selected', selected);
-      item.setAttribute('aria-pressed', String(selected));
-    });
-    $('#spotify-player').src = 'https://open.spotify.com/embed/album/' + albumId + '?utm_source=generator&theme=0';
-    $('#spotify-open').href = button.dataset.url;
-  }));
-  deckToggle.addEventListener('click', () => {
-    const open = deck.hidden;
-    deck.hidden = !open;
-    deckToggle.setAttribute('aria-expanded', String(open));
-  });
-  $('#deck-close').addEventListener('click', () => {
-    deck.hidden = true;
-    deckToggle.setAttribute('aria-expanded', 'false');
-  });
+
 }
 
 function onPointerDown(event) {
