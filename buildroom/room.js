@@ -12,8 +12,8 @@ const cssHost = $('#css3d');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clock = new THREE.Clock();
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#7a827c');
-scene.fog = new THREE.Fog('#747c77', 13, 28);
+scene.background = new THREE.Color('#27332f');
+scene.fog = new THREE.Fog('#27332f', 15, 31);
 
 let renderer;
 let cssRenderer;
@@ -25,6 +25,8 @@ let activeTurn = null;
 let pointerStart = null;
 let chair;
 let steamUniform;
+let windowLightRef;
+let lampLightRef;
 let mats;
 let box;
 let cylinder;
@@ -98,12 +100,12 @@ function setupLighting() {
   key.shadow.normalBias = 0.025;
   key.shadow.radius = 3;
   scene.add(key);
-  const windowLight = new THREE.PointLight(0x9bc7bf, 34, 12, 2);
-  windowLight.position.set(-4.4, 3.2, -3.3);
-  scene.add(windowLight);
-  const lamp = new THREE.PointLight(0xffc982, 25, 6, 2);
-  lamp.position.set(2.1, 2.55, -1.15);
-  scene.add(lamp);
+  windowLightRef = new THREE.PointLight(0x9bc7bf, 34, 12, 2);
+  windowLightRef.position.set(-4.4, 3.2, -3.3);
+  scene.add(windowLightRef);
+  lampLightRef = new THREE.PointLight(0xffc982, 25, 6, 2);
+  lampLightRef.position.set(2.1, 2.55, -1.15);
+  scene.add(lampLightRef);
 }
 
 function addCSSScreen(element, position, scale, rotation = [0, 0, 0]) {
@@ -259,8 +261,12 @@ function animate() {
   if (disposed) return;
   requestAnimationFrame(animate);
   const delta = Math.min(clock.getDelta(), 0.04);
-  if (chair) chair.rotation.y += delta * 0.32;
+  const elapsed = clock.elapsedTime;
+  if (chair) chair.rotation.y += delta * 0.085;
+  if (rubik && !activeTurn) rubik.rotation.y += delta * 0.055;
   if (steamUniform) steamUniform.uTime.value += delta;
+  if (windowLightRef) windowLightRef.intensity = 33 + Math.sin(elapsed * 0.42) * 1.3;
+  if (lampLightRef) lampLightRef.intensity = 24 + Math.sin(elapsed * 0.8 + 1.4) * 0.7;
   if (activeTurn) updateRubikTurn(delta);
   controls?.update();
   renderer.render(scene, camera);
