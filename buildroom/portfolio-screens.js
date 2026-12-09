@@ -8,8 +8,8 @@ export function createMonitor({ scene, box, mats, interactables, focusPoints, ad
   group.name = name;
   group.position.set(x, 1.82, -2.23);
   box(group, `${name}-monitor-shell`, [2.06, 1.28, 0.16], [0, 0.28, 0], mats.dark);
-  box(group, `${name}-bezel`, [1.96, 1.18, 0.035], [0, 0.29, 0.094], mats.black);
-  const glass = new THREE.Mesh(new THREE.PlaneGeometry(1.86, 1.08), new THREE.MeshBasicMaterial({ color: '#101717' }));
+  box(group, `${name}-bezel`, [1.91, 1.12, 0.035], [0, 0.29, 0.094], mats.black);
+  const glass = new THREE.Mesh(new THREE.PlaneGeometry(1.79, 1.0), new THREE.MeshBasicMaterial({ color: '#101717' }));
   glass.position.set(0, 0.29, 0.116);
   glass.name = `${name}-screen-surface`;
   group.add(glass);
@@ -22,7 +22,7 @@ export function createMonitor({ scene, box, mats, interactables, focusPoints, ad
   interactables.push(glass);
   glass.userData = { action: name, label };
   const screen = makePortfolioScreen(name === 'leftScreen' ? 'about' : 'projects');
-  addCSSScreen(screen, [x, 2.11, -2.103], [1.86 / 560, 1.08 / 330, 1]);
+  addCSSScreen(screen, [x, 2.11, -2.103], [1.79 / 560, 1.0 / 330, 1]);
   focusPoints[name] = { position: new THREE.Vector3(x + 0.04, 2.2, 0.65), target: new THREE.Vector3(x, 2.1, -2.1) };
 }
 
