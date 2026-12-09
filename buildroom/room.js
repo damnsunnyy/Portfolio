@@ -47,15 +47,28 @@ try {
   createArcade({ scene, mats, box, cylinder, interactables, focusPoints, addCSSScreen });
   setupControls();
   setupEvents();
-  loadingStatus.textContent = 'Finishing the room…';
+  loadingStatus.textContent = 'Rendering the studio…';
   resize();
-  loadingStatus.textContent = 'Optimizing shaders and lighting…';
-  if (renderer.compileAsync) await renderer.compileAsync(scene, camera);
+
+  // Do not await compileAsync here. On some browsers / GPUs its parallel
+  // shader compilation promise can take an excessive time, leaving the
+  // loading overlay covering an otherwise usable scene.
   renderer.render(scene, camera);
   cssRenderer.render(scene, camera);
+
   $('#fallback').hidden = true;
   loading.classList.add('done');
   animate();
+
+  // Warm shaders only after the first visible frame; this is strictly
+  // optional and must never gate the interactive room.
+  if (renderer.compileAsync) {
+    requestAnimationFrame(() => {
+      renderer.compileAsync(scene, camera).catch((error) => {
+        console.warn('Background shader warm-up skipped:', error);
+      });
+    });
+  }
 } catch (error) {
   console.error('Buildroom could not start:', error.stack || error);
   const fallback = $('#fallback');
@@ -67,11 +80,11 @@ try {
 
 function setupRenderers() {
   try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false, powerPreference: 'high-performance' });
   } catch (error) {
     throw new Error(`WebGL is unavailable. ${error.message}`);
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.15 : 1.5));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1 : 1.25));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.04;
@@ -94,7 +107,7 @@ function setupLighting() {
   const key = new THREE.DirectionalLight(0xffe9cd, 3.1);
   key.position.set(-5, 9, 6);
   key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.mapSize.set(512, 512);
   key.shadow.camera.left = -7;
   key.shadow.camera.right = 7;
   key.shadow.camera.top = 8;
