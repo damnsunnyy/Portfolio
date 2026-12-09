@@ -32,7 +32,7 @@
     };
     if (status) status.textContent = 'Loading the 3D engine…';
     const timeout = window.setTimeout(() => fail(new Error('The 3D engine did not finish loading within 12 seconds.')), 12000);
-    import('./room.js?v=isometric-diorama-20261209').then(() => window.clearTimeout(timeout)).catch((error) => {
+    import('./room.js?v=centered-right-15pct-20261209').then(() => window.clearTimeout(timeout)).catch((error) => {
       window.clearTimeout(timeout);
       fail(error);
     });
