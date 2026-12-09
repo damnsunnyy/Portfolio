@@ -432,7 +432,7 @@ function buildChair() {
   // the original slow idle swivel in room.js continues to work unchanged.
   chair = new THREE.Group();
   chair.name = 'Gaming chair';
-  chair.position.set(-0.2, 0, 0.15);
+  chair.position.set(3.15, 0, 0.15);
   const upholstery = new THREE.MeshStandardMaterial({ color: '#171f22', roughness: 0.82 });
   const centerPad = new THREE.MeshStandardMaterial({ color: '#303a3d', roughness: 0.94 });
   const accent = new THREE.MeshStandardMaterial({ color: '#00bfae', emissive: '#006d64', emissiveIntensity: 0.38, roughness: 0.48 });
