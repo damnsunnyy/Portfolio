@@ -17,7 +17,31 @@
   <style>.fallback[hidden]{display:none}</style>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"}}</script>
   <script defer src="fallback.js"></script>
-  <script type="module" src="room.js"></script>
+  <script>
+    (() => {
+      let settled = false;
+      const loading = document.getElementById('loading');
+      const fallback = document.getElementById('fallback');
+      const status = document.getElementById('loading-status');
+      const fail = (reason) => {
+        if (settled) return;
+        settled = true;
+        const message = reason && (reason.message || String(reason));
+        const note = fallback && fallback.querySelector('p');
+        if (note) note.textContent = 'The 3D room could not start: ' + (message || 'the 3D module did not initialize') + '. You can still use the portfolio links.';
+        if (status) status.textContent = '3D startup failed — portfolio links are available.';
+        if (fallback) fallback.hidden = false;
+        if (loading) loading.classList.add('done');
+        console.error('Portfolio 3D boot failed:', reason);
+      };
+      window.addEventListener('studio-ready', () => { settled = true; });
+      window.addEventListener('studio-failed', (event) => fail(event.detail));
+      import('./room.js').catch(fail);
+      setTimeout(() => {
+        if (!settled) fail(new Error('3D startup exceeded 12 seconds; check WebGL support or the module CDN connection'));
+      }, 12000);
+    })();
+  </script>
 </head>
 <body>
   <div class="loading" id="loading" role="status"><span class="loading-mark">S<span>.</span></span><p>Preparing the studio</p><div class="loading-track"><i></i></div><small id="loading-status">Preparing WebGL…</small></div>
