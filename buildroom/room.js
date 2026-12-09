@@ -163,6 +163,12 @@ function setupEvents() {
     if (playing) startAmbience(selectedMood, deckVolume);
     else stopAmbience();
   };
+  document.querySelectorAll('[data-album]').forEach((button) => button.addEventListener('click', () => {
+    const albumId = button.dataset.album;
+    document.querySelectorAll('[data-album]').forEach((item) => item.classList.toggle('selected', item === button));
+    const player = $('#spotify-player');
+    player.src = 'https://open.spotify.com/embed/album/' + albumId + '?utm_source=generator&theme=0';
+  }));
   deckToggle.addEventListener('click', () => {
     const open = deck.hidden;
     deck.hidden = !open;
