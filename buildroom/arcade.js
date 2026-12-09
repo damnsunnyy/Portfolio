@@ -6,21 +6,37 @@ export function createArcade({ scene, mats, box, cylinder, interactables, focusP
   const cabinet = new THREE.Group();
   cabinet.name = 'Arcade Machine';
   cabinet.position.set(4.55, 0, -0.1);
-  box(cabinet, 'arcade-body', [1.18, 1.72, 0.72], [0, 0.92, 0], new THREE.MeshStandardMaterial({ color: '#394841', roughness: 0.45 }));
-  box(cabinet, 'arcade-top', [1.28, 0.18, 0.82], [0, 1.83, -0.02], new THREE.MeshStandardMaterial({ color: '#1f2b27', roughness: 0.4 }));
-  const screenMesh = box(cabinet, 'arcade-screen-hit', [0.98, 0.62, 0.025], [0, 1.36, 0.38], mats.black);
+  const cabinetBody = new THREE.MeshStandardMaterial({ color: '#293a34', roughness: 0.48 });
+  const cabinetTrim = new THREE.MeshStandardMaterial({ color: '#b69a67', metalness: 0.48, roughness: 0.38 });
+  const cabinetAccent = new THREE.MeshStandardMaterial({ color: '#17231f', roughness: 0.34 });
+  box(cabinet, 'arcade-base-plinth', [1.34, 0.24, 0.86], [0, 0.12, 0], cabinetAccent);
+  box(cabinet, 'arcade-body', [1.18, 1.72, 0.72], [0, 0.98, 0], cabinetBody);
+  box(cabinet, 'arcade-top', [1.34, 0.2, 0.86], [0, 1.91, -0.02], cabinetAccent);
+  // Framed marquee and inset side panels give the cabinet a finished arcade silhouette.
+  box(cabinet, 'arcade-marquee-frame', [0.98, 0.24, 0.055], [0, 1.72, 0.39], cabinetTrim);
+  box(cabinet, 'arcade-marquee-face', [0.91, 0.18, 0.025], [0, 1.72, 0.425], new THREE.MeshStandardMaterial({ color: '#34483a', emissive: '#172b1e', emissiveIntensity: 0.22, roughness: 0.36 }));
+  for (const side of [-1, 1]) {
+    box(cabinet, 'arcade-side-rail', [0.055, 1.48, 0.055], [side * 0.585, 0.98, 0.375], cabinetTrim);
+    box(cabinet, 'arcade-side-inlay', [0.018, 0.88, 0.035], [side * 0.594, 0.98, -0.12], new THREE.MeshStandardMaterial({ color: side < 0 ? '#b16d50' : '#78917a', roughness: 0.62 }));
+  }
+  box(cabinet, 'arcade-screen-surround', [1.08, 0.72, 0.075], [0, 1.34, 0.385], cabinetTrim);
+  box(cabinet, 'arcade-screen-bezel', [1.015, 0.655, 0.035], [0, 1.34, 0.43], cabinetAccent);
+  const screenMesh = box(cabinet, 'arcade-screen-hit', [0.98, 0.62, 0.025], [0, 1.34, 0.455], mats.black);
   screenMesh.userData = { action: 'arcade', label: 'ARCADE / SNAKE' };
   interactables.push(screenMesh);
-  box(cabinet, 'arcade-control-deck', [0.98, 0.24, 0.48], [0, 0.87, 0.31], mats.dark).rotation.x = -0.14;
+  box(cabinet, 'arcade-control-deck', [1.02, 0.25, 0.5], [0, 0.83, 0.34], mats.dark).rotation.x = -0.14;
+  box(cabinet, 'arcade-control-deck-edge', [1.04, 0.045, 0.48], [0, 0.94, 0.34], cabinetTrim).rotation.x = -0.14;
   for (let i = 0; i < 3; i += 1) cylinder(cabinet, 'arcade-button', 0.07, 0.07, 0.04, [0.18 + i * 0.16, 0.99, 0.38], new THREE.MeshStandardMaterial({ color: ['#e4bc5b', '#d26c54', '#7ec58a'][i] }), 14);
   cylinder(cabinet, 'arcade-joystick', 0.045, 0.045, 0.24, [-0.22, 0.99, 0.31], mats.metal);
   const ball = new THREE.Mesh(new THREE.SphereGeometry(0.095, 14, 10), new THREE.MeshStandardMaterial({ color: '#c85c4d', roughness: 0.3 }));
   ball.position.set(-0.22, 1.13, 0.31);
   cabinet.add(ball);
-  box(cabinet, 'arcade-coin-slot', [0.3, 0.12, 0.03], [0, 0.35, 0.37], mats.black);
+  box(cabinet, 'arcade-coin-slot-bezel', [0.38, 0.17, 0.045], [0, 0.39, 0.375], cabinetTrim);
+  box(cabinet, 'arcade-coin-slot', [0.28, 0.075, 0.025], [0, 0.39, 0.405], mats.black);
+  box(cabinet, 'arcade-lower-vent', [0.52, 0.025, 0.025], [0, 0.65, 0.373], cabinetTrim);
   scene.add(cabinet);
   const game = makeArcadeScreen();
-  addCSSScreen(game, [4.55, 1.36, 0.3], [0.98 / 560, 0.62 / 330, 1]);
+  addCSSScreen(game, [4.55, 1.34, 0.468], [0.98 / 560, 0.62 / 330, 1]);
   focusPoints.arcade = { position: new THREE.Vector3(4.55, 1.72, 2.65), target: new THREE.Vector3(4.55, 1.35, 0.3) };
   interactables.push(cabinet.children[0]);
   cabinet.children[0].userData = { action: 'arcade', label: 'ARCADE / SNAKE' };
