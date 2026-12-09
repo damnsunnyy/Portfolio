@@ -31,6 +31,7 @@ let cylinder;
 let disposed = false;
 let soundEnabled = false;
 let audioContext;
+let ambienceNodes = [];
 let focusAnimation = 0;
 const interactables = [];
 const focusPoints = {};
@@ -97,10 +98,10 @@ function setupLighting() {
   key.shadow.normalBias = 0.025;
   key.shadow.radius = 3;
   scene.add(key);
-  const windowLight = new THREE.PointLight(0xaacde2, 26, 11, 2);
+  const windowLight = new THREE.PointLight(0x9bc7bf, 34, 12, 2);
   windowLight.position.set(-4.4, 3.2, -3.3);
   scene.add(windowLight);
-  const lamp = new THREE.PointLight(0xffcf85, 18, 5, 2);
+  const lamp = new THREE.PointLight(0xffc982, 25, 6, 2);
   lamp.position.set(2.1, 2.55, -1.15);
   scene.add(lamp);
 }
@@ -147,8 +148,11 @@ function setupEvents() {
     const button = event.currentTarget;
     soundEnabled = button.getAttribute('aria-pressed') !== 'true';
     button.setAttribute('aria-pressed', String(soundEnabled));
-    button.textContent = soundEnabled ? 'SOUND ON' : 'SOUND OFF';
-    if (soundEnabled) playTone(640, 0.055);
+    button.textContent = soundEnabled ? 'AMBIENCE ON' : 'AMBIENCE OFF';
+    if (soundEnabled) {
+      startAmbience();
+      playTone(640, 0.07);
+    } else stopAmbience();
   });
 }
 
@@ -281,6 +285,51 @@ function updateRubikTurn(delta) {
 }
 
 function escapeHTML(value) { return String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char])); }
+
+function startAmbience() {
+  try {
+    audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
+    if (audioContext.state === 'suspended') audioContext.resume();
+    if (ambienceNodes.length) return;
+    const master = audioContext.createGain();
+    master.gain.setValueAtTime(0.0001, audioContext.currentTime);
+    master.gain.exponentialRampToValueAtTime(0.035, audioContext.currentTime + 2.2);
+    master.connect(audioContext.destination);
+    const voices = [
+      { frequency: 110, type: 'sine', gain: 0.34, detune: -3 },
+      { frequency: 164.81, type: 'sine', gain: 0.19, detune: 2 },
+      { frequency: 220, type: 'triangle', gain: 0.055, detune: 0 },
+    ];
+    voices.forEach((voice) => {
+      const oscillator = audioContext.createOscillator();
+      const level = audioContext.createGain();
+      oscillator.type = voice.type;
+      oscillator.frequency.value = voice.frequency;
+      oscillator.detune.value = voice.detune;
+      level.gain.value = voice.gain;
+      oscillator.connect(level).connect(master);
+      oscillator.start();
+      ambienceNodes.push(oscillator, level);
+    });
+    ambienceNodes.push(master);
+  } catch (error) {
+    console.warn('Ambient audio is unavailable:', error);
+  }
+}
+
+function stopAmbience() {
+  if (!ambienceNodes.length) return;
+  const master = ambienceNodes[ambienceNodes.length - 1];
+  if (master?.gain) {
+    master.gain.cancelScheduledValues(audioContext.currentTime);
+    master.gain.setTargetAtTime(0.0001, audioContext.currentTime, 0.18);
+  }
+  const nodes = ambienceNodes;
+  ambienceNodes = [];
+  window.setTimeout(() => nodes.forEach((node) => {
+    try { if (node.stop) node.stop(); node.disconnect(); } catch {}
+  }), 900);
+}
 
 function playTone(frequency, duration) {
   if (!soundEnabled) return;
