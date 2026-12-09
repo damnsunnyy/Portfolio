@@ -6,3 +6,9 @@
 .room-nav button[data-focus="spotify"] span { color:#1ed760; }
 .room-nav button[data-focus="spotify"]:hover,
 .room-nav button[data-focus="spotify"].active { background:#1ed76020; color:#bdf4ce; }
+
+/* Shared transparent monogram treatment for the loading screen. */
+.loading-mark{width:76px;height:76px;display:grid;place-items:center;margin-bottom:4px;filter:drop-shadow(0 5px 12px #53c5b955)}
+.loading-mark svg{width:76px;height:76px;overflow:visible}
+.loading-mark::before{content:"";position:absolute;width:84px;height:84px;border:1px solid #80d8c52b;border-radius:24px;background:radial-gradient(circle,#5bb7b51a,transparent 72%);pointer-events:none}
+@media(max-width:420px){.brand-mark{width:40px;height:40px;flex-basis:40px}.brand-mark svg{width:44px;height:44px}}
