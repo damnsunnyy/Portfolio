@@ -52,7 +52,10 @@ try {
   });
 } catch (error) {
   console.error('Buildroom could not start:', error.stack || error);
-  $('#fallback').hidden = false;
+  const fallback = $('#fallback');
+  const note = fallback.querySelector('p');
+  if (note) note.textContent = `3D startup error: ${error?.message || String(error)}. Please refresh once; if it persists, this diagnostic identifies the exact failure.`;
+  fallback.hidden = false;
   loading.classList.add('done');
 }
 
