@@ -457,22 +457,28 @@
 }
 
 
-/* Tiny Spotify display physically mounted on the desk. */
-.spotify-mini-screen {
-  width:320px;height:245px;overflow:hidden;display:flex;flex-direction:column;
-  padding:7px 8px 6px;border:1px solid #c9b887;border-radius:7px;
+/* Compact YouTube player embedded in the physical desk display. */
+.youtube-mini-screen {
+  width:320px;height:290px;overflow:hidden;display:flex;flex-direction:column;
+  padding:6px 7px 5px;border:1px solid #c9b887;border-radius:7px;
   background:linear-gradient(145deg,#17231e,#0b110f 78%);
   color:#eee9dc;font-family:'DM Sans',Arial,sans-serif;
   box-shadow:0 0 0 3px #111a16,0 8px 24px #000a;
   -webkit-font-smoothing:antialiased;
 }
-.spotify-mini-head {height:20px;flex:none;display:flex;align-items:center;justify-content:space-between;color:#a9b9aa;font:7px 'DM Mono',monospace;letter-spacing:.12em}
-.spotify-mini-brand {display:flex;align-items:center;gap:5px;color:#e8eadf;font-weight:700}
-.spotify-mini-brand i {width:7px;height:7px;border-radius:50%;background:#1ed760;box-shadow:0 0 8px #1ed76088}
-.spotify-mini-albums {height:29px;flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:2px 0 5px}
-.spotify-mini-albums button {min-width:0;padding:0 3px;border:1px solid #b8cbb52b;border-radius:3px;background:#ffffff08;color:#c6d0c6;font:6px 'DM Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-.spotify-mini-albums button.selected {border-color:#1ed760;color:#e9fff0;background:#1ed76018}
-.spotify-mini-screen iframe {display:block;flex:1;min-height:0;width:100%;height:152px;border:0;border-radius:5px;background:#121212}
-.spotify-mini-foot {height:19px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 2px;color:#91a095;font:6px 'DM Mono',monospace;letter-spacing:.08em}
-.spotify-mini-foot a {color:#b7d6a2;text-decoration:none}
-.spotify-mini-foot a:hover {color:#fff}
+.youtube-mini-head {height:17px;flex:none;display:flex;align-items:center;justify-content:space-between;color:#a9b9aa;font:7px 'DM Mono',monospace;letter-spacing:.1em}
+.youtube-mini-brand {display:flex;align-items:center;gap:5px;color:#e8eadf;font-weight:700}
+.youtube-mini-brand i {width:7px;height:7px;border-radius:2px;background:#f22;box-shadow:0 0 8px #f224}
+.youtube-mini-albums {height:22px;flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:2px 0 4px}
+.youtube-mini-albums button,.youtube-mini-tracks button {min-width:0;padding:0 3px;border:1px solid #b8cbb52b;border-radius:3px;background:#ffffff08;color:#c6d0c6;font:6px 'DM Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.youtube-mini-albums button.selected,.youtube-mini-tracks button.selected {border-color:#c9b887;color:#fff2d8;background:#c9b8871c}
+.youtube-mini-tracks {height:22px;flex:none;display:flex;gap:4px;margin:0 0 4px}
+.youtube-mini-tracks button {flex:1}
+.youtube-mini-player {height:200px;min-height:200px;flex:none;width:100%;overflow:hidden;border-radius:5px;background:#080b0a}
+.youtube-mini-player iframe {display:block;width:100%;height:200px;border:0}
+.youtube-mini-placeholder {height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(ellipse at center,#26352e,#090e0c 75%);color:#d8c89f;text-align:center}
+.youtube-mini-placeholder b {font:700 9px 'DM Mono',monospace;letter-spacing:.16em}
+.youtube-mini-placeholder span {color:#9ca99e;font:7px 'DM Mono',monospace}
+.youtube-mini-foot {height:17px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 2px;color:#91a095;font:6px 'DM Mono',monospace;letter-spacing:.08em}
+.youtube-mini-foot a {color:#e3cfa0;text-decoration:none}
+.youtube-mini-foot a:hover {color:#fff}
