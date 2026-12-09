@@ -266,7 +266,7 @@ function buildSpotifyMiniDisplay(parent) {
   // A compact third display replaces the right speaker and sits clear of the mug and lamp.
   const display = new THREE.Group();
   display.name = 'Spotify desk display';
-  display.position.set(2.48, 0, -0.28);
+  display.position.set(2.30, 0, -0.28);
   box(display, 'spotify-mini-display-shell', [1.08, 0.86, 0.11], [0, 1.78, 0], mats.dark);
   box(display, 'spotify-mini-display-bezel', [1.025, 0.805, 0.028], [0, 1.78, 0.065], mats.black);
   box(display, 'spotify-mini-display-inner-trim', [0.99, 0.77, 0.012], [0, 1.78, 0.084], new THREE.MeshStandardMaterial({ color: '#b8a77d', metalness: 0.58, roughness: 0.34 }));
@@ -274,7 +274,7 @@ function buildSpotifyMiniDisplay(parent) {
   box(display, 'spotify-mini-display-base', [0.48, 0.05, 0.28], [0, 1.25, 0.015], mats.metal);
   parent.add(display);
   const screen = createSpotifyMiniScreen();
-  addCSSScreen(screen, [2.73, 1.78, -2.03], [0.96 / 320, 0.75 / 245, 1]);
+  addCSSScreen(screen, [2.55, 1.78, -2.03], [0.96 / 320, 0.75 / 245, 1]);
 }
 
 function buildKeyboard(parent, x, y, z) {
