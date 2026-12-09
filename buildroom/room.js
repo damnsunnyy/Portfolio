@@ -146,16 +146,46 @@ function setupEvents() {
   });
   $('#reset-camera').addEventListener('click', resetCamera);
   document.querySelectorAll('[data-focus]').forEach((button) => button.addEventListener('click', () => focus(button.dataset.focus)));
-  $('#sound-toggle').addEventListener('click', (event) => {
-    const button = event.currentTarget;
-    soundEnabled = button.getAttribute('aria-pressed') !== 'true';
-    button.setAttribute('aria-pressed', String(soundEnabled));
-    button.textContent = soundEnabled ? 'AMBIENCE ON' : 'AMBIENCE OFF';
-    if (soundEnabled) {
-      startAmbience();
-      playTone(640, 0.07);
-    } else stopAmbience();
+  const deck = $('#sound-deck');
+  let selectedMood = 'afterhours';
+  let deckVolume = 0.28;
+  const deckToggle = $('#deck-toggle');
+  const deckPlay = $('#deck-play');
+  const volume = $('#deck-volume');
+  const volumeValue = $('#deck-volume-value');
+  const deckStatus = $('#deck-status');
+  const deckLed = $('#deck-led');
+  const setDeckState = (playing) => {
+    soundEnabled = playing;
+    deckPlay.innerHTML = playing ? '<span>Ⅱ</span> PAUSE ROOM MIX' : '<span>▶</span> PLAY ROOM MIX';
+    deckStatus.textContent = playing ? 'PLAYING · ORIGINAL ROOM MIX' : 'STANDBY · SELECT A MOOD';
+    deckLed.classList.toggle('is-live', playing);
+    if (playing) startAmbience(selectedMood, deckVolume);
+    else stopAmbience();
+  };
+  deckToggle.addEventListener('click', () => {
+    const open = deck.hidden;
+    deck.hidden = !open;
+    deckToggle.setAttribute('aria-expanded', String(open));
   });
+  $('#deck-close').addEventListener('click', () => {
+    deck.hidden = true;
+    deckToggle.setAttribute('aria-expanded', 'false');
+  });
+  deckPlay.addEventListener('click', () => setDeckState(!soundEnabled));
+  volume.addEventListener('input', () => {
+    deckVolume = Number(volume.value) / 100;
+    volumeValue.value = volume.value + '%';
+    volumeValue.textContent = volume.value + '%';
+    const master = ambienceNodes[ambienceNodes.length - 1];
+    if (master?.gain && audioContext) master.gain.setTargetAtTime(deckVolume * 0.12, audioContext.currentTime, 0.12);
+  });
+  document.querySelectorAll('[data-mood]').forEach((button) => button.addEventListener('click', () => {
+    selectedMood = button.dataset.mood;
+    document.querySelectorAll('[data-mood]').forEach((item) => item.classList.toggle('selected', item === button));
+    if (soundEnabled) { stopAmbience(); startAmbience(selectedMood, deckVolume); }
+    deckStatus.textContent = soundEnabled ? 'PLAYING · ' + button.querySelector('span').textContent : 'READY · ' + button.querySelector('span').textContent + ' SELECTED';
+  }));
 }
 
 function onPointerDown(event) {
@@ -292,49 +322,78 @@ function updateRubikTurn(delta) {
 
 function escapeHTML(value) { return String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char])); }
 
-function startAmbience() {
+function startAmbience(mood = 'afterhours', volume = 0.28) {
   try {
     audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
     if (audioContext.state === 'suspended') audioContext.resume();
     if (ambienceNodes.length) return;
+    const now = audioContext.currentTime;
     const master = audioContext.createGain();
-    master.gain.setValueAtTime(0.0001, audioContext.currentTime);
-    master.gain.exponentialRampToValueAtTime(0.035, audioContext.currentTime + 2.2);
+    master.gain.setValueAtTime(0.0001, now);
+    master.gain.exponentialRampToValueAtTime(Math.max(0.0001, volume * 0.12), now + 2.8);
     master.connect(audioContext.destination);
-    const voices = [
-      { frequency: 110, type: 'sine', gain: 0.34, detune: -3 },
-      { frequency: 164.81, type: 'sine', gain: 0.19, detune: 2 },
-      { frequency: 220, type: 'triangle', gain: 0.055, detune: 0 },
-    ];
-    voices.forEach((voice) => {
+
+    const profiles = {
+      afterhours: { notes: [55, 82.41, 110, 164.81], bass: 55, filter: 760, pulse: 0.07 },
+      fomo: { notes: [65.41, 98, 130.81, 196], bass: 65.41, filter: 1180, pulse: 0.16 },
+      bluehour: { notes: [73.42, 110, 146.83, 220], bass: 73.42, filter: 520, pulse: 0.045 }
+    };
+    const profile = profiles[mood] || profiles.afterhours;
+    const filter = audioContext.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = profile.filter;
+    filter.Q.value = 0.7;
+    filter.connect(master);
+
+    const padGain = audioContext.createGain();
+    padGain.gain.value = 0.26;
+    padGain.connect(filter);
+    profile.notes.forEach((frequency, index) => {
       const oscillator = audioContext.createOscillator();
-      const level = audioContext.createGain();
-      oscillator.type = voice.type;
-      oscillator.frequency.value = voice.frequency;
-      oscillator.detune.value = voice.detune;
-      level.gain.value = voice.gain;
-      oscillator.connect(level).connect(master);
-      oscillator.start();
-      ambienceNodes.push(oscillator, level);
+      const voiceGain = audioContext.createGain();
+      oscillator.type = index === 0 ? 'triangle' : 'sine';
+      oscillator.frequency.value = frequency;
+      oscillator.detune.value = index % 2 ? -5 : 4;
+      voiceGain.gain.value = index === 0 ? 0.55 : 0.16 / (index * 0.55);
+      oscillator.connect(voiceGain).connect(padGain);
+      oscillator.start(now);
+      ambienceNodes.push(oscillator, voiceGain);
     });
-    ambienceNodes.push(master);
+
+    const sub = audioContext.createOscillator();
+    const subGain = audioContext.createGain();
+    sub.type = 'sine';
+    sub.frequency.value = profile.bass / 2;
+    subGain.gain.value = 0.22;
+    sub.connect(subGain).connect(master);
+    sub.start(now);
+
+    const lfo = audioContext.createOscillator();
+    const lfoDepth = audioContext.createGain();
+    lfo.type = 'sine';
+    lfo.frequency.value = mood === 'fomo' ? 0.19 : 0.075;
+    lfoDepth.gain.value = profile.filter * profile.pulse;
+    lfo.connect(lfoDepth).connect(filter.frequency);
+    lfo.start(now);
+
+    ambienceNodes.push(sub, subGain, lfo, lfoDepth, filter, padGain, master);
   } catch (error) {
-    console.warn('Ambient audio is unavailable:', error);
+    console.warn('Room audio is unavailable:', error);
   }
 }
 
 function stopAmbience() {
   if (!ambienceNodes.length) return;
-  const master = ambienceNodes[ambienceNodes.length - 1];
-  if (master?.gain) {
-    master.gain.cancelScheduledValues(audioContext.currentTime);
-    master.gain.setTargetAtTime(0.0001, audioContext.currentTime, 0.18);
-  }
   const nodes = ambienceNodes;
+  const master = nodes[nodes.length - 1];
+  if (master?.gain && audioContext) {
+    master.gain.cancelScheduledValues(audioContext.currentTime);
+    master.gain.setTargetAtTime(0.0001, audioContext.currentTime, 0.22);
+  }
   ambienceNodes = [];
   window.setTimeout(() => nodes.forEach((node) => {
     try { if (node.stop) node.stop(); node.disconnect(); } catch {}
-  }), 900);
+  }), 1200);
 }
 
 function playTone(frequency, duration) {
