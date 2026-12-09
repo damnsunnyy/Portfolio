@@ -263,7 +263,7 @@ function buildFurniture() {
 
   const deskNeon = new THREE.MeshStandardMaterial({
     name: 'neon-desk-strip', color: '#b9fff0', emissive: '#0ee4cf',
-    emissiveIntensity: 1.8, metalness: 0.1, roughness: 0.25,
+    emissiveIntensity: 1.25, metalness: 0.1, roughness: 0.25,
   });
   box(desk, 'neon-desk-edge', [5.9, 0.035, 0.035], [0, 1.075, 0.79], deskNeon, { castShadow: false, receiveShadow: false });
 
