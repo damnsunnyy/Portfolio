@@ -104,7 +104,8 @@ function setupRenderers() {
   camera = new THREE.PerspectiveCamera(innerWidth < 700 ? 54 : 42, 1, 0.1, 100);
   // Keep the default viewpoint in front of the room opening so both side walls
   // face the camera and the architectural neon rails remain visible.
-  camera.position.set(innerWidth < 700 ? 0.2 : 0.55, innerWidth < 700 ? 4.7 : 4.9, innerWidth < 700 ? 17.5 : 14.2);
+  // Start from a gentle three-quarter angle so the desk, chair, and both neon side rails read as one composition.
+  camera.position.set(innerWidth < 700 ? -0.55 : -4.1, innerWidth < 700 ? 4.9 : 5.35, innerWidth < 700 ? 17.5 : 13.4);
 }
 
 function setupLighting() {
