@@ -432,89 +432,6 @@
 }
 
 
-/* Compact floating Sound Deck — matching the warm, cinematic studio UI. */
-#deck-toggle { cursor:pointer; }
-.sound-deck[hidden] { display:none !important; }
-.sound-deck {
-  position:fixed; z-index:30; top:88px; right:clamp(16px,4vw,58px);
-  width:min(370px,calc(100vw - 28px)); padding:21px;
-  color:#eee9dc; background:linear-gradient(150deg,#1b2823f5,#101917f7 72%);
-  border:1px solid #d5bd875e; border-radius:13px;
-  box-shadow:0 28px 90px #000b,inset 0 1px #ffffff13;
-  backdrop-filter:blur(22px); -webkit-backdrop-filter:blur(22px);
-  font-family:'DM Sans',Arial,sans-serif;
-}
-.deck-head {display:flex;align-items:flex-start;justify-content:space-between}
-.deck-kicker,.deck-links-title,.deck-controls label {
-  color:#a7cfc5;font:500 8px 'DM Mono',monospace;letter-spacing:.16em
-}
-.deck-head h2 {margin:5px 0 0;color:#f2eddf;font:500 25px 'DM Sans',sans-serif;letter-spacing:-.045em}
-.deck-head>button {width:30px;height:30px;border:1px solid #d5bd8745;border-radius:50%;background:#ffffff08;color:#eadfc7;font-size:19px;cursor:pointer}
-.deck-subtitle {margin:8px 0 15px;color:#aeb9b1;font-size:11px}
-.deck-status {display:flex;align-items:center;gap:8px;margin-bottom:11px;color:#aeb9b1;font:8px 'DM Mono',monospace;letter-spacing:.1em}
-.deck-status i {width:6px;height:6px;border-radius:50%;background:#6f7b70}
-.deck-status i.is-live {background:#c7ed9b;box-shadow:0 0 12px #c7ed9b;animation:deck-pulse 1.8s infinite}
-@keyframes deck-pulse {50%{opacity:.45;box-shadow:0 0 3px #c7ed9b}}
-.deck-presets {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.deck-presets button {min-width:0;min-height:76px;padding:9px 8px;text-align:left;border:1px solid #b8cbb51f;border-radius:7px;background:#ffffff06;color:#eee9dc;cursor:pointer;transition:.2s}
-.deck-presets button b {display:block;margin-bottom:8px;color:#a7cfc5;font:8px 'DM Mono',monospace}
-.deck-presets button span {display:block;font:600 9px 'DM Sans',sans-serif;letter-spacing:.04em}
-.deck-presets button small {display:block;margin-top:5px;color:#9eaaa1;font-size:8px}
-.deck-presets button:hover,.deck-presets button.selected {border-color:#d5bd8799;background:linear-gradient(145deg,#d5bd8720,#a7cfc50b)}
-.deck-presets button.selected b {color:#e3ca91}
-.deck-controls {display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-top:15px}
-.deck-play {min-height:39px;padding:0 13px;border:1px solid #d5bd8790;border-radius:5px;background:#c5ae7b;color:#17201a;font:600 9px 'DM Mono',monospace;letter-spacing:.06em;cursor:pointer}
-.deck-play:hover {background:#e0ca98}
-.deck-play span {margin-right:6px}
-.deck-controls label {display:flex;gap:8px;align-items:center}
-.deck-controls output {color:#eee9dc}
-.deck-controls input {grid-column:1/-1;width:100%;accent-color:#d5bd87;cursor:pointer}
-.deck-divider {height:1px;margin:15px 0;background:#d5bd8726}
-.deck-links-title {display:flex;justify-content:space-between;margin-bottom:8px}
-.deck-links {display:grid;gap:6px}
-.deck-links a {display:flex;justify-content:space-between;gap:8px;padding:9px 10px;border:1px solid #c4d2c21c;border-radius:5px;color:#eee9dc;text-decoration:none;background:#ffffff05}
-.deck-links a:hover {border-color:#d5bd8770;background:#d5bd8710}
-.deck-links a span {font:600 9px 'DM Sans',sans-serif;letter-spacing:.08em}
-.deck-links a small {color:#9eaaa1;font-size:9px}
-.deck-footnote {margin:11px 0 0;color:#7f8d83;font-size:8px;line-height:1.5}
-@media(max-width:600px) {
-  .sound-deck {top:72px;right:12px;padding:16px}
-  .deck-presets button {min-height:70px;padding:7px 6px}
-  .deck-links a {align-items:flex-start;flex-direction:column;gap:3px}
-}
-
-/* Spotify album selector and embedded player */
-.sound-deck {max-height: min(82vh, 820px); overflow-y:auto; scrollbar-width:thin; scrollbar-color:#8f9b8d transparent}
-.deck-albums {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:13px 0 10px}
-.deck-albums button {min-width:0;min-height:58px;padding:9px 6px;text-align:left;border:1px solid #d5bd8740;border-radius:7px;background:#ffffff08;color:#eee9dc;cursor:pointer}
-.deck-albums button span {display:block;font-size:9px;letter-spacing:.08em;font-weight:700;line-height:1.3}
-.deck-albums button small {display:block;margin-top:5px;color:#9eaaa1;font-size:8px}
-.deck-albums button.selected {border-color:#d5bd87;background:#d5bd8719}
-.spotify-frame {overflow:hidden;border-radius:12px;background:#121212;min-height:352px}
-.spotify-frame iframe {display:block;width:100%;max-width:100%;border:0;border-radius:12px}
-
-
-/* Spotify Free desk: curated albums with an honest hand-off to Spotify. */
-.sound-deck {width:min(410px,calc(100vw - 28px));padding:20px;max-height:min(84vh,790px)}
-.deck-live-label {display:flex;align-items:center;gap:7px;margin-top:14px;color:#a7cfc5;font:8px 'DM Mono',monospace;letter-spacing:.14em}
-.deck-live-label>i {width:6px;height:6px;border-radius:50%;background:#b8d99a;box-shadow:0 0 10px #b8d99a88}
-.deck-account {margin-left:auto;padding:5px 7px;border:1px solid #d5bd8745;border-radius:4px;color:#d7c69f;font-size:7px}
-.deck-subtitle {margin:9px 0 13px}
-.deck-albums button {min-height:62px;transition:border-color .18s,background .18s,transform .18s}
-.deck-albums button:hover {transform:translateY(-1px);border-color:#d5bd8799}
-.deck-albums button:focus-visible,.deck-open-spotify:focus-visible {outline:2px solid #d5bd87;outline-offset:3px}
-.deck-albums button.selected {border-color:#d5bd87;background:linear-gradient(145deg,#d5bd8725,#a7cfc509);box-shadow:inset 0 0 0 1px #d5bd8718}
-.spotify-frame {min-height:352px;border:1px solid #ffffff12;box-shadow:0 12px 34px #0005}
-.deck-open-spotify {display:flex;align-items:center;justify-content:space-between;min-height:42px;margin-top:11px;padding:0 13px;border:1px solid #d5bd8790;border-radius:6px;background:linear-gradient(110deg,#d5bd87,#b9a06c);color:#17201a;text-decoration:none;font:700 9px 'DM Mono',monospace;letter-spacing:.1em;transition:filter .18s,transform .18s}
-.deck-open-spotify:hover {filter:brightness(1.08);transform:translateY(-1px)}
-.deck-open-spotify span {font-size:14px}
-.deck-footnote {margin:10px 1px 0;color:#a0aaa1;font-size:9px;line-height:1.6}
-@media(max-width:600px) {
-  .sound-deck {width:calc(100vw - 24px);right:12px;padding:15px}
-  .deck-albums button {min-height:58px}
-}
-
-
 /* Browser chrome rendered inside each portfolio monitor. */
 .portfolio-screen {position:relative;overflow:hidden}
 .monitor-browser {position:absolute;z-index:20;inset:30px 0 0;display:flex;flex-direction:column;min-width:0;background:#0d1411;color:#e3ebdf;font:9px 'DM Mono',monospace}
@@ -538,3 +455,24 @@
   .monitor-browser-bottom {gap:3px;padding-inline:3px}
   .monitor-browser-bottom button {padding-inline:4px;font-size:6px}
 }
+
+
+/* Tiny Spotify display physically mounted on the desk. */
+.spotify-mini-screen {
+  width:320px;height:245px;overflow:hidden;display:flex;flex-direction:column;
+  padding:7px 8px 6px;border:1px solid #c9b887;border-radius:7px;
+  background:linear-gradient(145deg,#17231e,#0b110f 78%);
+  color:#eee9dc;font-family:'DM Sans',Arial,sans-serif;
+  box-shadow:0 0 0 3px #111a16,0 8px 24px #000a;
+  -webkit-font-smoothing:antialiased;
+}
+.spotify-mini-head {height:20px;flex:none;display:flex;align-items:center;justify-content:space-between;color:#a9b9aa;font:7px 'DM Mono',monospace;letter-spacing:.12em}
+.spotify-mini-brand {display:flex;align-items:center;gap:5px;color:#e8eadf;font-weight:700}
+.spotify-mini-brand i {width:7px;height:7px;border-radius:50%;background:#1ed760;box-shadow:0 0 8px #1ed76088}
+.spotify-mini-albums {height:29px;flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:2px 0 5px}
+.spotify-mini-albums button {min-width:0;padding:0 3px;border:1px solid #b8cbb52b;border-radius:3px;background:#ffffff08;color:#c6d0c6;font:6px 'DM Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.spotify-mini-albums button.selected {border-color:#1ed760;color:#e9fff0;background:#1ed76018}
+.spotify-mini-screen iframe {display:block;flex:1;min-height:0;width:100%;height:152px;border:0;border-radius:5px;background:#121212}
+.spotify-mini-foot {height:19px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 2px;color:#91a095;font:6px 'DM Mono',monospace;letter-spacing:.08em}
+.spotify-mini-foot a {color:#b7d6a2;text-decoration:none}
+.spotify-mini-foot a:hover {color:#fff}
