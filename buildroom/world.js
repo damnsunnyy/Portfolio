@@ -239,7 +239,6 @@ function buildFurniture() {
   const screenContext = { scene, box, mats, interactables, focusPoints, addCSSScreen };
   createMonitor(screenContext, -1.35, 'leftScreen', 'ABOUT / SYSTEM');
   createMonitor(screenContext, 1.0, 'rightScreen', 'PROJECTS / INDEX');
-  buildYouTubeMiniDisplay(desk);
   buildKeyboard(desk, 0.15, 1.29, 0.34);
   buildMouse(1.18, 1.28, -1.37);
   buildSpeaker(-2.55, 1.39, -2.03);
@@ -252,101 +251,6 @@ function buildFurniture() {
   buildChair();
   buildLamp();
   buildRubiksCube();
-}
-
-function createYouTubeMiniScreen() {
-  const albums = [
-    { key: 'more-life', name: 'MORE LIFE', tracks: [
-      { list: 'OLAK5uy_m6m5tNMzZKfMWV61Sx8X-HmlW1La4M7qM', name: 'ALBUM PLAYLIST' },
-      { id: 'LDN_CuuUl2I', name: 'PASSIONFRUIT' },
-    ] },
-    { key: 'iceman', name: 'ICEMAN', tracks: [
-      { id: 'uxNuuys19XE', name: 'MAKE THEM CRY' },
-      { id: 'spjUd9KtIbo', name: 'DUST' },
-    ] },
-    { key: 'habibti', name: 'HABIBTI / FOMO', tracks: [
-      { id: 'eTRERWG3oNk', name: 'CLASSIC PT2' },
-      { id: 'vBk30V8AukM', name: 'SOLAR ECLIPSE' },
-      { id: 'AzUzdpHSUTo', name: 'COLD SHOULDER' },
-    ] },
-  ];
-  const root = document.createElement('section');
-  root.className = 'youtube-mini-screen';
-  root.setAttribute('aria-label', 'Drake YouTube desk player');
-  root.innerHTML = `
-    <header class="youtube-mini-head"><span class="youtube-mini-brand"><i></i> YOUTUBE</span><span>DRAKE / DESK PLAYER</span></header>
-    <nav class="youtube-mini-albums" aria-label="Choose Drake album">
-      ${albums.map((album, index) => `<button type="button" data-album="${album.key}" class="${index === 0 ? 'selected' : ''}" aria-pressed="${index === 0}">${album.name}</button>`).join('')}
-    </nav>
-    <nav class="youtube-mini-tracks" aria-label="Choose track"></nav>
-    <div class="youtube-mini-player" aria-live="polite"><div class="youtube-mini-placeholder"><b>SELECT A TRACK</b><span>Official Drake uploads · Full videos</span></div></div>
-    <footer class="youtube-mini-foot"><span>YOUTUBE · FREE</span><a href="https://www.youtube.com/results?search_query=Drake+More+Life+official+album" target="_blank" rel="noopener noreferrer">FIND MORE ↗</a></footer>`;
-  let activeAlbum = albums[0];
-  const player = root.querySelector('.youtube-mini-player');
-  const trackNav = root.querySelector('.youtube-mini-tracks');
-  const loadTrack = (track, button) => {
-    trackNav.querySelectorAll('button').forEach(item => {
-      const selected = item === button;
-      item.classList.toggle('selected', selected);
-      item.setAttribute('aria-pressed', String(selected));
-    });
-    const frame = document.createElement('iframe');
-    frame.title = `Drake - ${track.name}`;
-    frame.src = track.list
-      ? `https://www.youtube.com/embed/videoseries?list=${track.list}&playsinline=1&rel=0&modestbranding=1`
-      : `https://www.youtube.com/embed/${track.id}?playsinline=1&rel=0&modestbranding=1`;
-    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    frame.allowFullscreen = true;
-    frame.loading = 'lazy';
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    player.replaceChildren(frame);
-    root.querySelector('.youtube-mini-foot a').href = track.list
-      ? `https://www.youtube.com/playlist?list=${track.list}`
-      : `https://www.youtube.com/watch?v=${track.id}`;
-    root.querySelector('.youtube-mini-foot a').textContent = 'OPEN VIDEO ↗';
-  };
-  const renderTracks = () => {
-    trackNav.replaceChildren();
-    activeAlbum.tracks.forEach((track, index) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = track.name;
-      button.setAttribute('aria-pressed', 'false');
-      button.addEventListener('click', () => loadTrack(track, button));
-      trackNav.append(button);
-    });
-    player.innerHTML = '<div class="youtube-mini-placeholder"><b>SELECT A TRACK</b><span>Tap a track to start playback</span></div>';
-    root.querySelector('.youtube-mini-foot a').href = `https://www.youtube.com/results?search_query=${encodeURIComponent('Drake ' + activeAlbum.name + ' official')}`;
-    root.querySelector('.youtube-mini-foot a').textContent = 'FIND MORE ↗';
-  };
-  root.querySelector('.youtube-mini-albums').addEventListener('click', event => {
-    const button = event.target.closest('[data-album]');
-    if (!button) return;
-    activeAlbum = albums.find(album => album.key === button.dataset.album) || albums[0];
-    root.querySelectorAll('[data-album]').forEach(item => {
-      const selected = item === button;
-      item.classList.toggle('selected', selected);
-      item.setAttribute('aria-pressed', String(selected));
-    });
-    renderTracks();
-  });
-  root.addEventListener('pointerdown', event => event.stopPropagation());
-  root.addEventListener('wheel', event => event.stopPropagation());
-  renderTracks();
-  return root;
-}
-
-function buildYouTubeMiniDisplay(parent) {
-  // A small third display physically mounted on the right side of the desk.
-  const display = new THREE.Group();
-  display.position.set(2.05, 0, 0.345);
-  box(display, 'youtube-mini-display-shell', [1.04, 0.95, 0.09], [0, 1.78, 0], mats.dark);
-  box(display, 'youtube-mini-display-bezel', [0.99, 0.90, 0.025], [0, 1.78, 0.052], mats.black);
-  box(display, 'youtube-mini-display-stand', [0.13, 0.27, 0.13], [0, 1.305, -0.005], mats.metal);
-  box(display, 'youtube-mini-display-base', [0.43, 0.045, 0.25], [0, 1.25, 0.025], mats.metal);
-  parent.add(display);
-  const screen = createYouTubeMiniScreen();
-  addCSSScreen(screen, [2.30, 1.78, -1.35], [0.96 / 320, 0.87 / 290, 1]);
 }
 
 function buildKeyboard(parent, x, y, z) {
