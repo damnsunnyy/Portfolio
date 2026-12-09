@@ -10,38 +10,12 @@
   <meta property="og:url" content="https://damnsunnyy.github.io/Portfolio/">
   <title>Shubham Meghani — Interactive Portfolio</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin> 
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js" crossorigin>
   <link rel="stylesheet" href="room.css">
   <link rel="stylesheet" href="room-overrides.css">
   <style>.fallback[hidden]{display:none}</style>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"}}</script>
   <script defer src="fallback.js"></script>
-  <script>
-    (() => {
-      let settled = false;
-      const loading = document.getElementById('loading');
-      const fallback = document.getElementById('fallback');
-      const status = document.getElementById('loading-status');
-      const fail = (reason) => {
-        if (settled) return;
-        settled = true;
-        const message = reason && (reason.message || String(reason));
-        const note = fallback && fallback.querySelector('p');
-        if (note) note.textContent = 'The 3D room could not start: ' + (message || 'the 3D module did not initialize') + '. You can still use the portfolio links.';
-        if (status) status.textContent = '3D startup failed — portfolio links are available.';
-        if (fallback) fallback.hidden = false;
-        if (loading) loading.classList.add('done');
-        console.error('Portfolio 3D boot failed:', reason);
-      };
-      window.addEventListener('studio-ready', () => { settled = true; });
-      window.addEventListener('studio-failed', (event) => fail(event.detail));
-      import('./room.js').catch(fail);
-      setTimeout(() => {
-        if (!settled) fail(new Error('3D startup exceeded 12 seconds; check WebGL support or the module CDN connection'));
-      }, 4500);
-    })();
-  </script>
+  <script type="module" src="room.js"></script>
 </head>
 <body>
   <div class="loading" id="loading" role="status"><span class="loading-mark">S<span>.</span></span><p>Preparing the studio</p><div class="loading-track"><i></i></div><small id="loading-status">Preparing WebGL…</small></div>
@@ -52,7 +26,7 @@
     <header class="hud-top">
       <a class="brand" href="../" aria-label="Shubham Meghani portfolio home"><span class="brand-mark">S<span>.</span></span><span>SHUBHAM MEGHANI<small>INTERACTIVE PORTFOLIO</small></span></a>
       <div class="room-state"><i></i><span>STUDIO ONLINE</span><b>·</b><span>SOFTWARE / DATA / AI</span></div>
-      <div class="top-actions"><button type="button" id="sound-toggle" aria-pressed="false">SOUND OFF</button><a href="../assets/Shubham-Meghani-Resume-2026.pdf" target="_blank" rel="noreferrer">Resume ↗</a></div>
+      <div class="top-actions"><a href="../assets/Shubham-Meghani-Resume-2026.pdf" target="_blank" rel="noreferrer">Resume ↗</a></div>
     </header><nav class="room-nav" aria-label="Portfolio shortcuts">
       <button type="button" data-focus="overview"><span>⌂</span> STUDIO</button>
       <button type="button" data-focus="leftScreen"><span>▣</span> ABOUT</button>
