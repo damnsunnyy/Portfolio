@@ -39,7 +39,18 @@
   </script>
 </head>
 <body>
-  <div class="loading" id="loading" role="status"><span class="loading-mark">S<span>.</span></span><p>Preparing the studio</p><div class="loading-track"><i></i></div><small id="loading-status">Preparing WebGL…</small></div>
+  <div class="loading" id="loading" role="status"><span class="loading-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" focusable="false">
+          <defs>
+            <linearGradient id="loading-sm-metal" x1="8" y1="5" x2="54" y2="59" gradientUnits="userSpaceOnUse"><stop stop-color="#E5FFF0"/><stop offset=".28" stop-color="#8DEBC7"/><stop offset=".62" stop-color="#55B9C5"/><stop offset="1" stop-color="#9AD875"/></linearGradient>
+          </defs>
+          <path d="M32 3.5 55.5 17v30L32 60.5 8.5 47V17Z" fill="#102B31" fill-opacity=".28" stroke="#83D8C3" stroke-width="2.1"/>
+          <path d="M42.7 17.5H25.1l-6.2 7.1 5.9 7.2h16.5l5.9 7.2-6.4 8.4H20.5" fill="none" stroke="#123D43" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 2.2)"/>
+          <path d="M42.7 17.5H25.1l-6.2 7.1 5.9 7.2h16.5l5.9 7.2-6.4 8.4H20.5" fill="none" stroke="url(#loading-sm-metal)" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M19.2 47.5V25.1l12.8 12.4 13.2-12.4v22.4" fill="none" stroke="#DFFFF0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="49.7" cy="13.8" r="3" fill="#D7FF9B" stroke="#F2FFF0"/>
+        </svg>
+      </span><p>Preparing the studio</p><div class="loading-track"><i></i></div><small id="loading-status">Preparing WebGL…</small></div>
   <main class="experience" id="experience" aria-label="Interactive 3D portfolio studio">
     <div class="webgl" id="webgl"></div>
     <div class="css3d" id="css3d"></div>
@@ -61,7 +72,7 @@
           <circle cx="49.7" cy="13.8" r="3" fill="#D7FF9B" stroke="#F2FFF0" stroke-width="1"/>
         </svg>
       </span><span>SHUBHAM MEGHANI<small>INTERACTIVE PORTFOLIO</small></span></a>
-      <div class="room-state"><i></i><span>STUDIO ONLINE</span><b>·</b><span>SOFTWARE / DATA / AI</span></div>
+      
       <div class="top-actions"><a href="../assets/Shubham-Meghani-Resume-2026.pdf" target="_blank" rel="noreferrer">Resume ↗</a></div>
     </header><nav class="room-nav" aria-label="Portfolio shortcuts">
       <button type="button" data-focus="overview"><span>⌂</span> STUDIO</button>
@@ -69,12 +80,13 @@
       <button type="button" data-focus="rightScreen"><span>▦</span> PROJECTS</button>
       <button type="button" data-focus="arcade"><span>▤</span> ARCADE</button>
       <button type="button" data-focus="spotify"><span>♫</span> SPOTIFY</button>
-      <a href="https://github.com/damnsunnyy" target="_blank" rel="noreferrer"><span>↗</span> GITHUB</a>
+      <a href="https://github.com/damnsunnyy" target="_blank" rel="noopener noreferrer"><span>↗</span> GITHUB</a>
+      <a href="https://www.linkedin.com/in/shubham-meghani/" target="_blank" rel="noopener noreferrer"><span>↗</span> LINKEDIN</a>
       <button type="button" id="reset-camera" title="Reset camera position">RESET VIEW <kbd>R</kbd></button>
     </nav>
 
     <div class="object-label" id="object-label" aria-live="polite"></div>
-    <div class="fallback" id="fallback" hidden><div><b>3D view unavailable</b><p>You can still reach the work and contact Shubham directly.</p><a href="https://github.com/damnsunnyy">Browse GitHub ↗</a><a href="../assets/Shubham-Meghani-Resume-2026.pdf">Open résumé ↗</a><a href="mailto:shubham.meghani.work@gmail.com">Contact ↗</a></div></div>
+    <div class="fallback" id="fallback" hidden><div><b>3D view unavailable</b><p>You can still reach the work and contact Shubham directly.</p><a href="https://github.com/damnsunnyy" target="_blank" rel="noopener noreferrer">Browse GitHub ↗</a><a href="../assets/Shubham-Meghani-Resume-2026.pdf" target="_blank" rel="noopener noreferrer">Open résumé ↗</a><a href="mailto:shubham.meghani.work@gmail.com">Contact ↗</a></div></div>
   </main>
 </body>
 </html>
