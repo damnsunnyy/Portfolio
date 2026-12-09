@@ -58,6 +58,7 @@ try {
 
   $('#fallback').hidden = true;
   loading.classList.add('done');
+  window.dispatchEvent(new Event('studio-ready'));
   animate();
 
   // Warm shaders only after the first visible frame; this is strictly
@@ -76,6 +77,7 @@ try {
   if (note) note.textContent = `3D startup error: ${error?.message || String(error)}. Please refresh once; if it persists, this diagnostic identifies the exact failure.`;
   fallback.hidden = false;
   loading.classList.add('done');
+  window.dispatchEvent(new CustomEvent('studio-failed', { detail: error?.message || String(error) }));
 }
 
 function setupRenderers() {
