@@ -49,10 +49,12 @@ try {
   setupEvents();
   loadingStatus.textContent = 'Finishing the room…';
   resize();
-  requestAnimationFrame(() => {
-    loading.classList.add('done');
-    animate();
-  });
+  loadingStatus.textContent = 'Optimizing shaders and lighting…';
+  if (renderer.compileAsync) await renderer.compileAsync(scene, camera);
+  renderer.render(scene, camera);
+  cssRenderer.render(scene, camera);
+  loading.classList.add('done');
+  animate();
 } catch (error) {
   console.error('Buildroom could not start:', error.stack || error);
   const fallback = $('#fallback');
@@ -68,11 +70,11 @@ function setupRenderers() {
   } catch (error) {
     throw new Error(`WebGL is unavailable. ${error.message}`);
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.6 : 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.15 : 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.04;
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = innerWidth >= 760;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   webglHost.appendChild(renderer.domElement);
 
@@ -91,7 +93,7 @@ function setupLighting() {
   const key = new THREE.DirectionalLight(0xffe9cd, 3.1);
   key.position.set(-5, 9, 6);
   key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.mapSize.set(1024, 1024);
   key.shadow.camera.left = -7;
   key.shadow.camera.right = 7;
   key.shadow.camera.top = 8;
