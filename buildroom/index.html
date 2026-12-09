@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101316">
-  <meta name="description" content="Explore Shubham Meghani’s work in an interactive 3D portfolio room.">
-  <meta property="og:title" content="Buildroom — Shubham Meghani">
-  <meta property="og:description" content="Explore software, applied ML, data, and AI projects in an interactive room.">
-  <meta property="og:url" content="https://damnsunnyy.github.io/Portfolio/buildroom/">
-  <title>Buildroom — Shubham Meghani</title>
+  <meta name="description" content="Explore Shubham Meghani's software, applied ML, data, and AI projects in an interactive 3D studio.">
+  <meta property="og:title" content="Shubham Meghani — Interactive Portfolio">
+  <meta property="og:description" content="A hands-on 3D portfolio of software, applied ML, data, and AI projects.">
+  <meta property="og:url" content="https://damnsunnyy.github.io/Portfolio/">
+  <title>Shubham Meghani — Interactive Portfolio</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="room.css">
   <link rel="stylesheet" href="room-overrides.css">
@@ -16,36 +16,22 @@
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"}}</script>
   <script defer src="fallback.js"></script>
   <script type="module" src="room.js"></script>
-
-  <style>
-    html.embedded-room, html.embedded-room body { min-height: 100%; overflow-x: hidden; }
-    html.embedded-room .below-room { display: none; }
-    html.embedded-room .experience { height: 100svh; min-height: 600px; max-height: none; }
-    @media (max-width: 780px) {
-      html.embedded-room .experience { height: 100svh; min-height: 600px; }
-    }
-  </style>
-  <script>
-    if (new URLSearchParams(location.search).has('embed')) {
-      document.documentElement.classList.add('embedded-room');
-    }
-  </script>
 </head>
 <body>
-  <div class="loading" id="loading" role="status"><span class="loading-mark">S<span>.</span></span><p>Setting up the room</p><div class="loading-track"><i></i></div><small id="loading-status">Preparing WebGL…</small></div>
-  <main class="experience" id="experience" aria-label="Interactive 3D portfolio room">
+  <div class="loading" id="loading" role="status"><span class="loading-mark">S<span>.</span></span><p>Preparing the studio</p><div class="loading-track"><i></i></div><small id="loading-status">Preparing WebGL…</small></div>
+  <main class="experience" id="experience" aria-label="Interactive 3D portfolio studio">
     <div class="webgl" id="webgl"></div>
     <div class="css3d" id="css3d"></div>
     <div class="vignette" aria-hidden="true"></div>
     <header class="hud-top">
-      <a class="brand" href="../" aria-label="Back to Shubham Meghani’s portfolio"><span class="brand-mark">S<span>.</span></span><span>SHUBHAM MEGHANI<small>BUILDROOM / 3D</small></span></a>
-      <div class="room-state"><i></i><span>ROOM ONLINE</span><b>·</b><span>SOFTWARE / DATA / AI</span></div>
+      <a class="brand" href="../" aria-label="Shubham Meghani portfolio home"><span class="brand-mark">S<span>.</span></span><span>SHUBHAM MEGHANI<small>INTERACTIVE PORTFOLIO</small></span></a>
+      <div class="room-state"><i></i><span>STUDIO ONLINE</span><b>·</b><span>SOFTWARE / DATA / AI</span></div>
       <div class="top-actions"><a href="../assets/Shubham-Meghani-Resume-2026.pdf" target="_blank" rel="noreferrer">RÉSUMÉ ↗</a><button type="button" id="sound-toggle" aria-pressed="false" title="Enable or mute room sounds">SOUND OFF</button></div>
     </header>
-    <section class="scene-title" aria-label="Introduction"><span>AN INTERACTIVE PORTFOLIO</span><h1>A room for<br><em>things I build.</em></h1><p>Look around. Open a screen. Find a project.</p></section>
-    <div class="interaction-hint" id="interaction-hint"><span class="hint-dot"></span> DRAG TO LOOK AROUND <b>·</b> CLICK THE ROOM OBJECTS</div>
+    <section class="scene-title" aria-label="Introduction"><span>SHUBHAM MEGHANI / DIGITAL STUDIO</span><h1>Ideas into<br><em>things that work.</em></h1><p>Explore the room. Open a screen. Play a little.</p></section>
+    <div class="interaction-hint" id="interaction-hint"><span class="hint-dot"></span> DRAG TO EXPLORE <b>·</b> CLICK OBJECTS TO INTERACT</div>
     <nav class="room-nav" aria-label="Portfolio shortcuts">
-      <button type="button" data-focus="overview"><span>⌂</span> ROOM</button>
+      <button type="button" data-focus="overview"><span>⌂</span> STUDIO</button>
       <button type="button" data-focus="leftScreen"><span>▣</span> ABOUT</button>
       <button type="button" data-focus="rightScreen"><span>▦</span> PROJECTS</button>
       <button type="button" data-focus="arcade"><span>▤</span> ARCADE</button>
@@ -53,12 +39,7 @@
       <button type="button" id="reset-camera" title="Reset camera position">RESET VIEW <kbd>R</kbd></button>
     </nav>
     <div class="object-label" id="object-label" aria-live="polite"></div>
-    <div class="fallback" id="fallback" hidden><div><b>3D view unavailable</b><p>You can still open every project, résumé, and contact link below.</p><a href="../#work">Browse the portfolio ↗</a><a href="map.html">Open the project map ↗</a></div></div>
+    <div class="fallback" id="fallback" hidden><div><b>3D view unavailable</b><p>You can still reach the work and contact Shubham directly.</p><a href="https://github.com/damnsunnyy">Browse GitHub ↗</a><a href="../assets/Shubham-Meghani-Resume-2026.pdf">Open résumé ↗</a><a href="mailto:shubham.meghani.work@gmail.com">Contact ↗</a></div></div>
   </main>
-  <section class="below-room" aria-label="Portfolio links">
-    <div class="below-heading"><span>ROOM DIRECTORY / 001</span><a href="../#work">FULL PORTFOLIO ↗</a></div>
-    <div class="project-directory" id="project-directory"></div>
-    <footer><a href="mailto:shubham.meghani.work@gmail.com">shubham.meghani.work@gmail.com</a><span>PUNE, INDIA · MCA CANDIDATE</span><a href="map.html">LEGACY PROJECT MAP ↗</a></footer>
-  </section>
 </body>
 </html>
