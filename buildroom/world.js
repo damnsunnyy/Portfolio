@@ -428,71 +428,53 @@ function buildShelf() {
 }
 
 function buildChair() {
-  // A proper bucket-style gaming chair, kept inside the same animated group so
-  // the original slow idle swivel in room.js continues to work unchanged.
+  // Height-adjustable studio stool: no backrest, headrest, or arm supports.
+  // Keep the original room position and group animation.
   chair = new THREE.Group();
-  chair.name = 'Gaming chair';
-  chair.position.set(3.15, 0, 0.15);
-  const upholstery = new THREE.MeshStandardMaterial({ color: '#171f22', roughness: 0.82 });
-  const centerPad = new THREE.MeshStandardMaterial({ color: '#303a3d', roughness: 0.94 });
-  const accent = new THREE.MeshStandardMaterial({ color: '#00bfae', emissive: '#006d64', emissiveIntensity: 0.38, roughness: 0.48 });
-  const seam = new THREE.MeshStandardMaterial({ color: '#8b9994', roughness: 0.8 });
+  chair.name = 'Studio stool';
+  chair.position.set(-0.2, 0, 0.15);
 
-  cylinder(chair, 'chair-gas-lift', 0.075, 0.105, 0.68, [0, 0.43, 0], mats.metal);
-  cylinder(chair, 'chair-base-hub', 0.16, 0.14, 0.13, [0, 0.12, 0], mats.dark);
+  const seat = new THREE.MeshStandardMaterial({ color: '#202a29', roughness: 0.78 });
+  const seatInset = new THREE.MeshStandardMaterial({ color: '#35413e', roughness: 0.92 });
+  const trim = new THREE.MeshStandardMaterial({ color: '#00bfae', emissive: '#006d64', emissiveIntensity: 0.22, roughness: 0.48 });
+
+  // Five-wheel weighted base and central height-adjustable column.
+  cylinder(chair, 'stool-base-hub', 0.16, 0.18, 0.14, [0, 0.12, 0], mats.dark);
   for (let i = 0; i < 5; i += 1) {
     const a = i * Math.PI * 2 / 5;
-    const spoke = box(chair, 'gaming-chair-spoke', [0.66, 0.075, 0.105], [Math.cos(a) * 0.29, 0.085, Math.sin(a) * 0.29], mats.dark);
+    const x = Math.cos(a);
+    const z = Math.sin(a);
+    const spoke = box(chair, 'stool-base-spoke', [0.68, 0.075, 0.105], [x * 0.30, 0.085, z * 0.30], mats.dark);
     spoke.rotation.y = -a;
-    cylinder(chair, 'gaming-chair-caster', 0.07, 0.07, 0.13, [Math.cos(a) * 0.59, 0.045, Math.sin(a) * 0.59], mats.black, 12).rotation.z = Math.PI / 2;
+    cylinder(chair, 'stool-caster', 0.075, 0.075, 0.14, [x * 0.61, 0.045, z * 0.61], mats.black, 14).rotation.z = Math.PI / 2;
+  }
+  cylinder(chair, 'stool-gas-lift', 0.075, 0.105, 0.72, [0, 0.53, 0], mats.metal);
+
+  // Circular footrest ring, supported by four slim metal brackets.
+  const footrest = new THREE.Mesh(new THREE.TorusGeometry(0.43, 0.035, 10, 48), mats.metal);
+  footrest.name = 'stool-footrest-ring';
+  footrest.rotation.x = Math.PI / 2;
+  footrest.position.set(0, 0.48, 0);
+  footrest.castShadow = true;
+  chair.add(footrest);
+  for (let i = 0; i < 4; i += 1) {
+    const a = i * Math.PI / 2 + Math.PI / 4;
+    cylinder(chair, 'stool-footrest-support', 0.018, 0.018, 0.36,
+      [Math.cos(a) * 0.43, 0.30, Math.sin(a) * 0.43], mats.metal, 10);
   }
 
-  // Contoured seat cushion and raised side bolsters.
-  box(chair, 'gaming-chair-seat-shell', [1.08, 0.18, 0.91], [0, 0.83, 0], upholstery);
-  box(chair, 'gaming-chair-seat-pad', [0.82, 0.105, 0.72], [0, 0.94, 0.025], centerPad);
-  for (const x of [-0.47, 0.47]) {
-    const bolster = box(chair, 'gaming-chair-seat-bolster', [0.17, 0.19, 0.76], [x, 0.98, 0.02], upholstery);
-    bolster.rotation.z = x < 0 ? -0.09 : 0.09;
-    box(chair, 'gaming-chair-seat-piping', [0.018, 0.018, 0.62], [x * 1.04, 1.075, 0.02], accent, { castShadow: false, receiveShadow: false });
-  }
+  // Broad, softly rounded circular upholstered seat with a restrained edge seam.
+  cylinder(chair, 'stool-seat-shell', 0.56, 0.54, 0.16, [0, 0.98, 0], mats.dark, 48);
+  cylinder(chair, 'stool-seat-cushion', 0.535, 0.535, 0.105, [0, 1.105, 0], seat, 48);
+  cylinder(chair, 'stool-seat-inset', 0.46, 0.46, 0.018, [0, 1.163, 0], seatInset, 48);
+  const seatSeam = new THREE.Mesh(new THREE.TorusGeometry(0.49, 0.012, 8, 48), trim);
+  seatSeam.name = 'stool-seat-piping';
+  seatSeam.position.y = 1.155;
+  seatSeam.rotation.x = Math.PI / 2;
+  chair.add(seatSeam);
 
-  // Tall shoulder-wing backrest with shaped headrest and lumbar support.
-  const backShape = new THREE.Shape();
-  backShape.moveTo(-0.37, 0.02);
-  backShape.quadraticCurveTo(-0.49, 0.04, -0.49, 0.22);
-  backShape.lineTo(-0.46, 0.94);
-  backShape.quadraticCurveTo(-0.45, 1.14, -0.31, 1.22);
-  backShape.quadraticCurveTo(0, 1.31, 0.31, 1.22);
-  backShape.quadraticCurveTo(0.45, 1.14, 0.46, 0.94);
-  backShape.lineTo(0.49, 0.22);
-  backShape.quadraticCurveTo(0.49, 0.04, 0.37, 0.02);
-  backShape.closePath();
-  const backGeometry = new THREE.ExtrudeGeometry(backShape, { depth: 0.16, bevelEnabled: true, bevelSegments: 3, steps: 1, bevelSize: 0.035, bevelThickness: 0.035, curveSegments: 12 });
-  const backrest = new THREE.Mesh(backGeometry, upholstery);
-  backrest.name = 'gaming-chair-winged-backrest';
-  backrest.position.set(0, 1.12, -0.43);
-  backrest.castShadow = true;
-  chair.add(backrest);
-  box(chair, 'gaming-chair-center-back-pad', [0.61, 0.83, 0.055], [0, 1.77, -0.22], centerPad);
-  box(chair, 'gaming-chair-headrest', [0.48, 0.28, 0.12], [0, 2.28, -0.20], upholstery);
-  box(chair, 'gaming-chair-headrest-inset', [0.29, 0.12, 0.025], [0, 2.29, -0.125], accent, { castShadow: false, receiveShadow: false });
-  box(chair, 'gaming-chair-lumbar', [0.55, 0.25, 0.10], [0, 1.48, -0.16], upholstery);
-  box(chair, 'gaming-chair-lumbar-inset', [0.36, 0.10, 0.025], [0, 1.48, -0.095], accent, { castShadow: false, receiveShadow: false });
-  for (const x of [-0.38, 0.38]) {
-    const wing = box(chair, 'gaming-chair-shoulder-wing', [0.15, 0.66, 0.13], [x, 1.94, -0.29], upholstery);
-    wing.rotation.z = x < 0 ? -0.10 : 0.10;
-    box(chair, 'gaming-chair-wing-piping', [0.018, 0.48, 0.018], [x * 1.13, 1.95, -0.205], accent, { castShadow: false, receiveShadow: false });
-  }
-
-  // Adjustable 3D armrests with padded tops.
-  for (const x of [-0.59, 0.59]) {
-    cylinder(chair, 'gaming-chair-arm-post', 0.045, 0.045, 0.35, [x, 0.91, -0.01], mats.metal);
-    box(chair, 'gaming-chair-arm-pad', [0.20, 0.105, 0.49], [x, 1.11, 0.045], upholstery);
-    box(chair, 'gaming-chair-arm-top', [0.15, 0.018, 0.39], [x, 1.17, 0.045], centerPad);
-  }
   scene.add(chair);
 }
-
 function buildLamp() {
   cylinder(scene, 'desk-lamp-base', 0.21, 0.24, 0.08, [2.18, 1.29, -0.6], mats.metal);
   const arm = cylinder(scene, 'desk-lamp-arm', 0.035, 0.035, 0.68, [2.18, 1.62, -0.6], mats.metal);
