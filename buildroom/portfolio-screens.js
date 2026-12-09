@@ -113,7 +113,7 @@ function openMonitorBrowser(root, initialUrl, label) {
   $('.monitor-address', browser).addEventListener('submit', (event) => {
     event.preventDefault();
     let value = address.value.trim();
-    if (value && !/^https?:\\/\\//i.test(value)) value = 'https://' + value;
+    if (value && !/^https?:\/\//i.test(value)) value = 'https://' + value;
     navigate(value);
   });
   navigate(initialUrl, false);
