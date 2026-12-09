@@ -141,6 +141,8 @@ function makePoster(x, y, color, text, ink) {
   texture.colorSpace = THREE.SRGBColorSpace;
   const image = new THREE.Mesh(new THREE.PlaneGeometry(1.03, 1.32), new THREE.MeshBasicMaterial({ map: texture }));
   image.position.z = 0.05;
+  image.userData = { action: 'poster', label: `Studio note: ${text.replace('\\n', ' / ')}` };
+  interactables.push(image);
   group.add(image);
   scene.add(group);
 }
@@ -224,7 +226,6 @@ function buildFurniture() {
   buildPlant(-4.7, 0, -3.3);
   buildShelf();
   buildChair();
-  buildLamp();
   buildRubiksCube();
 }
 
@@ -275,6 +276,10 @@ function buildSpotifyMiniDisplay(parent) {
   parent.add(display);
   const screen = createSpotifyMiniScreen();
   addCSSScreen(screen, [2.55, 1.78, -2.03], [0.96 / 320, 0.75 / 245, 1]);
+  focusPoints.spotify = {
+    position: new THREE.Vector3(2.55, 2.12, 1.55),
+    target: new THREE.Vector3(2.55, 1.78, -2.03),
+  };
 }
 
 function buildKeyboard(parent, x, y, z) {
@@ -347,7 +352,7 @@ function buildPlant(x, y, z) {
     const angle = (i / 8) * Math.PI * 2;
     const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 8), mats.plant);
     leaf.scale.set(0.65, 1.8, 0.42);
-    leaf.position.set(x + Math.cos(angle) * 0.22, y + 1.05 + (i % 3) * 0.13, z + Math.sin(angle) * 0.22);
+    leaf.position.set(x + Math.cos(angle) * 0.22, y + 0.72 + (i % 3) * 0.10, z + Math.sin(angle) * 0.22);
     leaf.rotation.z = Math.cos(angle) * 0.5;
     leaf.rotation.x = Math.sin(angle) * 0.38;
     leaf.castShadow = true;
