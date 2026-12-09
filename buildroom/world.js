@@ -62,17 +62,8 @@ const mats = {
   plant: new THREE.MeshStandardMaterial({ color: '#3d7452', roughness: 0.78 }),
 };
 
-const boxGeometryCache = new Map();
-const cylinderGeometryCache = new Map();
-
 function box(parent, name, size, position, material, options = {}) {
-  const geometryKey = size.join('|');
-  let geometry = boxGeometryCache.get(geometryKey);
-  if (!geometry) {
-    geometry = new THREE.BoxGeometry(...size);
-    boxGeometryCache.set(geometryKey, geometry);
-  }
-  const mesh = new THREE.Mesh(geometry, material);
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
   mesh.name = name;
   mesh.position.set(...position);
   mesh.castShadow = options.castShadow !== false;
@@ -82,13 +73,7 @@ function box(parent, name, size, position, material, options = {}) {
 }
 
 function cylinder(parent, name, radiusTop, radiusBottom, height, position, material, segments = 16) {
-  const geometryKey = [radiusTop, radiusBottom, height, segments].join('|');
-  let geometry = cylinderGeometryCache.get(geometryKey);
-  if (!geometry) {
-    geometry = new THREE.CylinderGeometry(radiusTop, radiusBottom, height, segments);
-    cylinderGeometryCache.set(geometryKey, geometry);
-  }
-  const mesh = new THREE.Mesh(geometry, material);
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radiusTop, radiusBottom, height, segments), material);
   mesh.name = name;
   mesh.position.set(...position);
   mesh.castShadow = true;
@@ -187,40 +172,30 @@ function makePinboard(x, y) {
 }
 
 function makeCarpet() {
-  // One textured surface replaces 32 individually compiled shell shaders.
-  // The woven canvas keeps the warm carpet detail without a shader-per-layer startup cost.
-  const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 384;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#765747';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  let seed = 9173;
-  const random = () => {
-    seed = (seed * 16807) % 2147483647;
-    return (seed - 1) / 2147483646;
-  };
-  for (let i = 0; i < 2600; i += 1) {
-    const x = random() * canvas.width;
-    const y = random() * canvas.height;
-    const length = 2 + random() * 11;
-    const light = random() > 0.52;
-    ctx.strokeStyle = light ? 'rgba(222,188,157,0.12)' : 'rgba(35,23,18,0.13)';
-    ctx.lineWidth = 0.5 + random() * 1.2;
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-    ctx.lineTo(x + length, y + (random() - 0.5) * 2);
-    ctx.stroke();
-  }
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 2;
-  const material = new THREE.MeshStandardMaterial({ map: texture, color: '#ffffff', roughness: 0.98 });
-  const carpet = new THREE.Mesh(new THREE.PlaneGeometry(3.45, 2.35), material);
-  carpet.name = 'woven-carpet';
+  const carpet = new THREE.Group();
   carpet.position.set(-1.45, 0.035, 1.45);
   carpet.rotation.x = -Math.PI / 2;
-  carpet.receiveShadow = true;
+  const count = 32;
+  const geometry = new THREE.PlaneGeometry(3.45, 2.35, 1, 1);
+  for (let i = 0; i < count; i += 1) {
+    const material = new THREE.ShaderMaterial({
+      vertexShader: carpetVertex,
+      fragmentShader: carpetFragment,
+      side: THREE.DoubleSide,
+      uniforms: {
+        uColor: { value: new THREE.Color('#976d58') },
+        uShellCount: { value: count },
+        uShellIndex: { value: i },
+        uShellLength: { value: 0.045 },
+        uDensity: { value: 92 },
+        uThickness: { value: 1.65 },
+      },
+    });
+    const shell = new THREE.Mesh(geometry, material);
+    shell.position.z = i * 0.0007;
+    shell.castShadow = i === count - 1;
+    carpet.add(shell);
+  }
   scene.add(carpet);
 }
 
@@ -239,6 +214,7 @@ function buildFurniture() {
   const screenContext = { scene, box, mats, interactables, focusPoints, addCSSScreen };
   createMonitor(screenContext, -1.35, 'leftScreen', 'ABOUT / SYSTEM');
   createMonitor(screenContext, 1.0, 'rightScreen', 'PROJECTS / INDEX');
+  buildSpotifyMiniDisplay(desk);
   buildKeyboard(desk, 0.15, 1.29, 0.34);
   buildMouse(1.18, 1.28, -1.37);
   buildSpeaker(-2.55, 1.39, -2.03);
@@ -251,6 +227,53 @@ function buildFurniture() {
   buildChair();
   buildLamp();
   buildRubiksCube();
+}
+
+function createSpotifyMiniScreen() {
+  const albums = [
+    { id: '0OAv7DCME2AV4q1KPO95HY', name: 'ICEMAN' },
+    { id: '4gvyJRNQPBb1kOWqwZjUYI', name: 'HABIBTI / FOMO' },
+    { id: '1lXY618HWkwYKJWBRYR4MK', name: 'MORE LIFE' },
+  ];
+  const root = document.createElement('section');
+  root.className = 'spotify-mini-screen';
+  root.setAttribute('aria-label', 'Spotify mini player');
+  root.innerHTML = `
+    <header class="spotify-mini-head"><span class="spotify-mini-brand"><i></i> SPOTIFY</span><span>DESK PLAYER</span></header>
+    <nav class="spotify-mini-albums" aria-label="Choose album">
+      ${albums.map((album, index) => `<button type="button" data-album="${album.id}" class="${index === 0 ? 'selected' : ''}" aria-pressed="${index === 0}">${album.name}</button>`).join('')}
+    </nav>
+    <iframe title="Spotify album player" src="https://open.spotify.com/embed/album/0OAv7DCME2AV4q1KPO95HY?utm_source=generator&theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="eager"></iframe>
+    <footer class="spotify-mini-foot"><span>LISTEN ON SPOTIFY</span><a href="https://open.spotify.com/album/0OAv7DCME2AV4q1KPO95HY" target="_blank" rel="noopener noreferrer">FULL PLAYER ↗</a></footer>`;
+  root.addEventListener('pointerdown', event => event.stopPropagation());
+  root.addEventListener('wheel', event => event.stopPropagation());
+  root.addEventListener('click', event => {
+    const button = event.target.closest('[data-album]');
+    if (!button) return;
+    const album = albums.find(item => item.id === button.dataset.album);
+    if (!album) return;
+    root.querySelectorAll('[data-album]').forEach(item => {
+      const selected = item === button;
+      item.classList.toggle('selected', selected);
+      item.setAttribute('aria-pressed', String(selected));
+    });
+    root.querySelector('iframe').src = `https://open.spotify.com/embed/album/${album.id}?utm_source=generator&theme=0`;
+    root.querySelector('.spotify-mini-foot a').href = `https://open.spotify.com/album/${album.id}`;
+  });
+  return root;
+}
+
+function buildSpotifyMiniDisplay(parent) {
+  // A small, third display physically placed on the right side of the desk.
+  const display = new THREE.Group();
+  display.position.set(2.05, 0, 0.345);
+  box(display, 'spotify-mini-display-shell', [1.04, 0.82, 0.09], [0, 1.78, 0], mats.dark);
+  box(display, 'spotify-mini-display-bezel', [0.99, 0.77, 0.025], [0, 1.78, 0.052], mats.black);
+  box(display, 'spotify-mini-display-stand', [0.13, 0.27, 0.13], [0, 1.305, -0.005], mats.metal);
+  box(display, 'spotify-mini-display-base', [0.43, 0.045, 0.25], [0, 1.25, 0.025], mats.metal);
+  parent.add(display);
+  const screen = createSpotifyMiniScreen();
+  addCSSScreen(screen, [2.30, 1.78, -1.35], [0.96 / 320, 0.75 / 245, 1]);
 }
 
 function buildKeyboard(parent, x, y, z) {
