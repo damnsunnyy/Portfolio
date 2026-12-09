@@ -8,7 +8,7 @@ export function createArcade({ scene, mats, box, cylinder, interactables, focusP
   cabinet.position.set(4.55, 0, -0.1);
   box(cabinet, 'arcade-body', [1.18, 1.72, 0.72], [0, 0.92, 0], new THREE.MeshStandardMaterial({ color: '#394841', roughness: 0.45 }));
   box(cabinet, 'arcade-top', [1.28, 0.18, 0.82], [0, 1.83, -0.02], new THREE.MeshStandardMaterial({ color: '#1f2b27', roughness: 0.4 }));
-  const screenMesh = box(cabinet, 'arcade-screen-hit', [0.88, 0.57, 0.025], [0, 1.36, 0.38], mats.black);
+  const screenMesh = box(cabinet, 'arcade-screen-hit', [0.98, 0.62, 0.025], [0, 1.36, 0.38], mats.black);
   screenMesh.userData = { action: 'arcade', label: 'ARCADE / SNAKE' };
   interactables.push(screenMesh);
   box(cabinet, 'arcade-control-deck', [0.98, 0.24, 0.48], [0, 0.87, 0.31], mats.dark).rotation.x = -0.14;
@@ -20,8 +20,8 @@ export function createArcade({ scene, mats, box, cylinder, interactables, focusP
   box(cabinet, 'arcade-coin-slot', [0.3, 0.12, 0.03], [0, 0.35, 0.37], mats.black);
   scene.add(cabinet);
   const game = makeArcadeScreen();
-  addCSSScreen(game, [4.55, 1.36, 0.3], [0.88 / 560, 0.57 / 330, 1]);
-  focusPoints.arcade = { position: new THREE.Vector3(4.6, 1.95, 4.4), target: new THREE.Vector3(4.55, 1.0, -0.1) };
+  addCSSScreen(game, [4.55, 1.36, 0.3], [0.98 / 560, 0.62 / 330, 1]);
+  focusPoints.arcade = { position: new THREE.Vector3(4.55, 1.72, 2.65), target: new THREE.Vector3(4.55, 1.35, 0.3) };
   interactables.push(cabinet.children[0]);
   cabinet.children[0].userData = { action: 'arcade', label: 'ARCADE / SNAKE' };
 }
