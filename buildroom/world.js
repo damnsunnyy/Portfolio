@@ -155,6 +155,57 @@ function buildRoom() {
   rightNeonFill.position.set(5.75, 3.0, -1.2);
   scene.add(rightNeonFill);
 
+  // Additional high-visibility architectural neon tubes sit on the room's inner edges.
+  // Tube geometry gives the LEDs a rounded, physically present profile instead of thin flat bars.
+  function neonTube(name, points, radius, material) {
+    const curve = new THREE.CatmullRomCurve3(points.map(([x, y, z]) => new THREE.Vector3(x, y, z)));
+    const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, radius, 8, false), material);
+    mesh.name = name;
+    mesh.frustumCulled = false;
+    mesh.renderOrder = 4;
+    scene.add(mesh);
+    return mesh;
+  }
+  const tubeCore = new THREE.MeshBasicMaterial({
+    name: 'neon-tube-core', color: '#8ffff4', toneMapped: false
+  });
+  const tubeHalo = new THREE.MeshBasicMaterial({
+    name: 'neon-glow-tube-halo', color: '#00e8d2', transparent: true,
+    opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false
+  });
+  const amberCore = new THREE.MeshBasicMaterial({
+    name: 'neon-amber-tube-core', color: '#ffd09a', toneMapped: false
+  });
+  const amberHalo = new THREE.MeshBasicMaterial({
+    name: 'neon-glow-amber-tube-halo', color: '#ff8b3d', transparent: true,
+    opacity: 0.28, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false
+  });
+  for (const side of [-1, 1]) {
+    const x = side * 6.27;
+    neonTube('neon-tube-side-core', [[x, 6.48, 4.35], [x, 6.48, -4.7], [x, 0.48, -4.7]], 0.028, tubeCore);
+    neonTube('neon-tube-side-halo', [[x, 6.48, 4.35], [x, 6.48, -4.7], [x, 0.48, -4.7]], 0.105, tubeHalo);
+    neonTube('neon-tube-front-vertical', [[x, 0.48, 4.35], [x, 6.48, 4.35]], 0.018, tubeCore);
+    neonTube('neon-tube-front-vertical-halo', [[x, 0.48, 4.35], [x, 6.48, 4.35]], 0.075, tubeHalo);
+  }
+  neonTube('neon-tube-back-top', [[-6.15, 6.55, -4.72], [6.15, 6.55, -4.72]], 0.024, tubeCore);
+  neonTube('neon-tube-back-top-halo', [[-6.15, 6.55, -4.72], [6.15, 6.55, -4.72]], 0.09, tubeHalo);
+  neonTube('neon-tube-shelf-amber', [[0.75, 3.26, -4.18], [3.45, 3.26, -4.18]], 0.022, amberCore);
+  neonTube('neon-tube-shelf-amber-halo', [[0.75, 3.26, -4.18], [3.45, 3.26, -4.18]], 0.09, amberHalo);
+
+  // Soft translucent floor wash makes the side LEDs visibly reflect into the room.
+  const floorWashMaterial = new THREE.MeshBasicMaterial({
+    color: '#00bfae', transparent: true, opacity: 0.105,
+    blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
+    side: THREE.DoubleSide
+  });
+  for (const side of [-1, 1]) {
+    const wash = new THREE.Mesh(new THREE.PlaneGeometry(1.45, 8.6), floorWashMaterial.clone());
+    wash.name = 'neon-floor-wash';
+    wash.rotation.x = -Math.PI / 2;
+    wash.position.set(side * 5.35, 0.018, -0.1);
+    scene.add(wash);
+  }
+
   // A framed window and soft daylight anchor the desk against the back wall.
   box(scene, 'window-frame', [2.6, 1.88, 0.13], [-4.35, 3.85, -4.88], mats.wood);
   const glass = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 1.62), new THREE.MeshBasicMaterial({ color: '#9dc4cd' }));
