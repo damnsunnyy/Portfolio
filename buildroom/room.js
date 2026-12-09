@@ -102,10 +102,9 @@ function setupRenderers() {
   cssHost.appendChild(cssRenderer.domElement);
 
   camera = new THREE.PerspectiveCamera(innerWidth < 700 ? 54 : 42, 1, 0.1, 100);
-  // Keep the default viewpoint in front of the room opening so both side walls
-  // face the camera and the architectural neon rails remain visible.
-  // Start from a gentle three-quarter angle so the desk, chair, and both neon side rails read as one composition.
-  camera.position.set(innerWidth < 700 ? -0.55 : -4.1, innerWidth < 700 ? 4.9 : 5.35, innerWidth < 700 ? 17.5 : 13.4);
+  // Start from a pulled-back right three-quarter view: the complete studio reads as a miniature set,
+  // while the user can orbit and zoom in to explore individual details.
+  camera.position.set(innerWidth < 700 ? 0.8 : 5.0, innerWidth < 700 ? 6.0 : 6.35, innerWidth < 700 ? 21.5 : 18.2);
 }
 
 function setupLighting() {
@@ -146,11 +145,11 @@ function setupControls() {
   controls.rotateSpeed = 0.38;
   controls.zoomSpeed = 0.72;
   controls.minDistance = 2.0;
-  controls.maxDistance = 17;
+  controls.maxDistance = 26;
   controls.minPolarAngle = 0.35;
   controls.maxPolarAngle = Math.PI * 0.49;
-  controls.minAzimuthAngle = -1.22;
-  controls.maxAzimuthAngle = 1.22;
+  controls.minAzimuthAngle = -Infinity;
+  controls.maxAzimuthAngle = Infinity;
   controls.enablePan = false;
   controls.target.set(0.2, 1.25, -0.75);
   controls.update();
