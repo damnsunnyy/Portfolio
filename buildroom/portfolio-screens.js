@@ -23,7 +23,7 @@ export function createMonitor({ scene, box, mats, interactables, focusPoints, ad
   glass.userData = { action: name, label };
   const screen = makePortfolioScreen(name === 'leftScreen' ? 'about' : 'projects');
   addCSSScreen(screen, [x, 2.11, -2.103], [1.79 / 560, 1.0 / 330, 1]);
-  focusPoints[name] = { position: new THREE.Vector3(x + 0.1, 2.25, 3.1), target: new THREE.Vector3(x, 2.1, -2.1) };
+  focusPoints[name] = { position: new THREE.Vector3(x + 0.04, 2.2, 0.65), target: new THREE.Vector3(x, 2.1, -2.1) };
 }
 
 function makePortfolioScreen(type) {
