@@ -101,10 +101,11 @@ function setupRenderers() {
   cssRenderer.domElement.style.pointerEvents = 'none';
   cssHost.appendChild(cssRenderer.domElement);
 
-  camera = new THREE.PerspectiveCamera(innerWidth < 700 ? 54 : 42, 1, 0.1, 100);
-  // Start from a pulled-back right three-quarter view: the complete studio reads as a miniature set,
-  // while the user can orbit and zoom in to explore individual details.
-  camera.position.set(innerWidth < 700 ? 0.8 : 5.0, innerWidth < 700 ? 6.0 : 6.35, innerWidth < 700 ? 21.5 : 18.2);
+  const viewHeight = innerWidth < 700 ? 12.8 : 10.6;
+  camera = new THREE.OrthographicCamera(-viewHeight * innerWidth / innerHeight / 2, viewHeight * innerWidth / innerHeight / 2, viewHeight / 2, -viewHeight / 2, 0.1, 100);
+  // Orthographic, elevated three-quarter framing gives the studio a Blender-style miniature / isometric feel.
+  // Keep the camera near the open front rather than outside either side wall, so the room's interior remains visible.
+  camera.position.set(innerWidth < 700 ? 7.0 : 7.6, innerWidth < 700 ? 13.0 : 13.4, innerWidth < 700 ? 19.5 : 18.5);
 }
 
 function setupLighting() {
@@ -139,19 +140,21 @@ function addCSSScreen(element, position, scale, rotation = [0, 0, 0]) {
 
 function setupControls() {
   controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(0.2, 1.25, -0.75);
+  controls.target.set(0.1, 2.45, -0.55);
   controls.enableDamping = true;
   controls.dampingFactor = 0.075;
   controls.rotateSpeed = 0.38;
   controls.zoomSpeed = 0.72;
-  controls.minDistance = 2.0;
-  controls.maxDistance = 26;
+  controls.minDistance = 8;
+  controls.maxDistance = 36;
+  controls.minZoom = 0.72;
+  controls.maxZoom = 3.2;
   controls.minPolarAngle = 0.35;
   controls.maxPolarAngle = Math.PI * 0.49;
   controls.minAzimuthAngle = -Infinity;
   controls.maxAzimuthAngle = Infinity;
   controls.enablePan = false;
-  controls.target.set(0.2, 1.25, -0.75);
+  controls.target.set(0.1, 2.45, -0.55);
   controls.update();
   focusPoints.overview = { position: camera.position.clone(), target: controls.target.clone() };
 }
@@ -267,7 +270,8 @@ function resize() {
   const width = webglHost.clientWidth;
   const height = webglHost.clientHeight;
   if (!width || !height) return;
-  camera.aspect = width / height;
+  camera.left = -camera.top * (width / height);
+  camera.right = camera.top * (width / height);
   camera.updateProjectionMatrix();
   renderer.setSize(width, height, false);
   cssRenderer.setSize(width, height);
