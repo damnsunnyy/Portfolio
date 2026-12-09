@@ -64,10 +64,10 @@ function setupRenderers() {
   } catch (error) {
     throw new Error(`WebGL is unavailable. ${error.message}`);
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.35 : 1.7));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.6 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.04;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   webglHost.appendChild(renderer.domElement);
@@ -78,8 +78,8 @@ function setupRenderers() {
   cssRenderer.domElement.style.pointerEvents = 'none';
   cssHost.appendChild(cssRenderer.domElement);
 
-  camera = new THREE.PerspectiveCamera(39, 1, 0.1, 100);
-  camera.position.set(8.6, 6.2, 10.2);
+  camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+  camera.position.set(innerWidth < 700 ? 7.3 : 8.6, innerWidth < 700 ? 5.3 : 6.2, innerWidth < 700 ? 11.3 : 10.2);
 }
 
 function setupLighting() {
@@ -87,12 +87,14 @@ function setupLighting() {
   const key = new THREE.DirectionalLight(0xffe9cd, 3.1);
   key.position.set(-5, 9, 6);
   key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
-  key.shadow.camera.left = -10;
-  key.shadow.camera.right = 10;
-  key.shadow.camera.top = 10;
-  key.shadow.camera.bottom = -8;
-  key.shadow.bias = -0.00025;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.camera.left = -7;
+  key.shadow.camera.right = 7;
+  key.shadow.camera.top = 8;
+  key.shadow.camera.bottom = -6;
+  key.shadow.bias = -0.00012;
+  key.shadow.normalBias = 0.025;
+  key.shadow.radius = 3;
   scene.add(key);
   const windowLight = new THREE.PointLight(0xaacde2, 26, 11, 2);
   windowLight.position.set(-4.4, 3.2, -3.3);
@@ -118,10 +120,10 @@ function setupControls() {
   controls = new OrbitControls(camera, renderer.domElement);
   controls.target.set(0.2, 1.25, -0.75);
   controls.enableDamping = true;
-  controls.dampingFactor = 0.055;
-  controls.rotateSpeed = 0.42;
-  controls.zoomSpeed = 0.8;
-  controls.minDistance = 5.2;
+  controls.dampingFactor = 0.075;
+  controls.rotateSpeed = 0.38;
+  controls.zoomSpeed = 0.72;
+  controls.minDistance = 2.0;
   controls.maxDistance = 17;
   controls.minPolarAngle = 0.35;
   controls.maxPolarAngle = Math.PI * 0.49;
@@ -222,7 +224,7 @@ function focus(key) {
   const startPosition = camera.position.clone();
   const startTarget = controls.target.clone();
   const began = performance.now();
-  const duration = reducedMotion ? 1 : 850;
+  const duration = reducedMotion ? 1 : 1050;
   const tick = (now) => {
     const t = Math.min(1, (now - began) / duration);
     const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -244,13 +246,10 @@ function resize() {
   const height = webglHost.clientHeight;
   if (!width || !height) return;
   camera.aspect = width / height;
-  camera.position.x = innerWidth < 700 ? 7.3 : 8.6;
-  camera.position.y = innerWidth < 700 ? 5.3 : 6.2;
-  camera.position.z = innerWidth < 700 ? 11.3 : 10.2;
   camera.updateProjectionMatrix();
   renderer.setSize(width, height, false);
   cssRenderer.setSize(width, height);
-  if (controls && focusPoints.overview) focusPoints.overview.position.copy(camera.position);
+  
 }
 
 function animate() {
