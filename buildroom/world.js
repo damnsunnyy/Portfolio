@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { createMonitor } from './portfolio-screens.js';
+import { createSpotifyMiniScreen } from './spotify-mini-screen.js';
 
 // The layered carpet follows Joan Ramos Refusta's MIT-licensed shell-texturing
 // approach. See THIRD_PARTY_NOTICES.md for attribution and the full notice.
@@ -214,6 +215,7 @@ function buildFurniture() {
   const screenContext = { scene, box, mats, interactables, focusPoints, addCSSScreen };
   createMonitor(screenContext, -1.35, 'leftScreen', 'ABOUT / SYSTEM');
   createMonitor(screenContext, 1.0, 'rightScreen', 'PROJECTS / INDEX');
+  buildSpotifyMiniDisplay(desk);
   buildKeyboard(desk, 0.15, 1.29, 0.34);
   buildMouse(1.18, 1.28, -1.37);
   buildSpeaker(-2.55, 1.39, -2.03);
@@ -226,6 +228,19 @@ function buildFurniture() {
   buildChair();
   buildLamp();
   buildRubiksCube();
+}
+
+function buildSpotifyMiniDisplay(parent) {
+  // A small, third display physically placed on the right side of the desk.
+  const display = new THREE.Group();
+  display.position.set(2.05, 0, -1.47);
+  box(display, 'spotify-mini-display-shell', [1.04, 0.82, 0.09], [0, 1.64, 0], mats.dark);
+  box(display, 'spotify-mini-display-bezel', [0.99, 0.77, 0.025], [0, 1.64, 0.052], mats.black);
+  box(display, 'spotify-mini-display-stand', [0.13, 0.27, 0.13], [0, 1.19, -0.005], mats.metal);
+  box(display, 'spotify-mini-display-base', [0.43, 0.045, 0.25], [0, 1.075, 0.025], mats.metal);
+  parent.add(display);
+  const screen = createSpotifyMiniScreen();
+  addCSSScreen(screen, [2.05, 1.64, -1.405], [0.96 / 320, 0.75 / 245, 1]);
 }
 
 function buildKeyboard(parent, x, y, z) {
