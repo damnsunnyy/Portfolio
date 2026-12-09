@@ -15,7 +15,28 @@
   <style>.fallback[hidden]{display:none}</style>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"}}</script>
   <script defer src="fallback.js"></script>
-  <script type="module" src="room.js"></script>
+  <script type="module">
+    const loading = document.querySelector('#loading');
+    const status = document.querySelector('#loading-status');
+    const fallback = document.querySelector('#fallback');
+    const fail = (error) => {
+      const message = error?.message || String(error || 'Unknown module loading error');
+      if (status) status.textContent = '3D engine failed to start.';
+      if (fallback) {
+        fallback.hidden = false;
+        const note = fallback.querySelector('p');
+        if (note) note.textContent = '3D startup error: ' + message + '. Your résumé, projects and contact links remain available below.';
+      }
+      if (loading) loading.classList.add('done');
+      console.error('Buildroom module boot failed:', error);
+    };
+    if (status) status.textContent = 'Loading the 3D engine…';
+    const timeout = window.setTimeout(() => fail(new Error('The 3D engine did not finish loading within 12 seconds.')), 12000);
+    import('./room.js').then(() => window.clearTimeout(timeout)).catch((error) => {
+      window.clearTimeout(timeout);
+      fail(error);
+    });
+  </script>
 </head>
 <body>
   <div class="loading" id="loading" role="status"><span class="loading-mark">S<span>.</span></span><p>Preparing the studio</p><div class="loading-track"><i></i></div><small id="loading-status">Preparing WebGL…</small></div>
