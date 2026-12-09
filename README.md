@@ -31,7 +31,7 @@ Ten selected projects are grouped by system scope, technical integration, comple
 
 - [HTML DOM Visualizer](https://github.com/damnsunnyy/HTML-DOM-Visualizer) — custom HTML parser and searchable tree
 
-The [interactive Buildroom](https://damnsunnyy.github.io/Portfolio/buildroom/) is part of this portfolio and presents the same selected projects as a navigable 3D map.
+The [interactive Buildroom](https://damnsunnyy.github.io/Portfolio/buildroom/) is part of this portfolio: an explorable Three.js room with interactive HTML monitors, a playable arcade, a turning Rubik’s cube, and a procedural shader carpet. The earlier CSS project map remains at [`buildroom/map.html`](buildroom/map.html).
 
 ## Publish on GitHub Pages
 

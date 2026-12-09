@@ -1,17 +1,64 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Shubham Meghani — Data Scientist I Resume</title>
-<style>
-@page{size:A4;margin:12mm 15mm}*{box-sizing:border-box}body{margin:0;color:#20231f;font:10.6pt/1.32 Arial,Helvetica,sans-serif}header{text-align:center;border-bottom:1.5px solid #607640;padding-bottom:8px;margin-bottom:11px}h1{font-size:22pt;letter-spacing:.025em;margin:0 0 2px}.headline{font-size:9.5pt;font-weight:700;color:#536533;margin:0 0 4px}.contact{font-size:9pt;line-height:1.4;color:#41453e}a{color:inherit}section{margin:0 0 13px}h2{font-size:10.3pt;letter-spacing:.06em;color:#536533;margin:0 0 5px;padding:0 0 3px;border-bottom:1px solid #cbd2bd}p{margin:3px 0}.skills{display:grid;grid-template-columns:1fr 1fr;column-gap:15px}.skills h2{grid-column:1/-1}.skills p{margin:2px 0}.entry{margin:0 0 10px;break-inside:avoid}.entry-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;font-weight:700}.entry-head span:first-child{flex:1;min-width:0}.entry-head span:last-child{flex:0 1 38%;max-width:38%;font-size:9pt;line-height:1.25;color:#536533;text-align:right;overflow-wrap:anywhere}ul{margin:4px 0 0 17px;padding:0}li{padding-left:0;margin:0 0 4px}.project-link{font-size:9pt;color:#536533;margin-top:2px;overflow-wrap:anywhere}.edu{margin-bottom:2px}
-@media screen{body{max-width:210mm;min-height:297mm;margin:0 auto;padding:12mm 15mm;box-shadow:0 6px 38px #0002}}
-</style></head><body>
-<header><h1>SHUBHAM MEGHANI</h1><p class="headline">DATA SCIENTIST | MACHINE LEARNING · DATA ANALYTICS · GENERATIVE AI</p><div class="contact">Pune, India | 6265280847 | shubham.meghani95@gmail.com<br><a href="https://linkedin.com/in/shubham-meghani/">linkedin.com/in/shubham-meghani/</a> | <a href="https://github.com/damnsunnyy">github.com/damnsunnyy</a></div></header>
-<section><h2>SUMMARY</h2><p>MCA candidate with hands-on experience building machine learning, computer vision, and generative AI projects in Python. Experienced in structuring data workflows, comparing model performance, and documenting results. Comfortable translating requirements into implementation tasks, checking outputs, and resolving issues. Interested in applying reliable analytical methods to data-intensive problems.</p></section>
-<section class="skills"><h2>TECHNICAL SKILLS</h2><p><b>Languages:</b> Python, SQL, Java, C++</p><p><b>Data/ML:</b> Pandas, scikit-learn, PyTorch, NLP, TF-IDF, regression, classification</p><p><b>Analytics:</b> Power BI, DAX, Excel, data reporting</p><p><b>Tools/Platforms:</b> Git, AWS, Azure, MySQL, SQL Server, REST APIs</p></section>
-<section><h2>SELECTED PROJECTS</h2>
-<div class="entry"><div class="entry-head"><span>ModelBench — Reproducible Tabular ML Experiments</span><span>Python · scikit-learn</span></div><ul><li>Built a local-first workflow to compare regression and classification models. Kept preprocessing inside training pipelines to reduce data leakage and added optional cross-validation for model comparisons.</li><li>Created a Python CLI and browser-based lab with portable HTML and JSON reports for reviewing and sharing results.</li></ul><p class="project-link"><a href="https://github.com/damnsunnyy/ModelBench">github.com/damnsunnyy/ModelBench</a></p></div>
-<div class="entry"><div class="entry-head"><span>Stanford Dog Breed Recognition</span><span>Python · PyTorch · EfficientNet-B0</span></div><ul><li>Trained an ImageNet-pretrained EfficientNet-B0 for 120 Stanford dog breeds; the validation-selected checkpoint reached 82.50% validation accuracy and scored 82.26% top-1 accuracy, 82.11% macro precision, 81.84% macro recall, and 81.22% macro F1 on the untouched official 8,580-image test split (single seed).</li><li>Saved per-breed metrics, a confusion matrix, and the trained checkpoint; documented the protocol and results for review and reproduction.</li></ul><p class="project-link"><a href="https://github.com/damnsunnyy/stanford-dog-breed-recognition">github.com/damnsunnyy/stanford-dog-breed-recognition</a></p></div>
-<div class="entry"><div class="entry-head"><span>SANA — Personalized AI Assistant</span><span>Python · Whisper · ElevenLabs · LLM APIs</span></div><ul><li>Designed a voice-driven assistant combining Whisper speech-to-text, language-model APIs, and ElevenLabs text-to-speech to deliver spoken AI responses. Organized components into a modular workflow to support maintenance and future improvements.</li></ul></div>
-</section>
-<section><h2>EXPERIENCE</h2><div class="entry"><div class="entry-head"><span>Web Design Intern — Poho</span><span>2 months</span></div><ul><li>Customized WordPress websites to client requirements, implementing content, layout, and UI updates. Reviewed responsive behavior across screen sizes, resolved visual issues, and coordinated timely changes with teammates.</li></ul></div></section>
-<section><h2>EDUCATION &amp; CERTIFICATION</h2><p class="edu"><b>Master of Computer Applications (MCA)</b> — MIT World Peace University, Pune <i>(Pursuing)</i></p><p class="edu"><b>Bachelor of Computer Applications (BCA)</b> — LNCT College, Bhopal | <b>Embedded Systems Bootcamp</b> — Robonauts India</p></section>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shubham Meghani — Resume</title>
+  <style>
+    @page { size: A4; margin: 12mm 14mm; }
+    * { box-sizing: border-box; }
+    body { max-width: 210mm; margin: 0 auto; padding: 12mm 14mm; color: #20241f; background: #fff; font: 9.4pt/1.28 Arial, Helvetica, sans-serif; }
+    header { text-align: center; padding-bottom: 7px; margin-bottom: 10px; border-bottom: 1.5px solid #536943; }
+    h1 { margin: 0 0 2px; font-size: 21pt; letter-spacing: .04em; }
+    .headline { margin: 0 0 4px; color: #536943; font-size: 9pt; font-weight: 700; letter-spacing: .05em; }
+    .contact { color: #3f443e; font-size: 8.5pt; line-height: 1.4; }
+    a { color: inherit; text-decoration: none; }
+    section { margin: 0 0 9px; }
+    h2 { margin: 0 0 4px; padding-bottom: 2px; color: #536943; border-bottom: 1px solid #cbd2c4; font-size: 9.4pt; letter-spacing: .09em; }
+    p { margin: 2px 0; }
+    .summary { margin-bottom: 8px; }
+    .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 14px; }
+    .skills h2 { grid-column: 1 / -1; }
+    .entry { margin: 0 0 7px; break-inside: avoid; }
+    .entry-head { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; }
+    .entry-head span:last-child { color: #536943; text-align: right; white-space: nowrap; }
+    ul { margin: 3px 0 0 15px; padding: 0; }
+    li { margin: 0 0 2px; }
+    .project-link { margin-top: 2px; color: #536943; font-size: 8pt; }
+    .edu { margin: 2px 0; }
+    @media screen { body { min-height: 297mm; box-shadow: 0 4px 30px #0002; } }
+    @media print { body { padding: 0; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SHUBHAM MEGHANI</h1>
+    <p class="headline">SOFTWARE · APPLIED MACHINE LEARNING · DATA</p>
+    <div class="contact">Pune, India · 6265280847 · <a href="mailto:shubham.meghani.work@gmail.com">shubham.meghani.work@gmail.com</a><br>
+      <a href="https://linkedin.com/in/shubham-meghani/">linkedin.com/in/shubham-meghani</a> · <a href="https://github.com/damnsunnyy">github.com/damnsunnyy</a> · <a href="https://damnsunnyy.github.io/Portfolio/">Portfolio</a>
+    </div>
+  </header>
+
+  <section class="summary"><h2>SUMMARY</h2><p>MCA candidate building practical software and machine-learning workflows. Hands-on experience with leakage-safe model evaluation, computer vision, full-stack applications, APIs, and responsive WordPress delivery. Focused on clear implementation, careful validation, and useful results.</p></section>
+
+  <section class="skills"><h2>TECHNICAL SKILLS</h2>
+    <p><b>Programming:</b> Python, JavaScript, SQL, Java, C++</p><p><b>Data / ML:</b> pandas, scikit-learn, PyTorch, NumPy, classification, regression, evaluation</p>
+    <p><b>Web / APIs:</b> React, Django, FastAPI, Node.js, REST, HTML, CSS</p><p><b>Tools:</b> Git, GitHub Actions, Supabase, MongoDB, Ollama, Power BI</p>
+  </section>
+
+  <section><h2>SELECTED PROJECTS</h2>
+    <div class="entry"><div class="entry-head"><span>Stanford Dog Breed Recognition</span><span>Python · PyTorch · EfficientNet-B0</span></div><ul><li>Trained an ImageNet-pretrained model for 120 breeds; reached 82.26% top-1 accuracy and 81.22% macro F1 on the official 8,580-image test split (single seed).</li><li>Documented the evaluation protocol and saved per-breed metrics, a confusion matrix, and a prediction workflow.</li></ul><p class="project-link"><a href="https://github.com/damnsunnyy/stanford-dog-breed-recognition">github.com/damnsunnyy/stanford-dog-breed-recognition</a></p></div>
+    <div class="entry"><div class="entry-head"><span>ModelBench — Tabular ML Experiments</span><span>Python · scikit-learn</span></div><ul><li>Built a local-first workflow for classification and regression with preprocessing inside training pipelines to reduce leakage.</li><li>Added cross-validation, model comparison, and portable HTML/JSON experiment reports.</li></ul><p class="project-link"><a href="https://github.com/damnsunnyy/ModelBench">github.com/damnsunnyy/ModelBench</a></p></div>
+    <div class="entry"><div class="entry-head"><span>Apply Desk — Job Search and Application Tracker</span><span>JavaScript · Supabase</span></div><ul><li>Built job discovery, résumé preparation, and application tracking with account-scoped records and optional Gmail integration.</li></ul><p class="project-link"><a href="https://github.com/damnsunnyy/ApplyDesk">github.com/damnsunnyy/ApplyDesk</a></p></div>
+    <div class="entry"><div class="entry-head"><span>SANA / Echo — Local Voice Assistant Prototype</span><span>FastAPI · Ollama · React / Electron</span></div><ul><li>Connected speech recognition, local LLM support, and a desktop dashboard through a Python/FastAPI service.</li></ul><p class="project-link"><a href="https://github.com/damnsunnyy/Echo">github.com/damnsunnyy/Echo</a></p></div>
+    <div class="entry"><div class="entry-head"><span>SiteSentry — Website Quality Scanner</span><span>Python · Web auditing</span></div><ul><li>Built a website auditing workflow that produces explainable findings and portable reports.</li></ul><p class="project-link"><a href="https://github.com/damnsunnyy/SiteSentry">github.com/damnsunnyy/SiteSentry</a></p></div>
+  </section>
+
+  <section><h2>EXPERIENCE</h2><div class="entry"><div class="entry-head"><span>Web Design Intern · Poho</span><span>2 months</span></div><ul><li>Customized WordPress pages to client requirements, improved responsive layouts, checked behavior across screen sizes, and coordinated website updates and issue resolution with teammates.</li></ul></div></section>
+
+  <section><h2>EDUCATION</h2>
+    <p class="edu"><b>Master of Computer Applications</b> — MIT World Peace University, Pune <span>· 2025–2027</span></p>
+    <p class="edu"><b>Bachelor of Computer Applications</b> — LNCT Group of Colleges, Bhopal <span>· 2022–2025</span></p>
+  </section>
+</body>
+</html>
