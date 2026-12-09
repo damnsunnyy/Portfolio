@@ -49,17 +49,17 @@ let rubik;
 let rubikPieces = [];
 
 const mats = {
-  wall: new THREE.MeshStandardMaterial({ color: '#c2bcae', roughness: 0.92 }),
-  wallSide: new THREE.MeshStandardMaterial({ color: '#817c75', roughness: 0.94 }),
-  floor: new THREE.MeshStandardMaterial({ color: '#6f6252', roughness: 0.88 }),
-  wood: new THREE.MeshStandardMaterial({ color: '#73553b', roughness: 0.68 }),
-  woodTop: new THREE.MeshStandardMaterial({ color: '#9b7450', roughness: 0.57 }),
-  dark: new THREE.MeshStandardMaterial({ color: '#222421', roughness: 0.49 }),
-  black: new THREE.MeshStandardMaterial({ color: '#0b0d0d', roughness: 0.31 }),
-  metal: new THREE.MeshStandardMaterial({ color: '#68716c', metalness: 0.62, roughness: 0.3 }),
-  green: new THREE.MeshStandardMaterial({ color: '#63775a', roughness: 0.83 }),
-  fabric: new THREE.MeshStandardMaterial({ color: '#777b73', roughness: 0.98 }),
-  plant: new THREE.MeshStandardMaterial({ color: '#496d45', roughness: 0.87 }),
+  wall: new THREE.MeshStandardMaterial({ color: '#777f75', roughness: 0.94 }),
+  wallSide: new THREE.MeshStandardMaterial({ color: '#303b38', roughness: 0.92 }),
+  floor: new THREE.MeshStandardMaterial({ color: '#292d2a', roughness: 0.76 }),
+  wood: new THREE.MeshStandardMaterial({ color: '#49352a', roughness: 0.55 }),
+  woodTop: new THREE.MeshStandardMaterial({ color: '#79583d', roughness: 0.42 }),
+  dark: new THREE.MeshStandardMaterial({ color: '#17211e', roughness: 0.38, metalness: 0.12 }),
+  black: new THREE.MeshStandardMaterial({ color: '#080d0c', roughness: 0.24, metalness: 0.18 }),
+  metal: new THREE.MeshStandardMaterial({ color: '#89958e', metalness: 0.78, roughness: 0.22 }),
+  green: new THREE.MeshStandardMaterial({ color: '#425e4b', roughness: 0.68 }),
+  fabric: new THREE.MeshStandardMaterial({ color: '#3e4944', roughness: 0.94 }),
+  plant: new THREE.MeshStandardMaterial({ color: '#3d7452', roughness: 0.78 }),
 };
 
 function box(parent, name, size, position, material, options = {}) {
@@ -292,7 +292,7 @@ function buildBooks(x, y, z) {
 }
 
 function buildPlant(x, y, z) {
-  cylinder(scene, 'plant-pot', 0.38, 0.27, 0.55, [x, y + 0.28, z], new THREE.MeshStandardMaterial({ color: '#b57b5c', roughness: 0.93 }), 20);
+  cylinder(scene, 'plant-pot', 0.38, 0.27, 0.55, [x, y + 0.28, z], new THREE.MeshStandardMaterial({ color: '#76503d', roughness: 0.68 }), 20);
   cylinder(scene, 'plant-soil', 0.31, 0.31, 0.035, [x, y + 0.56, z], new THREE.MeshStandardMaterial({ color: '#343127' }), 20);
   for (let i = 0; i < 8; i += 1) {
     const angle = (i / 8) * Math.PI * 2;
@@ -341,7 +341,7 @@ function buildLamp() {
   cylinder(scene, 'desk-lamp-base', 0.21, 0.24, 0.08, [2.18, 1.29, -0.6], mats.metal);
   const arm = cylinder(scene, 'desk-lamp-arm', 0.035, 0.035, 0.68, [2.18, 1.62, -0.6], mats.metal);
   arm.rotation.z = -0.35;
-  const shade = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.34, 20, 1, true), new THREE.MeshStandardMaterial({ color: '#d4bd91', roughness: 0.66, side: THREE.DoubleSide }));
+  const shade = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.34, 20, 1, true), new THREE.MeshStandardMaterial({ color: '#d6b77b', roughness: 0.42, metalness: 0.18, emissive: '#7b4f20', emissiveIntensity: 0.12, side: THREE.DoubleSide }));
   shade.position.set(2.36, 1.98, -0.6);
   shade.rotation.z = -Math.PI / 2;
   scene.add(shade);
