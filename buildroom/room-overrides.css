@@ -598,3 +598,21 @@
  .brand-mark{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease}
  .brand:hover .brand-mark{transform:translateY(-2px) rotate(-2deg);box-shadow:0 12px 30px #0009,inset 0 1px #ffffff38,0 0 30px #62d5c34a}
 }
+
+
+/* Cinematic neon studio: animated emissive architecture, not a flat overlay. */
+.experience { background: radial-gradient(ellipse at 50% 43%, #263b35 0%, #14231f 48%, #080f0e 100%); }
+.hud-top { height:82px; background:linear-gradient(180deg,#071311f2 0%,#0a1916bf 76%,#0a191600 100%); border-bottom:1px solid #69f5dc2b; }
+.brand-mark { border-color:#4fffe0a8; box-shadow:0 0 18px #18e6d044,0 0 42px #18e6d01d,inset 0 0 18px #62ffe01b; }
+.brand-mark svg { filter:drop-shadow(0 0 8px #3bffe2a0) drop-shadow(0 5px 4px #06151caa); }
+.top-actions a { border:1px solid #40e8c9a8; border-radius:999px; padding:10px 17px; background:linear-gradient(135deg,#0c2823e8,#10211de8); box-shadow:0 0 0 1px #40e8c91a,0 0 18px #20e9cf25,inset 0 1px #ffffff24; color:#e8fff7; letter-spacing:.07em; }
+.top-actions a:after { content:"›"; color:#65ffe1; font:500 18px/.7 'DM Sans',sans-serif; text-shadow:0 0 10px #4fffe0a0; }
+.top-actions a:hover { border-color:#79ffe7; box-shadow:0 0 24px #1fffd044,inset 0 1px #ffffff35; }
+.room-nav { border:1px solid #8dfbe04a; background:linear-gradient(145deg,#0d211feF,#071311ee); box-shadow:0 18px 55px #000a,0 0 24px #18d9c51a,inset 0 1px #ffffff1e; }
+.room-nav button:hover,.room-nav a:hover,.room-nav button.active { color:#eafff8; border-color:#50f5d78c; background:linear-gradient(180deg,#1de4c82b,#1de4c80c); box-shadow:0 0 18px #1de4c833,inset 0 1px #ffffff22; }
+.room-nav button:hover .nav-icon,.room-nav a:hover .nav-icon,.room-nav button.active .nav-icon { color:#6bffe3; filter:drop-shadow(0 0 6px #42f5d7a0); }
+.room-nav button[data-focus="spotify"] .nav-icon { filter:drop-shadow(0 0 7px #1ed76088); }
+.object-label { border-color:#4fffe06b; color:#9bffe9; box-shadow:0 0 22px #22e8ce22,0 8px 28px #0007; }
+@keyframes hud-neon-breathe { 0%,100%{box-shadow:0 0 0 1px #40e8c91a,0 0 14px #20e9cf20,inset 0 1px #ffffff24} 50%{box-shadow:0 0 0 1px #40e8c955,0 0 26px #20e9cf55,inset 0 1px #ffffff32} }
+@media (prefers-reduced-motion:no-preference) { .top-actions a { animation:hud-neon-breathe 4.2s ease-in-out infinite; } .brand-mark { animation:hud-neon-breathe 5.5s ease-in-out infinite; } }
+@media (max-width:780px) { .hud-top { height:67px; } .top-actions a { padding:8px 11px; } }
