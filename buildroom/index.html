@@ -37,22 +37,22 @@
     </nav>
     <section class="sound-deck" id="sound-deck" aria-label="Sound deck" hidden>
       <div class="deck-head"><div><span class="deck-kicker">ROOM AUDIO / 001</span><h2>Sound deck</h2></div><button type="button" id="deck-close" aria-label="Close sound deck">×</button></div>
-      <p class="deck-subtitle">Original late-night textures, made live in your browser.</p>
-      <div class="deck-status"><i id="deck-led"></i><span id="deck-status">STANDBY · SELECT A MOOD</span></div>
-      <div class="deck-presets" role="group" aria-label="Choose a sound mood">
+      <p class="deck-subtitle">Drake in the room. Pick an era and press play.</p>
+      <div class="deck-albums" role="group" aria-label="Choose a Drake album">
+        <button type="button" data-album="0OAv7DCME2AV4q1KPO95HY" class="selected"><span>ICEMAN</span><small>2026 · 18 tracks</small></button>
+        <button type="button" data-album="4gvyJRNQPBb1kOWqwZjUYI"><span>HABIBTI (FOMO)</span><small>2026 · 15 tracks</small></button>
+        <button type="button" data-album="1lXY618HWkwYKJWBRYR4MK"><span>MORE LIFE</span><small>2017 · 22 tracks</small></button>
+      </div>
+      <div class="spotify-frame"><iframe id="spotify-player" title="Drake album player on Spotify" src="https://open.spotify.com/embed/album/0OAv7DCME2AV4q1KPO95HY?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>
+      <p class="deck-footnote">Official Spotify player. Press play to listen. Playback depends on Spotify availability, account and browser settings.</p>
+      <div class="deck-divider"></div>
+      <div class="deck-status"><i id="deck-led"></i><span id="deck-status">ROOM AMBIENCE · OPTIONAL</span></div>
+      <div class="deck-presets" role="group" aria-label="Choose an original room ambience">
         <button type="button" data-mood="afterhours" class="selected"><b>01</b><span>AFTER HOURS</span><small>Warm · nocturnal</small></button>
         <button type="button" data-mood="fomo"><b>02</b><span>FOMO</span><small>Restless · pulsing</small></button>
         <button type="button" data-mood="bluehour"><b>03</b><span>BLUE HOUR</span><small>Airy · reflective</small></button>
       </div>
-      <div class="deck-controls"><button type="button" id="deck-play" class="deck-play"><span>▶</span> PLAY ROOM MIX</button><label for="deck-volume">LEVEL <output id="deck-volume-value">28%</output></label><input id="deck-volume" type="range" min="0" max="70" value="28"></div>
-      <div class="deck-divider"></div>
-      <div class="deck-links-title">TAKE IT TO YOUTUBE <span>↗</span></div>
-      <div class="deck-links">
-        <a href="https://www.youtube.com/results?search_query=Drake+More+Life+official+album" target="_blank" rel="noopener noreferrer"><span>MORE LIFE</span><small>Official album search ↗</small></a>
-        <a href="https://www.youtube.com/results?search_query=Drake+ICEMAN+official" target="_blank" rel="noopener noreferrer"><span>ICEMAN</span><small>Official releases search ↗</small></a>
-        <a href="https://www.youtube.com/results?search_query=Drake+FOMO+official" target="_blank" rel="noopener noreferrer"><span>FOMO</span><small>Track search ↗</small></a>
-      </div>
-      <p class="deck-footnote">YouTube opens separately. No downloads, rips or third-party streams.</p>
+      <div class="deck-controls"><button type="button" id="deck-play" class="deck-play"><span>▶</span> PLAY ROOM AMBIENCE</button><label for="deck-volume">LEVEL <output id="deck-volume-value">28%</output></label><input id="deck-volume" type="range" min="0" max="70" value="28"></div>
     </section>
     <div class="object-label" id="object-label" aria-live="polite"></div>
     <div class="fallback" id="fallback" hidden><div><b>3D view unavailable</b><p>You can still reach the work and contact Shubham directly.</p><a href="https://github.com/damnsunnyy">Browse GitHub ↗</a><a href="../assets/Shubham-Meghani-Resume-2026.pdf">Open résumé ↗</a><a href="mailto:shubham.meghani.work@gmail.com">Contact ↗</a></div></div>
