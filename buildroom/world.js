@@ -119,16 +119,18 @@ function buildRoom() {
     toneMapped: false,
   });
   const neonGlow = new THREE.MeshBasicMaterial({
-    color: '#00e8d2', transparent: true, opacity: 0.2,
+    name: 'neon-glow-teal', color: '#00e8d2', transparent: true, opacity: 0.22,
     blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
   });
   const amberGlow = new THREE.MeshBasicMaterial({
-    color: '#ff9a43', transparent: true, opacity: 0.18,
+    name: 'neon-glow-amber', color: '#ff9a43', transparent: true, opacity: 0.2,
     blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
   });
   function led(name, size, position, material = neonTeal, glow = neonGlow, glowSize = 2.8) {
     box(scene, name, size, position, material, { castShadow: false, receiveShadow: false });
-    const halo = box(scene, name + '-halo', size.map((v, i) => i === 1 ? v * glowSize : i === 0 ? v * glowSize : v * glowSize), position, glow, { castShadow: false, receiveShadow: false });
+    const longAxis = size.indexOf(Math.max(...size));
+    const haloSize = size.map((value, index) => index === longAxis ? value : value * glowSize);
+    const halo = box(scene, name + '-halo', haloSize, position, glow, { castShadow: false, receiveShadow: false });
     halo.renderOrder = 3;
   }
   // Back wall: full-width ceiling and baseboard runs plus two vertical corner bars.
