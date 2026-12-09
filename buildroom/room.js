@@ -101,8 +101,10 @@ function setupRenderers() {
   cssRenderer.domElement.style.pointerEvents = 'none';
   cssHost.appendChild(cssRenderer.domElement);
 
-  camera = new THREE.PerspectiveCamera(39, 1, 0.1, 100);
-  camera.position.set(innerWidth < 700 ? 7.3 : 8.4, innerWidth < 700 ? 5.1 : 5.25, innerWidth < 700 ? 11.3 : 11.2);
+  camera = new THREE.PerspectiveCamera(innerWidth < 700 ? 54 : 42, 1, 0.1, 100);
+  // Keep the default viewpoint in front of the room opening so both side walls
+  // face the camera and the architectural neon rails remain visible.
+  camera.position.set(innerWidth < 700 ? 0.2 : 0.55, innerWidth < 700 ? 4.7 : 4.9, innerWidth < 700 ? 17.5 : 14.2);
 }
 
 function setupLighting() {
