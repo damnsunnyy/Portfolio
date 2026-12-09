@@ -47,7 +47,76 @@ function makePortfolioScreen(type) {
   } else {
     content.innerHTML = `<div class="screen-kicker">SELECT A BUILD / VERIFIED DESTINATIONS</div><h2>Selected projects</h2><div class="project-list">${projects.map((project) => `<article class="project-row"><h3>${escapeHTML(project.name)}</h3><p>${escapeHTML(project.description)}</p><a href="${project.repo}" target="_blank" rel="noreferrer">SOURCE ↗</a>${project.live ? `<a href="${project.live}" target="_blank" rel="noreferrer">LIVE DEMO ↗</a>` : ''}</article>`).join('')}</div>`;
   }
+  root.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href]');
+    if (!link || !root.contains(link)) return;
+    const href = link.href;
+    if (!/^https?:/i.test(href)) return;
+    event.preventDefault();
+    openMonitorBrowser(root, href, link.textContent.trim() || 'External page');
+  });
   return root;
+}
+
+function openMonitorBrowser(root, initialUrl, label) {
+  const existing = $('.monitor-browser', root);
+  if (existing) existing.remove();
+  const history = [initialUrl];
+  let index = 0;
+  const browser = document.createElement('section');
+  browser.className = 'monitor-browser';
+  browser.setAttribute('aria-label', 'In-monitor browser');
+  browser.innerHTML = `
+    <div class="monitor-browser-bar">
+      <button type="button" data-browser="back" aria-label="Back" title="Back">‹</button>
+      <button type="button" data-browser="forward" aria-label="Forward" title="Forward">›</button>
+      <button type="button" data-browser="reload" aria-label="Reload" title="Reload">↻</button>
+      <form class="monitor-address"><input aria-label="Website address" spellcheck="false" value=""><button type="submit">GO</button></form>
+      <button type="button" data-browser="same-tab" class="monitor-open-tab">↗</button>
+      <button type="button" data-browser="close" aria-label="Return to portfolio screen" title="Return to portfolio screen">×</button>
+    </div>
+    <iframe class="monitor-browser-frame" title="Website displayed inside portfolio monitor" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <div class="monitor-browser-bottom"><span class="monitor-browser-label"></span><button type="button" data-browser="same-tab">OPEN IN THIS TAB ↗</button><button type="button" data-browser="close">← BACK TO PORTFOLIO</button></div>
+    <p class="monitor-browser-note">If this website refuses to display here, use OPEN IN THIS TAB. Your browser's Back button returns to the portfolio.</p>`;
+  root.appendChild(browser);
+  const frame = $('.monitor-browser-frame', browser);
+  const address = $('.monitor-address input', browser);
+  const labelNode = $('.monitor-browser-label', browser);
+  const back = $('[data-browser="back"]', browser);
+  const forward = $('[data-browser="forward"]', browser);
+  const navigate = (url, addHistory = true) => {
+    let target;
+    try { target = new URL(url, window.location.href); } catch { return; }
+    if (!['http:', 'https:'].includes(target.protocol)) return;
+    if (addHistory) {
+      history.splice(index + 1);
+      history.push(target.href);
+      index = history.length - 1;
+    }
+    address.value = target.href;
+    labelNode.textContent = target.hostname.replace(/^www\./, '');
+    frame.src = target.href;
+    back.disabled = index <= 0;
+    forward.disabled = index >= history.length - 1;
+  };
+  const goSameTab = () => window.location.assign(history[index]);
+  browser.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-browser]');
+    if (!button) return;
+    const action = button.dataset.browser;
+    if (action === 'close') browser.remove();
+    if (action === 'same-tab') goSameTab();
+    if (action === 'reload') frame.src = history[index];
+    if (action === 'back' && index > 0) { index -= 1; navigate(history[index], false); }
+    if (action === 'forward' && index < history.length - 1) { index += 1; navigate(history[index], false); }
+  });
+  $('.monitor-address', browser).addEventListener('submit', (event) => {
+    event.preventDefault();
+    let value = address.value.trim();
+    if (value && !/^https?:\\/\\//i.test(value)) value = 'https://' + value;
+    navigate(value);
+  });
+  navigate(initialUrl, false);
 }
 
 function showOSWindow(root, key) {
