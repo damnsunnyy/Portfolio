@@ -9,7 +9,7 @@ export const profile = {
   email: 'shubham.meghani.work@gmail.com',
   github: 'https://github.com/damnsunnyy',
   linkedin: 'https://linkedin.com/in/shubham-meghani/',
-  resume: '../assets/Shubham-Meghani-Resume-2026.pdf',
+  resume: 'resume.html',
 };
 
 export const projects = [
