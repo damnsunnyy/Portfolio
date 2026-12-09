@@ -1,3 +1,104 @@
 .game-modes{display:flex;gap:3px;margin:6px 0 3px}.game-modes button{flex:1;padding:4px 2px;border:1px solid #53684d;background:#14221a;color:#b9caa8;cursor:pointer;font:7px monospace}.game-modes button:hover,.game-modes button.selected{background:#364c2b;color:#e7f8d1;border-color:#a6c879}.arcade-side .restart{width:100%}.arcade-side p{margin:5px 0;font-size:9px}.arcade-controls{margin-top:6px}
 @media(max-width:780px){.room-nav{left:9px;right:9px;width:auto;transform:none;justify-content:space-between}.room-nav button,.room-nav a{flex:0 0 auto}}
 @media(max-width:420px){.scene-title{top:84px}.scene-title h1{font-size:clamp(31px,8.7vw,36px);margin:10px 0}.scene-title p{max-width:150px;margin-top:4px;font-size:10px}.room-nav{gap:0;padding:4px}.room-nav button,.room-nav a{padding:0 6px;font-size:6px;letter-spacing:.03em}}
+
+
+/* Readability and interaction polish for the in-world browser displays. */
+.portfolio-screen,
+.arcade-screen {
+  font-family: 'DM Sans', Arial, sans-serif;
+  border-radius: 3px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+.portfolio-screen .screen-top,
+.arcade-screen .screen-top {
+  height: 34px;
+  padding: 0 15px;
+  font-size: 11px;
+  letter-spacing: .06em;
+}
+.portfolio-screen .screen-content {
+  height: calc(100% - 34px);
+  padding: 18px 20px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #70876a #18201c;
+  user-select: text;
+}
+.portfolio-screen .screen-content h2 {
+  margin-bottom: 8px;
+  font-size: 27px;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+.portfolio-screen .screen-content p {
+  font-size: 13px;
+  line-height: 1.55;
+}
+.portfolio-screen .screen-kicker {
+  margin-bottom: 11px;
+  font-size: 10px;
+  letter-spacing: .14em;
+}
+.portfolio-screen .screen-icons { gap: 9px; margin: 14px 0 7px; }
+.portfolio-screen .screen-icons button {
+  width: 88px;
+  height: 64px;
+  font-size: 10px;
+  border-radius: 3px;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.portfolio-screen .screen-icons button:hover {
+  transform: translateY(-2px);
+  border-color: #a9d38b;
+  background: #2a3a2d;
+}
+.portfolio-screen .screen-icons button span { font-size: 21px; }
+.portfolio-screen .screen-actions { gap: 10px; margin: 13px 0; }
+.portfolio-screen .screen-actions a,
+.portfolio-screen .screen-actions button {
+  padding: 9px 12px;
+  font-size: 10px;
+  border-radius: 3px;
+}
+.portfolio-screen .project-list { gap: 8px; }
+.portfolio-screen .project-row {
+  padding: 10px 12px;
+  border-radius: 3px;
+  transition: border-color .18s ease, background .18s ease;
+}
+.portfolio-screen .project-row:hover {
+  border-color: #718e67;
+  background: #1d2923;
+}
+.portfolio-screen .project-row h3 { margin-bottom: 5px; font-size: 14px; }
+.portfolio-screen .project-row p { margin-bottom: 7px; font-size: 11px; line-height: 1.45; }
+.portfolio-screen .project-row a { margin-right: 12px; font-size: 10px; }
+.portfolio-screen .os-window {
+  inset: 48px 12px 12px;
+  padding: 16px;
+  border-radius: 3px;
+}
+.portfolio-screen .os-window h3 { font-size: 20px; }
+.portfolio-screen .os-window p,
+.portfolio-screen .os-window li { font-size: 13px; line-height: 1.6; }
+.arcade-screen .arcade-side { font-size: 11px; }
+.arcade-screen .arcade-score { font-size: 22px; }
+.arcade-screen .game-modes button { padding: 6px 3px; font-size: 8px; }
+.arcade-screen .arcade-side p { font-size: 10px; line-height: 1.45; }
+.arcade-screen .arcade-controls button { width: 27px; height: 25px; font-size: 13px; }
+.arcade-screen .arcade-side .restart { padding: 8px 6px; font-size: 10px; }
+.portfolio-screen a:focus-visible,
+.portfolio-screen button:focus-visible,
+.arcade-screen button:focus-visible {
+  outline: 2px solid #c5ee79;
+  outline-offset: 2px;
+}
+@media (max-width: 420px) {
+  .portfolio-screen .screen-content { padding: 12px; }
+  .portfolio-screen .screen-content h2 { font-size: 22px; }
+  .portfolio-screen .screen-content p { font-size: 12px; }
+  .portfolio-screen .screen-icons { gap: 5px; flex-wrap: wrap; }
+  .portfolio-screen .screen-icons button { width: 76px; height: 58px; }
+}
