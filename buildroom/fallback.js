@@ -6,15 +6,17 @@
     if (fallback) {
       fallback.hidden = false;
       const note = fallback.querySelector('p');
-      if (note && message) note.textContent = `${message} You can still open every project, résumé, and contact link below.`;
+      if (note && message) note.textContent = `3D startup error: ${message}. Your résumé, projects and contact links remain available below.`;
     }
     if (status) status.textContent = 'The interactive room could not start.';
     if (loading) loading.classList.add('done');
   };
   addEventListener('error', (event) => {
-    if (event.target?.tagName === 'SCRIPT' && event.target.type === 'module') showFallback('The 3D library could not load.');
+    if (event.target?.tagName === 'SCRIPT' && event.target.type === 'module') {
+      showFallback(event.message || `Could not load module: ${event.target.src || 'unknown module'}`);
+    }
   }, true);
   addEventListener('unhandledrejection', (event) => {
-    if (String(event.reason || '').includes('module')) showFallback('The 3D library could not load.');
+    showFallback(event.reason?.message || String(event.reason || 'Unknown module loading error'));
   });
 })();
