@@ -26,7 +26,7 @@
     <header class="hud-top">
       <a class="brand" href="../" aria-label="Shubham Meghani portfolio home"><span class="brand-mark">S<span>.</span></span><span>SHUBHAM MEGHANI<small>INTERACTIVE PORTFOLIO</small></span></a>
       <div class="room-state"><i></i><span>STUDIO ONLINE</span><b>·</b><span>SOFTWARE / DATA / AI</span></div>
-      <div class="top-actions"><a href="../assets/Shubham-Meghani-Resume-2026.pdf" target="_blank" rel="noreferrer">Resume ↗</a><button type="button" id="sound-toggle" aria-pressed="false" title="Enable or mute room sounds">AMBIENCE OFF</button></div>
+      <div class="top-actions"><a href="../assets/Shubham-Meghani-Resume-2026.pdf" target="_blank" rel="noreferrer">Resume ↗</a><button type="button" id="deck-toggle" aria-expanded="false" aria-controls="sound-deck">SOUND DECK <span aria-hidden="true">⌄</span></button></div>
     </header><nav class="room-nav" aria-label="Portfolio shortcuts">
       <button type="button" data-focus="overview"><span>⌂</span> STUDIO</button>
       <button type="button" data-focus="leftScreen"><span>▣</span> ABOUT</button>
@@ -35,6 +35,25 @@
       <a href="https://github.com/damnsunnyy" target="_blank" rel="noreferrer"><span>↗</span> GITHUB</a>
       <button type="button" id="reset-camera" title="Reset camera position">RESET VIEW <kbd>R</kbd></button>
     </nav>
+    <section class="sound-deck" id="sound-deck" aria-label="Sound deck" hidden>
+      <div class="deck-head"><div><span class="deck-kicker">ROOM AUDIO / 001</span><h2>Sound deck</h2></div><button type="button" id="deck-close" aria-label="Close sound deck">×</button></div>
+      <p class="deck-subtitle">Original late-night textures, made live in your browser.</p>
+      <div class="deck-status"><i id="deck-led"></i><span id="deck-status">STANDBY · SELECT A MOOD</span></div>
+      <div class="deck-presets" role="group" aria-label="Choose a sound mood">
+        <button type="button" data-mood="afterhours" class="selected"><b>01</b><span>AFTER HOURS</span><small>Warm · nocturnal</small></button>
+        <button type="button" data-mood="fomo"><b>02</b><span>FOMO</span><small>Restless · pulsing</small></button>
+        <button type="button" data-mood="bluehour"><b>03</b><span>BLUE HOUR</span><small>Airy · reflective</small></button>
+      </div>
+      <div class="deck-controls"><button type="button" id="deck-play" class="deck-play"><span>▶</span> PLAY ROOM MIX</button><label for="deck-volume">LEVEL <output id="deck-volume-value">28%</output></label><input id="deck-volume" type="range" min="0" max="70" value="28"></div>
+      <div class="deck-divider"></div>
+      <div class="deck-links-title">TAKE IT TO YOUTUBE <span>↗</span></div>
+      <div class="deck-links">
+        <a href="https://www.youtube.com/results?search_query=Drake+More+Life+official+album" target="_blank" rel="noopener noreferrer"><span>MORE LIFE</span><small>Official album search ↗</small></a>
+        <a href="https://www.youtube.com/results?search_query=Drake+ICEMAN+official" target="_blank" rel="noopener noreferrer"><span>ICEMAN</span><small>Official releases search ↗</small></a>
+        <a href="https://www.youtube.com/results?search_query=Drake+FOMO+official" target="_blank" rel="noopener noreferrer"><span>FOMO</span><small>Track search ↗</small></a>
+      </div>
+      <p class="deck-footnote">YouTube opens separately. No downloads, rips or third-party streams.</p>
+    </section>
     <div class="object-label" id="object-label" aria-live="polite"></div>
     <div class="fallback" id="fallback" hidden><div><b>3D view unavailable</b><p>You can still reach the work and contact Shubham directly.</p><a href="https://github.com/damnsunnyy">Browse GitHub ↗</a><a href="../assets/Shubham-Meghani-Resume-2026.pdf">Open résumé ↗</a><a href="mailto:shubham.meghani.work@gmail.com">Contact ↗</a></div></div>
   </main>
