@@ -110,7 +110,7 @@ function buildRoom() {
   // Architectural LED channels frame the room in teal, with warm shelf accents.
   const neonTeal = new THREE.MeshStandardMaterial({
     name: 'neon-teal-strip', color: '#72fff0', emissive: '#12d9c6',
-    emissiveIntensity: 2.1, metalness: 0.18, roughness: 0.24,
+    emissiveIntensity: 4.2, metalness: 0.08, roughness: 0.18,
   });
   const neonAmber = new THREE.MeshStandardMaterial({
     name: 'neon-amber-strip', color: '#ffd09a', emissive: '#ff8b3d',
@@ -121,7 +121,9 @@ function buildRoom() {
       box(scene, 'neon-wall-edge', [0.055, 5.55, 0.045], [x, 2.85, z], neonTeal, { castShadow: false, receiveShadow: false });
     }
   }
-  box(scene, 'neon-shelf-amber', [2.85, 0.025, 0.035], [2.1, 3.235, -4.25], neonAmber, { castShadow: false, receiveShadow: false });
+  box(scene, 'neon-back-left', [0.055, 5.65, 0.035], [-6.18, 2.85, -4.78], neonTeal, { castShadow: false, receiveShadow: false });
+  box(scene, 'neon-back-right', [0.055, 5.65, 0.035], [6.18, 2.85, -4.78], neonTeal, { castShadow: false, receiveShadow: false });
+  box(scene, 'neon-shelf-amber', [2.85, 0.035, 0.035], [2.1, 3.22, -4.23], neonAmber, { castShadow: false, receiveShadow: false });
   const leftNeonFill = new THREE.PointLight(0x12e6d0, 9, 7, 2);
   leftNeonFill.name = 'neon-fill-left';
   leftNeonFill.position.set(-5.75, 2.9, -1.5);
