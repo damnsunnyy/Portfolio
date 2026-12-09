@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS3DObject, CSS3DRenderer } from 'three/addons/renderers/CSS3DRenderer.js';
-import { profile, projects } from './portfolio-data.js';
 import { createArcade } from './arcade.js';
 import { buildWorld } from './world.js';
 
