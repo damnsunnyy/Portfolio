@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { profile, projects } from './portfolio-data.js';
+import { profile, projects } from './portfolio-data.js?v=projects-links-20261209';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 
