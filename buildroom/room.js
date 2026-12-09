@@ -29,6 +29,7 @@ let windowLightRef;
 let lampLightRef;
 let neonLights = [];
 let neonMaterials = [];
+let neonGlowMaterials = [];
 let mats;
 let box;
 let cylinder;
@@ -48,12 +49,15 @@ try {
   ({ mats, box, cylinder, chair, steamUniform, rubik, rubikPieces } = world);
   neonLights = [];
   neonMaterials = [];
+  neonGlowMaterials = [];
   scene.traverse((object) => {
     if (object.isPointLight && object.name.startsWith('neon-fill')) neonLights.push({ light: object, base: object.intensity });
     if (object.material) {
       const materials = Array.isArray(object.material) ? object.material : [object.material];
       materials.forEach((material) => {
-        if (material.name?.startsWith('neon-') && !neonMaterials.some((entry) => entry.material === material)) {
+        if (material.name?.startsWith('neon-glow-') && !neonGlowMaterials.some((entry) => entry.material === material)) {
+          neonGlowMaterials.push({ material, base: material.opacity || 0.2 });
+        } else if (material.name?.startsWith('neon-') && !neonMaterials.some((entry) => entry.material === material)) {
           neonMaterials.push({ material, base: material.emissiveIntensity || 1 });
         }
       });
@@ -283,6 +287,9 @@ function animate() {
   });
   neonMaterials.forEach(({ material, base }, index) => {
     material.emissiveIntensity = base * (0.9 + 0.1 * Math.sin(elapsed * 1.35 + index * 0.6));
+  });
+  neonGlowMaterials.forEach(({ material, base }, index) => {
+    material.opacity = base * (0.72 + 0.28 * (0.5 + 0.5 * Math.sin(elapsed * 1.2 + index * 0.55)));
   });
   if (activeTurn) updateRubikTurn(delta);
   controls?.update();
