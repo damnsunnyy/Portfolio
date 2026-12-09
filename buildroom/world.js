@@ -225,7 +225,7 @@ function makePinboard(x, y) {
 
 function makeCarpet() {
   const carpet = new THREE.Group();
-  carpet.position.set(-1.45, 0.035, 1.45);
+  carpet.position.set(-0.2, 0.035, 0.15);
   carpet.rotation.x = -Math.PI / 2;
   const count = 32;
   const geometry = new THREE.PlaneGeometry(3.45, 2.35, 1, 1);
