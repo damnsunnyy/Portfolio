@@ -10,9 +10,36 @@
   <meta property="og:url" content="https://damnsunnyy.github.io/Portfolio/">
   <title>Shubham Meghani — Interactive Portfolio</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="room.css?v=neon-channels-20261209a">
-  <link rel="stylesheet" href="room-overrides.css?v=neon-channels-20261209a">
-  <style>.fallback[hidden]{display:none}</style>
+  <link rel="stylesheet" href="room.css?v=cinematic-loader-20261210">
+  <link rel="stylesheet" href="room-overrides.css?v=cinematic-loader-20261210">
+  <style>
+    .fallback[hidden]{display:none}
+    .loading{z-index:9999;background:#050505;isolation:isolate;overflow:hidden}
+    .loading:before,.loading:after{content:"";position:absolute;inset:0;pointer-events:none}
+    .loading:before{opacity:.2;background-image:radial-gradient(1px 1px at 12% 22%,#c6fff0 98%,transparent),radial-gradient(1px 1px at 78% 16%,#c6fff0 98%,transparent),radial-gradient(1px 1px at 68% 77%,#c6fff0 98%,transparent),radial-gradient(1px 1px at 24% 81%,#c6fff0 98%,transparent),radial-gradient(1px 1px at 89% 55%,#c6fff0 98%,transparent);background-size:310px 270px;animation:studioDust 12s linear infinite}
+    .loading:after{background:radial-gradient(ellipse at center,#17302b30,transparent 55%)}
+    .loading-mark{position:relative;z-index:1;animation:studioLogoIn 1.15s cubic-bezier(.2,1.4,.3,1) both}
+    .loading-mark:after{content:"";position:absolute;inset:-12%;border-radius:50%;border:1px solid #9df8df00;animation:studioShockwave .95s .38s ease-out both;pointer-events:none}
+    .loading-mark svg{filter:drop-shadow(0 0 13px #75e5c34d)}
+    .loading p{position:relative;z-index:1;margin:20px 0 16px;font:500 10px var(--mono);letter-spacing:.28em;text-transform:uppercase;animation:studioTextIn .7s .25s both}
+    .loading-track{position:relative;z-index:1;width:min(220px,58vw);height:2px;background:#2a2a2a;overflow:hidden}
+    .loading-track i{width:0;height:100%;background:#e8d9a8;box-shadow:0 0 12px #e8d9a877;animation:none;transition:width .12s linear}
+    .loading-track:after{content:"";position:absolute;inset:0;width:38%;background:linear-gradient(90deg,transparent,#ffffffa8,transparent);transform:translateX(-130%);animation:studioScan 1.4s ease-in-out infinite}
+    .loading small{position:relative;z-index:1;width:min(220px,58vw);display:flex;justify-content:space-between;gap:12px;margin-top:13px;color:#a3b5ad;font:8px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+    #loading-percent{color:#e8d9a8;font-variant-numeric:tabular-nums}
+    .loading.done{opacity:0;visibility:hidden;transform:scale(1.16);pointer-events:none;transition:opacity .25s ease,transform .25s cubic-bezier(.2,.8,.2,1),visibility .25s}
+    .lens-flash{position:absolute;z-index:4;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,#ffffff9c 0%,#d9fff32e 28%,transparent 70%)}
+    .experience.lens-shake .webgl,.experience.lens-shake .css3d{animation:studioCameraShake .28s ease-out both}
+    .experience.lens-shake .lens-flash{animation:studioFlash .38s ease-out both}
+    @keyframes studioLogoIn{0%{opacity:0;filter:blur(12px);transform:perspective(500px) rotateX(22deg) rotateY(-18deg) translateY(18px) scale(.6)}65%{opacity:1;filter:blur(0);transform:perspective(500px) rotateX(-5deg) rotateY(4deg) translateY(-3px) scale(1.08)}100%{opacity:1;filter:blur(0);transform:perspective(500px) rotateX(0) rotateY(0) translateY(0) scale(1)}}
+    @keyframes studioTextIn{from{opacity:0;transform:translateY(12px);letter-spacing:.42em}to{opacity:1;transform:translateY(0);letter-spacing:.28em}}
+    @keyframes studioShockwave{0%{transform:scale(.65);opacity:.75;border-color:#9df8df9c}100%{transform:scale(1.65);opacity:0;border-color:#9df8df00}}
+    @keyframes studioScan{0%,12%{transform:translateX(-130%)}75%,100%{transform:translateX(330%)}}
+    @keyframes studioDust{to{background-position:0 -270px}}
+    @keyframes studioFlash{0%{opacity:0}20%{opacity:.82}100%{opacity:0}}
+    @keyframes studioCameraShake{0%{transform:translate3d(0,0,0)}22%{transform:translate3d(-3px,2px,0)}45%{transform:translate3d(3px,-2px,0)}68%{transform:translate3d(-1px,1px,0)}100%{transform:translate3d(0,0,0)}}
+    @media(prefers-reduced-motion:reduce){.loading-mark,.loading p,.loading:before,.loading-mark:after,.loading-track:after{animation:none!important}.experience.lens-shake .webgl,.experience.lens-shake .css3d,.experience.lens-shake .lens-flash{animation:none!important}}
+  </style>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"}}</script>
   <script defer src="fallback.js"></script>
   <script type="module">
@@ -27,12 +54,13 @@
         const note = fallback.querySelector('p');
         if (note) note.textContent = '3D startup error: ' + message + '. Your résumé, projects and contact links remain available below.';
       }
-      if (loading) loading.classList.add('done');
+      if (window.__studioFailed) window.__studioFailed(error);
+      else if (loading) loading.classList.add('done');
       console.error('Buildroom module boot failed:', error);
     };
     if (status) status.textContent = 'Loading the 3D engine…';
-    const timeout = window.setTimeout(() => fail(new Error('The 3D engine did not finish loading within 12 seconds.')), 12000);
-    import('./room.js?v=original-monitors-restored-20261209').then(() => window.clearTimeout(timeout)).catch((error) => {
+    const timeout = window.setTimeout(() => fail(new Error('The 3D engine did not finish loading within 4 seconds.')), 4000);
+    import('./room.js?v=cinematic-loader-20261210').then(() => window.clearTimeout(timeout)).catch((error) => {
       window.clearTimeout(timeout);
       fail(error);
     });
@@ -50,10 +78,66 @@
           <path d="M19.2 47.5V25.1l12.8 12.4 13.2-12.4v22.4" fill="none" stroke="#DFFFF0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
           <circle cx="49.7" cy="13.8" r="3" fill="#D7FF9B" stroke="#F2FFF0"/>
         </svg>
-      </span><p>Preparing the studio</p><div class="loading-track"><i></i></div><small id="loading-status">Preparing WebGL…</small></div>
+      </span><p>Preparing the studio</p><div class="loading-track"><i id="loading-progress"></i></div><small><span id="loading-status">Preparing WebGL…</span><span id="loading-percent">00%</span></small></div>
+  <script>
+    (() => {
+      const loader = document.getElementById('loading');
+      const status = document.getElementById('loading-status');
+      const bar = document.getElementById('loading-progress');
+      const percent = document.getElementById('loading-percent');
+      if (!loader || !bar || !percent) return;
+      const started = performance.now();
+      const minimumDuration = 2500;
+      let sceneReady = false;
+      let finished = false;
+      let progressFrame = 0;
+      const paint = (now) => {
+        if (finished) return;
+        const elapsed = now - started;
+        const target = sceneReady ? 100 : Math.min(92, (elapsed / minimumDuration) * 92);
+        const current = Number.parseFloat(bar.style.width) || 0;
+        const next = Math.max(current, target);
+        bar.style.width = next + '%';
+        percent.textContent = String(Math.round(next)).padStart(2, '0') + '%';
+        if (sceneReady && elapsed >= minimumDuration) {
+          finish();
+          return;
+        }
+        progressFrame = requestAnimationFrame(paint);
+      };
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        cancelAnimationFrame(progressFrame);
+        bar.style.width = '100%';
+        percent.textContent = '100%';
+        if (status) status.textContent = 'Studio ready';
+        window.dispatchEvent(new Event('studio:reveal'));
+        loader.classList.add('done');
+        window.setTimeout(() => loader.remove(), 320);
+      };
+      window.__studioReady = () => {
+        sceneReady = true;
+        if (status) status.textContent = 'Calibrating the view…';
+      };
+      window.__studioFailed = (error) => {
+        sceneReady = true;
+        if (status) status.textContent = 'Opening the portfolio…';
+        if (error) console.warn('Studio loader fallback:', error);
+      };
+      requestAnimationFrame(paint);
+      window.setTimeout(() => {
+        if (!finished) {
+          if (status) status.textContent = 'Opening the portfolio…';
+          finish();
+        }
+      }, 4000);
+    })();
+  </script>
   <main class="experience" id="experience" aria-label="Interactive 3D portfolio studio">
     <div class="webgl" id="webgl"></div>
     <div class="css3d" id="css3d"></div>
+    <div class="lens-flash" aria-hidden="true"></div>
     <div class="vignette" aria-hidden="true"></div>
     <header class="hud-top">
       <a class="brand" href="../" aria-label="Shubham Meghani portfolio home"><span class="brand-mark" aria-hidden="true">
