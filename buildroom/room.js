@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS3DObject, CSS3DRenderer } from 'three/addons/renderers/CSS3DRenderer.js';
 import { createArcade } from './arcade.js';
-import { buildWorld } from './world.js?v=clickable-stool-20261210';
+import { buildWorld } from './world.js?v=stool-arcade-hotspots-20261210';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const loading = $('#loading');
@@ -24,6 +24,7 @@ let rubikPieces = [];
 let activeTurn = null;
 let pointerStart = null;
 let chair;
+let arcadeHotspotAnchor;
 let steamUniform;
 let windowLightRef;
 let lampLightRef;
@@ -68,7 +69,7 @@ try {
       });
     }
   });
-  createArcade({ scene, mats, box, cylinder, interactables, focusPoints, addCSSScreen });
+  arcadeHotspotAnchor = createArcade({ scene, mats, box, cylinder, interactables, focusPoints, addCSSScreen });
   setupControls();
   setupEvents();
   loadingStatus.textContent = 'Finishing the room…';
@@ -175,7 +176,8 @@ function setupEvents() {
   });
   $('#reset-camera').addEventListener('click', resetCamera);
   document.querySelectorAll('[data-focus]').forEach((button) => button.addEventListener('click', () => focus(button.dataset.focus)));
-  $('#stool-dot')?.addEventListener('click', (event) => { event.stopPropagation(); toggleStoolPrompt(true); });
+  $('#stool-dot')?.addEventListener('click', (event) => { event.stopPropagation(); focus('seated'); });
+  $('#arcade-dot')?.addEventListener('click', (event) => { event.stopPropagation(); focus('arcade'); });
   $('#stool-sit')?.addEventListener('click', () => { toggleStoolPrompt(false); focus('seated'); });
   $('#stool-close')?.addEventListener('click', () => toggleStoolPrompt(false));
 
@@ -237,8 +239,8 @@ function onSceneClick(event) {
   let actionObject = hit.object;
   while (actionObject && !actionObject.userData.action) actionObject = actionObject.parent;
   const data = actionObject?.userData || {};
-  if (data.action === 'stool') { toggleStoolPrompt(true); return; }
-  if (data.action === 'arcade') focus('arcade');
+  if (data.action === 'stool') { focus('seated'); return; }
+  if (data.action === 'arcade') { focus('arcade'); return; }
   if (data.action === 'leftScreen' || data.action === 'rightScreen') focus(data.action);
   if (data.action === 'poster') {
     const poster = hit.object;
@@ -260,7 +262,7 @@ function focus(key) {
   const startPosition = camera.position.clone();
   const startTarget = controls.target.clone();
   const began = performance.now();
-  const duration = reducedMotion ? 1 : 1050;
+  const duration = reducedMotion ? 1 : 1250;
   const tick = (now) => {
     const t = Math.min(1, (now - began) / duration);
     const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -337,7 +339,7 @@ function animate() {
   });
   if (activeTurn) updateRubikTurn(delta);
   controls?.update();
-  updateStoolPrompt();
+  updateHotspotDots();
   renderer.render(scene, camera);
   cssRenderer.render(scene, camera);
   if (!window.__studioHasRendered) {
@@ -354,18 +356,23 @@ function toggleStoolPrompt(open) {
   panel?.setAttribute('aria-hidden', String(!open));
   $('#stool-dot')?.classList.toggle('is-active', open);
 }
-function updateStoolPrompt() {
-  const dot = $('#stool-dot');
-  const chairGroup = chair;
-  if (!dot || !camera || !chairGroup) return;
-  const visible = currentFocusKey === 'overview';
-  dot.hidden = !visible;
-  if (!visible) return;
-  const anchor = chairGroup.position.clone().add(new THREE.Vector3(0, 1.85, 0));
-  anchor.project(camera);
-  const x = (anchor.x * 0.5 + 0.5) * webglHost.clientWidth;
-  const y = (-anchor.y * 0.5 + 0.5) * webglHost.clientHeight;
-  dot.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
+function updateHotspotDots() {
+  const hostRect = webglHost.getBoundingClientRect();
+  const projectAnchor = (dot, object, localOffset, visible) => {
+    if (!dot || !object || !camera) return;
+    dot.hidden = !visible;
+    if (!visible) return;
+    const anchor = object.localToWorld(localOffset.clone());
+    anchor.project(camera);
+    const inFront = anchor.z > -1 && anchor.z < 1;
+    const inside = Math.abs(anchor.x) <= 1.12 && Math.abs(anchor.y) <= 1.12;
+    if (!inFront || !inside) { dot.hidden = true; return; }
+    const x = (anchor.x * 0.5 + 0.5) * hostRect.width;
+    const y = (-anchor.y * 0.5 + 0.5) * hostRect.height;
+    dot.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
+  };
+  projectAnchor($('#stool-dot'), chair, new THREE.Vector3(0, 1.34, 0), currentFocusKey === 'overview');
+  projectAnchor($('#arcade-dot'), arcadeHotspotAnchor, new THREE.Vector3(0, 2.18, 0.48), currentFocusKey === 'overview');
 }
 
 function updateRubikTurn(delta) {
