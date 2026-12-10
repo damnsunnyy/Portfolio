@@ -9,7 +9,8 @@
       if (note && message) note.textContent = `3D startup error: ${message}. Your résumé, projects and contact links remain available below.`;
     }
     if (status) status.textContent = 'The interactive room could not start.';
-    if (loading) loading.classList.add('done');
+    if (window.__studioFailed) window.__studioFailed(new Error(message || 'The interactive room could not start.'));
+    else if (loading) loading.classList.add('done');
   };
   addEventListener('error', (event) => {
     if (event.target?.tagName === 'SCRIPT' && event.target.type === 'module') {
