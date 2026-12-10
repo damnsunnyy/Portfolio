@@ -38,6 +38,8 @@ let soundEnabled = false;
 let audioContext;
 let ambienceNodes = [];
 let focusAnimation = 0;
+let originalCameraFov = null;
+let introCameraFov = null;
 const interactables = [];
 const focusPoints = {};
 
@@ -69,7 +71,6 @@ try {
   loadingStatus.textContent = 'Finishing the room…';
   resize();
   requestAnimationFrame(() => {
-    loading.classList.add('done');
     animate();
   });
 } catch (error) {
@@ -78,7 +79,7 @@ try {
   const note = fallback.querySelector('p');
   if (note) note.textContent = `3D startup error: ${error?.message || String(error)}. Please refresh once; if it persists, this diagnostic identifies the exact failure.`;
   fallback.hidden = false;
-  loading.classList.add('done');
+  window.__studioFailed?.(error);
 }
 
 function setupRenderers() {
@@ -102,6 +103,10 @@ function setupRenderers() {
   cssHost.appendChild(cssRenderer.domElement);
 
   camera = new THREE.PerspectiveCamera(innerWidth < 700 ? 54 : 42, 1, 0.1, 100);
+  originalCameraFov = camera.fov;
+  introCameraFov = Math.max(28, originalCameraFov * (2 / 3));
+  camera.fov = introCameraFov;
+  camera.updateProjectionMatrix();
   // Keep the default viewpoint in front of the room opening so both side walls
   // face the camera and the architectural neon rails remain visible.
   camera.position.set(innerWidth < 700 ? 0.2 : 0.55, innerWidth < 700 ? 4.7 : 4.9, innerWidth < 700 ? 17.5 : 14.2);
@@ -262,6 +267,32 @@ function focus(key) {
 
 function resetCamera() { focus('overview'); }
 
+function startLensReveal() {
+  if (!camera || !controls || originalCameraFov == null) return;
+  const controlsWereEnabled = controls.enabled;
+  const startFov = camera.fov;
+  const startedAt = performance.now();
+  const experience = $('#experience');
+  controls.enabled = false;
+  experience?.classList.add('lens-shake');
+  const tick = (now) => {
+    const progress = Math.min((now - startedAt) / 600, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    camera.fov = startFov + (originalCameraFov - startFov) * eased;
+    camera.updateProjectionMatrix();
+    if (progress < 1) {
+      requestAnimationFrame(tick);
+      return;
+    }
+    camera.fov = originalCameraFov;
+    camera.updateProjectionMatrix();
+    controls.enabled = controlsWereEnabled;
+    experience?.classList.remove('lens-shake');
+  };
+  requestAnimationFrame(tick);
+}
+window.addEventListener('studio:reveal', startLensReveal, { once: true });
+
 function resize() {
   if (!renderer || !camera) return;
   const width = webglHost.clientWidth;
@@ -297,6 +328,10 @@ function animate() {
   controls?.update();
   renderer.render(scene, camera);
   cssRenderer.render(scene, camera);
+  if (!window.__studioHasRendered) {
+    window.__studioHasRendered = true;
+    window.__studioReady?.();
+  }
 }
 
 function updateRubikTurn(delta) {
