@@ -22,6 +22,11 @@
     .loading-mark:after{content:"";position:absolute;inset:-12%;border-radius:50%;border:1px solid #9df8df00;animation:studioShockwave .95s .38s ease-out both;pointer-events:none}
     .loading-mark svg{filter:drop-shadow(0 0 13px #75e5c34d)}
     .loading p{position:relative;z-index:1;margin:20px 0 16px;font:500 10px var(--mono);letter-spacing:.28em;text-transform:uppercase;animation:studioTextIn .7s .25s both}
+    .loading p span{display:inline-block;animation:studioLetter .52s calc(.22s + var(--letter-index,0)*.028s) both}
+    .loading p span:nth-child(1){--letter-index:0}.loading p span:nth-child(2){--letter-index:1}.loading p span:nth-child(3){--letter-index:2}.loading p span:nth-child(4){--letter-index:3}.loading p span:nth-child(5){--letter-index:4}.loading p span:nth-child(6){--letter-index:5}.loading p span:nth-child(7){--letter-index:6}.loading p span:nth-child(8){--letter-index:7}.loading p span:nth-child(9){--letter-index:8}.loading p span:nth-child(11){--letter-index:9}.loading p span:nth-child(12){--letter-index:10}.loading p span:nth-child(13){--letter-index:11}.loading p span:nth-child(15){--letter-index:12}.loading p span:nth-child(16){--letter-index:13}.loading p span:nth-child(17){--letter-index:14}.loading p span:nth-child(18){--letter-index:15}.loading p span:nth-child(19){--letter-index:16}.loading p span:nth-child(20){--letter-index:17}
+    .loading p .loader-space{width:.55em}
+    .loading-mark .loading-shine{position:absolute;z-index:2;top:-15%;left:-35%;width:28%;height:130%;transform:skewX(-24deg);background:linear-gradient(90deg,transparent,#ffffffd9 48%,transparent);opacity:0;pointer-events:none;animation:studioShine 1.12s .78s ease-in-out 2}
+
     .loading-track{position:relative;z-index:1;width:min(220px,58vw);height:2px;background:#2a2a2a;overflow:hidden}
     .loading-track i{width:0;height:100%;background:#e8d9a8;box-shadow:0 0 12px #e8d9a877;animation:none;transition:width .12s linear}
     .loading-track:after{content:"";position:absolute;inset:0;width:38%;background:linear-gradient(90deg,transparent,#ffffffa8,transparent);transform:translateX(-130%);animation:studioScan 1.4s ease-in-out infinite}
@@ -33,12 +38,15 @@
     .experience.lens-shake .lens-flash{animation:studioFlash .38s ease-out both}
     @keyframes studioLogoIn{0%{opacity:0;filter:blur(12px);transform:perspective(500px) rotateX(22deg) rotateY(-18deg) translateY(18px) scale(.6)}65%{opacity:1;filter:blur(0);transform:perspective(500px) rotateX(-5deg) rotateY(4deg) translateY(-3px) scale(1.08)}100%{opacity:1;filter:blur(0);transform:perspective(500px) rotateX(0) rotateY(0) translateY(0) scale(1)}}
     @keyframes studioTextIn{from{opacity:0;transform:translateY(12px);letter-spacing:.42em}to{opacity:1;transform:translateY(0);letter-spacing:.28em}}
+    @keyframes studioLetter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes studioShine{0%,10%{transform:translateX(0) skewX(-24deg);opacity:0}22%{opacity:.95}70%{opacity:.65}100%{transform:translateX(500%) skewX(-24deg);opacity:0}}
+
     @keyframes studioShockwave{0%{transform:scale(.65);opacity:.75;border-color:#9df8df9c}100%{transform:scale(1.65);opacity:0;border-color:#9df8df00}}
     @keyframes studioScan{0%,12%{transform:translateX(-130%)}75%,100%{transform:translateX(330%)}}
     @keyframes studioDust{to{background-position:0 -270px}}
     @keyframes studioFlash{0%{opacity:0}20%{opacity:.82}100%{opacity:0}}
     @keyframes studioCameraShake{0%{transform:translate3d(0,0,0)}22%{transform:translate3d(-3px,2px,0)}45%{transform:translate3d(3px,-2px,0)}68%{transform:translate3d(-1px,1px,0)}100%{transform:translate3d(0,0,0)}}
-    @media(prefers-reduced-motion:reduce){.loading-mark,.loading p,.loading:before,.loading-mark:after,.loading-track:after{animation:none!important}.experience.lens-shake .webgl,.experience.lens-shake .css3d,.experience.lens-shake .lens-flash{animation:none!important}}
+    @media(prefers-reduced-motion:reduce){.loading-mark,.loading p,.loading p span,.loading:before,.loading-mark:after,.loading-mark .loading-shine,.loading-track:after{animation:none!important}.experience.lens-shake .webgl,.experience.lens-shake .css3d,.experience.lens-shake .lens-flash{animation:none!important}}
   </style>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"}}</script>
   <script defer src="fallback.js"></script>
@@ -78,7 +86,7 @@
           <path d="M19.2 47.5V25.1l12.8 12.4 13.2-12.4v22.4" fill="none" stroke="#DFFFF0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
           <circle cx="49.7" cy="13.8" r="3" fill="#D7FF9B" stroke="#F2FFF0"/>
         </svg>
-      </span><p>Preparing the studio</p><div class="loading-track"><i id="loading-progress"></i></div><small><span id="loading-status">Preparing WebGL…</span><span id="loading-percent">00%</span></small></div>
+      <i class="loading-shine" aria-hidden="true"></i></span><p aria-label="Preparing the studio"><span>P</span><span>R</span><span>E</span><span>P</span><span>A</span><span>R</span><span>I</span><span>N</span><span>G</span><span class="loader-space"></span><span>T</span><span>H</span><span>E</span><span class="loader-space"></span><span>S</span><span>T</span><span>U</span><span>D</span><span>I</span><span>O</span></p><div class="loading-track"><i id="loading-progress"></i></div><small><span id="loading-status">Preparing WebGL…</span><span id="loading-percent">00%</span></small></div>
   <script>
     (() => {
       const loader = document.getElementById('loading');
