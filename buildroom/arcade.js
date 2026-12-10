@@ -42,6 +42,20 @@ export function createArcade({ scene, mats, box, cylinder, interactables, focusP
   focusPoints.arcade = { position: new THREE.Vector3(4.55, 1.72, 2.65), target: new THREE.Vector3(4.55, 1.35, 0.3) };
   interactables.push(cabinet.children[0]);
   cabinet.children[0].userData = { action: 'arcade', label: 'ARCADE / SNAKE' };
+  // A soft floor cushion beside the cabinet balances the arcade corner.
+  const pillow = new THREE.Group();
+  pillow.name = 'Arcade floor pillow';
+  pillow.position.set(3.45, 0.23, 0.82);
+  pillow.rotation.y = -0.28;
+  const pillowFabric = new THREE.MeshStandardMaterial({ color: '#65766a', roughness: 0.96 });
+  const pillowTop = new THREE.Mesh(new THREE.SphereGeometry(0.5, 28, 18), pillowFabric);
+  pillowTop.name = 'arcade-pillow-cushion';
+  pillowTop.scale.set(1.18, 0.43, 0.82);
+  pillowTop.castShadow = true;
+  pillowTop.receiveShadow = true;
+  pillow.add(pillowTop);
+  scene.add(pillow);
+  return cabinet;
 }
 
 function makeArcadeScreen() {
