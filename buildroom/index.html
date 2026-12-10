@@ -68,7 +68,7 @@
     };
     if (status) status.textContent = 'Loading the 3D engine…';
     const timeout = window.setTimeout(() => fail(new Error('The 3D engine did not finish loading within 4 seconds.')), 4000);
-    import('./room.js?v=cinematic-loader-20261210').then(() => window.clearTimeout(timeout)).catch((error) => {
+    import('./room.js?v=framed-studio-default-20261210').then(() => window.clearTimeout(timeout)).catch((error) => {
       window.clearTimeout(timeout);
       fail(error);
     });
