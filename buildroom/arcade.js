@@ -45,12 +45,12 @@ export function createArcade({ scene, mats, box, cylinder, interactables, focusP
   // A soft floor cushion beside the cabinet balances the arcade corner.
   const pillow = new THREE.Group();
   pillow.name = 'Arcade floor pillow';
-  pillow.position.set(3.45, 0.23, 0.82);
-  pillow.rotation.y = -0.28;
+  pillow.position.set(4.55, 0.2, 1.02);
+  pillow.rotation.y = 0;
   const pillowFabric = new THREE.MeshStandardMaterial({ color: '#65766a', roughness: 0.96 });
   const pillowTop = new THREE.Mesh(new THREE.SphereGeometry(0.5, 28, 18), pillowFabric);
   pillowTop.name = 'arcade-pillow-cushion';
-  pillowTop.scale.set(1.18, 0.43, 0.82);
+  pillowTop.scale.set(0.92, 0.34, 0.66);
   pillowTop.castShadow = true;
   pillowTop.receiveShadow = true;
   pillow.add(pillowTop);
