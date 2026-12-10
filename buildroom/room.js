@@ -44,7 +44,6 @@ let introCameraFov = null;
 const interactables = [];
 const focusPoints = {};
 let currentFocusKey = 'overview';
-let stoolPromptOpen = false;
 
 try {
   loadingStatus.textContent = 'Building the room geometry…';
@@ -178,8 +177,6 @@ function setupEvents() {
   document.querySelectorAll('[data-focus]').forEach((button) => button.addEventListener('click', () => focus(button.dataset.focus)));
   $('#stool-dot')?.addEventListener('click', (event) => { event.stopPropagation(); focus('seated'); });
   $('#arcade-dot')?.addEventListener('click', (event) => { event.stopPropagation(); focus('arcade'); });
-  $('#stool-sit')?.addEventListener('click', () => { toggleStoolPrompt(false); focus('seated'); });
-  $('#stool-close')?.addEventListener('click', () => toggleStoolPrompt(false));
 
 }
 
@@ -257,7 +254,6 @@ function focus(key) {
   if (focusAnimation) cancelAnimationFrame(focusAnimation);
   playTone(520, 0.035);
   currentFocusKey = key;
-  if (key !== 'overview') toggleStoolPrompt(false);
   controls.enabled = false;
   const startPosition = camera.position.clone();
   const startTarget = controls.target.clone();
@@ -349,13 +345,6 @@ function animate() {
 }
 
 
-function toggleStoolPrompt(open) {
-  stoolPromptOpen = open;
-  const panel = $('#stool-prompt');
-  panel?.classList.toggle('is-open', open);
-  panel?.setAttribute('aria-hidden', String(!open));
-  $('#stool-dot')?.classList.toggle('is-active', open);
-}
 function updateHotspotDots() {
   const hostRect = webglHost.getBoundingClientRect();
   const projectAnchor = (dot, object, localOffset, visible) => {
