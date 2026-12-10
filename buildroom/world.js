@@ -473,6 +473,9 @@ function buildChair() {
   seatSeam.rotation.x = Math.PI / 2;
   chair.add(seatSeam);
 
+  chair.userData.action = 'stool';
+  chair.userData.label = 'Studio stool';
+  interactables.push(chair);
   scene.add(chair);
 }
 function buildLamp() {
