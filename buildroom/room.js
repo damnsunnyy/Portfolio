@@ -363,6 +363,10 @@ function updateHotspotDots() {
   const pillow = scene.getObjectByName('Arcade floor pillow');
   projectAnchor($('#arcade-hint'), arcade, new THREE.Vector3(0, 2.12, 0.48), currentFocusKey === 'overview');
   projectAnchor($('#pillow-hint'), pillow, new THREE.Vector3(0, 0.48, 0), currentFocusKey === 'overview');
+  const leftMonitor = scene.getObjectByName('leftScreen');
+  const rightMonitor = scene.getObjectByName('rightScreen');
+  projectAnchor($('#left-monitor-hint'), leftMonitor, new THREE.Vector3(0, 0.9, 0.2), currentFocusKey === 'seated');
+  projectAnchor($('#right-monitor-hint'), rightMonitor, new THREE.Vector3(0, 0.9, 0.2), currentFocusKey === 'seated');
 }
 
 function updateRubikTurn(delta) {
