@@ -332,6 +332,7 @@ function animate() {
   });
   if (activeTurn) updateRubikTurn(delta);
   controls?.update();
+  updateHotspotDots();
   renderer.render(scene, camera);
   cssRenderer.render(scene, camera);
   if (!window.__studioHasRendered) {
