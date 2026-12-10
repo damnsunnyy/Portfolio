@@ -10,7 +10,7 @@
   <meta property="og:url" content="https://damnsunnyy.github.io/Portfolio/">
   <title>Shubham Meghani — Interactive Portfolio</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="room.css?v=stool-arcade-hotspots-20261210">
+  <link rel="stylesheet" href="room.css?v=stool-pillow-placement-20261210">
   <link rel="stylesheet" href="room-overrides.css?v=cinematic-loader-20261210">
   <style>
     .fallback[hidden]{display:none}
@@ -68,7 +68,7 @@
     };
     if (status) status.textContent = 'Loading the 3D engine…';
     const timeout = window.setTimeout(() => fail(new Error('The 3D engine did not finish loading within 4 seconds.')), 4000);
-    import('./room.js?v=stool-arcade-hotspots-20261210').then(() => window.clearTimeout(timeout)).catch((error) => {
+    import('./room.js?v=stool-pillow-placement-20261210').then(() => window.clearTimeout(timeout)).catch((error) => {
       window.clearTimeout(timeout);
       fail(error);
     });
@@ -179,7 +179,6 @@
     </nav>
 
     <button class="stool-dot" id="stool-dot" type="button" aria-label="Sit on the studio stool" title="Sit down"><span></span></button>
-    <button class="stool-dot arcade-dot" id="arcade-dot" type="button" aria-label="Open the arcade" title="Play arcade"><span></span></button>
     <div class="object-label" id="object-label" aria-live="polite"></div>
     <div class="fallback" id="fallback" hidden><div><b>3D view unavailable</b><p>You can still reach the work and contact Shubham directly.</p><a href="https://github.com/damnsunnyy" target="_blank" rel="noopener noreferrer">Browse GitHub ↗</a><a href="resume.html" target="_blank" rel="noopener noreferrer">Open résumé ↗</a><a href="mailto:shubham.meghani.work@gmail.com">Contact ↗</a></div></div>
   </main>
