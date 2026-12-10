@@ -102,14 +102,15 @@ function setupRenderers() {
   cssRenderer.domElement.style.pointerEvents = 'none';
   cssHost.appendChild(cssRenderer.domElement);
 
-  camera = new THREE.PerspectiveCamera(innerWidth < 700 ? 54 : 42, 1, 0.1, 100);
+  const isMobile = innerWidth < 700;
+  // A tighter, slightly right-of-centre hero composition keeps the room edges
+  // inside the frame instead of exposing the empty world around the set.
+  camera = new THREE.PerspectiveCamera(isMobile ? 54 : 36, 1, 0.1, 100);
   originalCameraFov = camera.fov;
   introCameraFov = Math.max(28, originalCameraFov * (2 / 3));
   camera.fov = introCameraFov;
   camera.updateProjectionMatrix();
-  // Keep the default viewpoint in front of the room opening so both side walls
-  // face the camera and the architectural neon rails remain visible.
-  camera.position.set(innerWidth < 700 ? 0.2 : 0.55, innerWidth < 700 ? 4.7 : 4.9, innerWidth < 700 ? 17.5 : 14.2);
+  camera.position.set(isMobile ? 0.2 : 3.7, isMobile ? 4.7 : 5.0, isMobile ? 17.5 : 10.7);
 }
 
 function setupLighting() {
@@ -144,7 +145,7 @@ function addCSSScreen(element, position, scale, rotation = [0, 0, 0]) {
 
 function setupControls() {
   controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(0.2, 1.25, -0.75);
+  controls.target.set(innerWidth < 700 ? 0.2 : 0, innerWidth < 700 ? 1.25 : 2.7, -0.8);
   controls.enableDamping = true;
   controls.dampingFactor = 0.075;
   controls.rotateSpeed = 0.38;
@@ -156,7 +157,6 @@ function setupControls() {
   controls.minAzimuthAngle = -1.22;
   controls.maxAzimuthAngle = 1.22;
   controls.enablePan = false;
-  controls.target.set(0.2, 1.25, -0.75);
   controls.update();
   focusPoints.overview = { position: camera.position.clone(), target: controls.target.clone() };
 }
