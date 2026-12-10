@@ -42,6 +42,8 @@ let originalCameraFov = null;
 let introCameraFov = null;
 const interactables = [];
 const focusPoints = {};
+let currentFocusKey = 'overview';
+let stoolPromptOpen = false;
 
 try {
   loadingStatus.textContent = 'Building the room geometry…';
@@ -49,6 +51,7 @@ try {
   setupLighting();
   const world = buildWorld({ scene, interactables, focusPoints, addCSSScreen });
   ({ mats, box, cylinder, chair, steamUniform, rubik, rubikPieces } = world);
+  focusPoints.seated = { position: new THREE.Vector3(0.15, 3.05, 4.35), target: new THREE.Vector3(0, 2.05, -2.1) };
   neonLights = [];
   neonMaterials = [];
   neonGlowMaterials = [];
@@ -172,6 +175,9 @@ function setupEvents() {
   });
   $('#reset-camera').addEventListener('click', resetCamera);
   document.querySelectorAll('[data-focus]').forEach((button) => button.addEventListener('click', () => focus(button.dataset.focus)));
+  $('#stool-dot')?.addEventListener('click', (event) => { event.stopPropagation(); toggleStoolPrompt(true); });
+  $('#stool-sit')?.addEventListener('click', () => { toggleStoolPrompt(false); focus('seated'); });
+  $('#stool-close')?.addEventListener('click', () => toggleStoolPrompt(false));
 
 }
 
@@ -228,7 +234,10 @@ function onSceneClick(event) {
   ray.setFromCamera(pointer, camera);
   const hit = ray.intersectObjects(interactables, true).find((item) => item.object.userData.action || item.object.parent?.userData.action);
   if (!hit) return;
-  const data = hit.object.userData.action ? hit.object.userData : hit.object.parent.userData;
+  let actionObject = hit.object;
+  while (actionObject && !actionObject.userData.action) actionObject = actionObject.parent;
+  const data = actionObject?.userData || {};
+  if (data.action === 'stool') { toggleStoolPrompt(true); return; }
   if (data.action === 'arcade') focus('arcade');
   if (data.action === 'leftScreen' || data.action === 'rightScreen') focus(data.action);
   if (data.action === 'poster') {
@@ -245,6 +254,8 @@ function focus(key) {
   if (!point) return;
   if (focusAnimation) cancelAnimationFrame(focusAnimation);
   playTone(520, 0.035);
+  currentFocusKey = key;
+  if (key !== 'overview') toggleStoolPrompt(false);
   controls.enabled = false;
   const startPosition = camera.position.clone();
   const startTarget = controls.target.clone();
@@ -326,12 +337,35 @@ function animate() {
   });
   if (activeTurn) updateRubikTurn(delta);
   controls?.update();
+  updateStoolPrompt();
   renderer.render(scene, camera);
   cssRenderer.render(scene, camera);
   if (!window.__studioHasRendered) {
     window.__studioHasRendered = true;
     window.__studioReady?.();
   }
+}
+
+
+function toggleStoolPrompt(open) {
+  stoolPromptOpen = open;
+  const panel = $('#stool-prompt');
+  panel?.classList.toggle('is-open', open);
+  panel?.setAttribute('aria-hidden', String(!open));
+  $('#stool-dot')?.classList.toggle('is-active', open);
+}
+function updateStoolPrompt() {
+  const dot = $('#stool-dot');
+  const chairGroup = chair;
+  if (!dot || !camera || !chairGroup) return;
+  const visible = currentFocusKey === 'overview';
+  dot.hidden = !visible;
+  if (!visible) return;
+  const anchor = chairGroup.position.clone().add(new THREE.Vector3(0, 1.85, 0));
+  anchor.project(camera);
+  const x = (anchor.x * 0.5 + 0.5) * webglHost.clientWidth;
+  const y = (-anchor.y * 0.5 + 0.5) * webglHost.clientHeight;
+  dot.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
 }
 
 function updateRubikTurn(delta) {
