@@ -28,3 +28,7 @@
 .stool-sit:hover{background:#d2f0aa}
 .stool-close{position:absolute;top:8px;right:10px;border:0;background:none;color:#aab8ae;font-size:20px;cursor:pointer}
 @media(max-width:780px){.stool-prompt{top:48%}}
+
+/* Floating interaction markers for the stool and arcade, projected from their 3D anchors. */
+.arcade-dot{border-color:#e2c58b99;background:#211a12dc;box-shadow:0 0 0 5px #e7c68b1c,0 0 20px #e4bd7270}
+.arcade-dot span{background:#f0cf8c;box-shadow:0 0 10px #f0cf8c}
