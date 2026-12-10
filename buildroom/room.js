@@ -174,7 +174,6 @@ function setupEvents() {
   });
   $('#reset-camera').addEventListener('click', resetCamera);
   document.querySelectorAll('[data-focus]').forEach((button) => button.addEventListener('click', () => focus(button.dataset.focus)));
-  $('#stool-dot')?.addEventListener('click', (event) => { event.stopPropagation(); focus('seated'); });
 
 }
 
@@ -333,7 +332,6 @@ function animate() {
   });
   if (activeTurn) updateRubikTurn(delta);
   controls?.update();
-  updateHotspotDots();
   renderer.render(scene, camera);
   cssRenderer.render(scene, camera);
   if (!window.__studioHasRendered) {
@@ -347,18 +345,23 @@ function updateHotspotDots() {
   const hostRect = webglHost.getBoundingClientRect();
   const projectAnchor = (dot, object, localOffset, visible) => {
     if (!dot || !object || !camera) return;
-    dot.hidden = !visible;
+    dot.classList.toggle('is-visible', Boolean(visible));
     if (!visible) return;
     const anchor = object.localToWorld(localOffset.clone());
     anchor.project(camera);
     const inFront = anchor.z > -1 && anchor.z < 1;
     const inside = Math.abs(anchor.x) <= 1.12 && Math.abs(anchor.y) <= 1.12;
-    if (!inFront || !inside) { dot.hidden = true; return; }
+    if (!inFront || !inside) { dot.classList.remove('is-visible'); return; }
     const x = (anchor.x * 0.5 + 0.5) * hostRect.width;
     const y = (-anchor.y * 0.5 + 0.5) * hostRect.height;
-    dot.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
+    dot.style.left = `${x}px`;
+    dot.style.top = `${y}px`;
   };
-  projectAnchor($('#stool-dot'), chair, new THREE.Vector3(0, 1.34, 0), currentFocusKey === 'overview');
+  projectAnchor($('#stool-hint'), chair, new THREE.Vector3(0, 1.55, 0), currentFocusKey === 'overview');
+  const arcade = scene.getObjectByName('Arcade Machine');
+  const pillow = scene.getObjectByName('Arcade floor pillow');
+  projectAnchor($('#arcade-hint'), arcade, new THREE.Vector3(0, 2.12, 0.48), currentFocusKey === 'overview');
+  projectAnchor($('#pillow-hint'), pillow, new THREE.Vector3(0, 0.48, 0), currentFocusKey === 'overview');
 }
 
 function updateRubikTurn(delta) {
