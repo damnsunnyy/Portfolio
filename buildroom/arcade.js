@@ -50,6 +50,8 @@ export function createArcade({ scene, mats, box, cylinder, interactables, focusP
   const pillowFabric = new THREE.MeshStandardMaterial({ color: '#65766a', roughness: 0.96 });
   const pillowTop = new THREE.Mesh(new THREE.SphereGeometry(0.5, 28, 18), pillowFabric);
   pillowTop.name = 'arcade-pillow-cushion';
+  pillowTop.userData = { action: 'arcade', label: 'ARCADE / SNAKE' };
+  interactables.push(pillowTop);
   pillowTop.scale.set(0.92, 0.34, 0.66);
   pillowTop.castShadow = true;
   pillowTop.receiveShadow = true;
