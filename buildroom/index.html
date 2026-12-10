@@ -10,7 +10,7 @@
   <meta property="og:url" content="https://damnsunnyy.github.io/Portfolio/">
   <title>Shubham Meghani — Interactive Portfolio</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="room.css?v=stool-pillow-placement-20261210">
+  <link rel="stylesheet" href="room.css?v=clickable-object-hints-20261210">
   <link rel="stylesheet" href="room-overrides.css?v=cinematic-loader-20261210">
   <style>
     .fallback[hidden]{display:none}
@@ -33,7 +33,7 @@
     .loading small{position:relative;z-index:1;width:min(220px,58vw);display:flex;justify-content:space-between;gap:12px;margin-top:13px;color:#a3b5ad;font:8px var(--mono);letter-spacing:.14em;text-transform:uppercase}
     #loading-percent{color:#e8d9a8;font-variant-numeric:tabular-nums}
     .loading.done{opacity:0;visibility:hidden;transform:scale(1.16);pointer-events:none;transition:opacity .25s ease,transform .25s cubic-bezier(.2,.8,.2,1),visibility .25s}
-    .lens-flash{position:absolute;z-index:4;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,#ffffff9c 0%,#d9fff32e 28%,transparent 70%)}
+    .interaction-hint{position:absolute;z-index:8;display:none;pointer-events:none;padding:8px 11px;border:1px solid #9be8d044;border-radius:5px;background:#07110fe8;color:#dff9e9;box-shadow:0 8px 28px #0008;backdrop-filter:blur(10px);font:600 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transform:translate(-50%,-115%)}.interaction-hint:after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;background:#07110f;border-right:1px solid #9be8d044;border-bottom:1px solid #9be8d044;transform:translateX(-50%) rotate(45deg)}.interaction-hint.is-visible{display:block}.lens-flash{position:absolute;z-index:4;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,#ffffff9c 0%,#d9fff32e 28%,transparent 70%)}
     .experience.lens-shake .webgl,.experience.lens-shake .css3d{animation:studioCameraShake .28s ease-out both}
     .experience.lens-shake .lens-flash{animation:studioFlash .38s ease-out both}
     @keyframes studioLogoIn{0%{opacity:0;filter:blur(12px);transform:perspective(500px) rotateX(22deg) rotateY(-18deg) translateY(18px) scale(.6)}65%{opacity:1;filter:blur(0);transform:perspective(500px) rotateX(-5deg) rotateY(4deg) translateY(-3px) scale(1.08)}100%{opacity:1;filter:blur(0);transform:perspective(500px) rotateX(0) rotateY(0) translateY(0) scale(1)}}
@@ -68,7 +68,7 @@
     };
     if (status) status.textContent = 'Loading the 3D engine…';
     const timeout = window.setTimeout(() => fail(new Error('The 3D engine did not finish loading within 4 seconds.')), 4000);
-    import('./room.js?v=stool-pillow-placement-20261210').then(() => window.clearTimeout(timeout)).catch((error) => {
+    import('./room.js?v=clickable-object-hints-20261210').then(() => window.clearTimeout(timeout)).catch((error) => {
       window.clearTimeout(timeout);
       fail(error);
     });
@@ -178,7 +178,7 @@
       <button type="button" id="reset-camera" title="Reset camera position"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.3 5.7M4 5v6h6"/></svg></span><b>RESET</b></button>
     </nav>
 
-    <button class="stool-dot" id="stool-dot" type="button" aria-label="Sit on the studio stool" title="Sit down"><span></span></button>
+    <div class="interaction-hint" id="stool-hint">CLICK TO VIEW MONITORS</div><div class="interaction-hint" id="arcade-hint">CLICK TO OPEN ARCADE</div><div class="interaction-hint" id="pillow-hint">CLICK TO PLAY</div>
     <div class="object-label" id="object-label" aria-live="polite"></div>
     <div class="fallback" id="fallback" hidden><div><b>3D view unavailable</b><p>You can still reach the work and contact Shubham directly.</p><a href="https://github.com/damnsunnyy" target="_blank" rel="noopener noreferrer">Browse GitHub ↗</a><a href="resume.html" target="_blank" rel="noopener noreferrer">Open résumé ↗</a><a href="mailto:shubham.meghani.work@gmail.com">Contact ↗</a></div></div>
   </main>
