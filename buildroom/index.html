@@ -102,7 +102,7 @@
       const paint = (now) => {
         if (finished) return;
         const elapsed = now - started;
-        const target = sceneReady ? 100 : Math.min(92, (elapsed / minimumDuration) * 92);
+        const target = Math.min(92, (elapsed / minimumDuration) * 92);
         const current = Number.parseFloat(bar.style.width) || 0;
         const next = Math.max(current, target);
         bar.style.width = next + '%';
