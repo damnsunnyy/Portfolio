@@ -24,7 +24,6 @@ let rubikPieces = [];
 let activeTurn = null;
 let pointerStart = null;
 let chair;
-let arcadeHotspotAnchor;
 let steamUniform;
 let windowLightRef;
 let lampLightRef;
@@ -68,7 +67,7 @@ try {
       });
     }
   });
-  arcadeHotspotAnchor = createArcade({ scene, mats, box, cylinder, interactables, focusPoints, addCSSScreen });
+  createArcade({ scene, mats, box, cylinder, interactables, focusPoints, addCSSScreen });
   setupControls();
   setupEvents();
   loadingStatus.textContent = 'Finishing the room…';
@@ -176,7 +175,6 @@ function setupEvents() {
   $('#reset-camera').addEventListener('click', resetCamera);
   document.querySelectorAll('[data-focus]').forEach((button) => button.addEventListener('click', () => focus(button.dataset.focus)));
   $('#stool-dot')?.addEventListener('click', (event) => { event.stopPropagation(); focus('seated'); });
-  $('#arcade-dot')?.addEventListener('click', (event) => { event.stopPropagation(); focus('arcade'); });
 
 }
 
@@ -361,7 +359,6 @@ function updateHotspotDots() {
     dot.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
   };
   projectAnchor($('#stool-dot'), chair, new THREE.Vector3(0, 1.34, 0), currentFocusKey === 'overview');
-  projectAnchor($('#arcade-dot'), arcadeHotspotAnchor, new THREE.Vector3(0, 2.18, 0.48), currentFocusKey === 'overview');
 }
 
 function updateRubikTurn(delta) {
