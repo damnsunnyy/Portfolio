@@ -30,6 +30,10 @@ jobs:
         run: |
           npm ci --prefix job-hunt
           npm run build --prefix job-hunt
+      - name: Validate local-first app JavaScript and manifests
+        run: |
+          node --check local-first/app.js
+          node -e "const fs=require('node:fs'); for (const name of ['LocalVault','HireLens','StudyOS','ShopLocal','HealthDesk','EventPort','CodeCanvas']) JSON.parse(fs.readFileSync('local-first/'+name+'/manifest.webmanifest','utf8'));"
       - name: Remove build dependencies from Pages artifact
         run: rm -rf job-hunt/node_modules
       - name: Configure Pages
