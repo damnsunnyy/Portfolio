@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createMonitor } from './portfolio-screens.js?v=original-monitor-size-20261209';
+import { createMonitor } from './portfolio-screens.js?v=local-first-portals-20261214';
 
 // The layered carpet follows Joan Ramos Refusta's MIT-licensed shell-texturing
 // approach. See THIRD_PARTY_NOTICES.md for attribution and the full notice.
