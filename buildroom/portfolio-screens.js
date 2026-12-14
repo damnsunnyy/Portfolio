@@ -45,7 +45,24 @@ function makePortfolioScreen(type) {
     });
     $('.os-window>button', root).addEventListener('click', () => { $('.os-window', root).hidden = true; });
   } else {
-    content.innerHTML = `<div class="screen-kicker">SELECT A BUILD / VERIFIED DESTINATIONS</div><h2>Selected projects</h2><div class="project-list">${projects.map((project) => `<article class="project-row"><h3>${escapeHTML(project.name)}</h3><p>${escapeHTML(project.description)}</p><a href="${project.repo}" target="_blank" rel="noreferrer">SOURCE ↗</a>${project.live ? `<a href="${project.live}" target="_blank" rel="noreferrer">LIVE DEMO ↗</a>` : ''}</article>`).join('')}</div>`;
+    content.innerHTML = '<div class="screen-kicker">SELECT A BUILD / PROJECT DIRECTORY</div><h2>Selected projects</h2><div class="project-controls"><input class="project-search" type="search" placeholder="Search projects" aria-label="Search projects"><select class="project-filter" aria-label="Filter projects"><option value="">All areas</option></select></div><section class="local-first-section"><div class="screen-kicker">LOCAL-FIRST WEB PORTALS / 07</div><div class="local-first-grid"></div></section><div class="screen-kicker other-projects-heading">OTHER PROJECTS</div><div class="project-list"></div>';
+    const search = $('.project-search', root);
+    const filter = $('.project-filter', root);
+    const areas = [...new Set(projects.map((project) => project.area).filter((area) => area && area !== 'Local-first'))];
+    areas.forEach((area) => { const option = document.createElement('option'); option.value = area; option.textContent = area; filter.append(option); });
+    const renderProjects = () => {
+      const query = search.value.trim().toLowerCase();
+      const area = filter.value;
+      const matches = projects.filter((project) => (!area || project.area === area) && (project.name + ' ' + project.description + ' ' + project.area).toLowerCase().includes(query));
+      const local = matches.filter((project) => project.area === 'Local-first');
+      const other = matches.filter((project) => project.area !== 'Local-first');
+      $('.local-first-section', root).hidden = !local.length;
+      $('.local-first-grid', root).innerHTML = local.map((project) => '<article class="local-card"><b>' + escapeHTML(project.name) + '</b><p>' + escapeHTML(project.description) + '</p><a href="' + escapeHTML(project.live) + '" target="_blank" rel="noreferrer">LIVE ↗</a><a href="' + escapeHTML(project.repo) + '" target="_blank" rel="noreferrer">CODE ↗</a></article>').join('');
+      $('.project-list', root).innerHTML = other.map((project) => '<article class="project-row"><span class="project-area">' + escapeHTML(project.area) + '</span><h3>' + escapeHTML(project.name) + '</h3><p>' + escapeHTML(project.description) + '</p><a href="' + escapeHTML(project.repo) + '" target="_blank" rel="noreferrer">SOURCE ↗</a>' + (project.live ? '<a href="' + escapeHTML(project.live) + '" target="_blank" rel="noreferrer">LIVE DEMO ↗</a>' : '') + '</article>').join('') || '<p class="project-empty">No projects match this search.</p>';
+    };
+    search.addEventListener('input', renderProjects);
+    filter.addEventListener('change', renderProjects);
+    renderProjects();
   }
   return root;
 }
