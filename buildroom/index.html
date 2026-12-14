@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="room-overrides.css?v=local-first-portals-20261214">
   <style>
     .fallback[hidden]{display:none}
+    .skip-intro{position:absolute;z-index:3;top:18px;right:18px;padding:9px 12px;border:1px solid #b8d7c866;border-radius:4px;background:#111b18;color:#e7f3e9;font:8px var(--mono);letter-spacing:.12em;cursor:pointer}.skip-intro:hover{border-color:#c7eea1;color:#c7eea1}.skip-intro:focus-visible{outline:2px solid #c7eea1;outline-offset:3px}
     .loading{z-index:9999;background:#050505;isolation:isolate;overflow:hidden}
     .loading:before,.loading:after{content:"";position:absolute;inset:0;pointer-events:none}
     .loading:before{opacity:.2;background-image:radial-gradient(1px 1px at 12% 22%,#c6fff0 98%,transparent),radial-gradient(1px 1px at 78% 16%,#c6fff0 98%,transparent),radial-gradient(1px 1px at 68% 77%,#c6fff0 98%,transparent),radial-gradient(1px 1px at 24% 81%,#c6fff0 98%,transparent),radial-gradient(1px 1px at 89% 55%,#c6fff0 98%,transparent);background-size:310px 270px;animation:studioDust 12s linear infinite}
@@ -86,7 +87,7 @@
           <path d="M19.2 47.5V25.1l12.8 12.4 13.2-12.4v22.4" fill="none" stroke="#DFFFF0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
           <circle cx="49.7" cy="13.8" r="3" fill="#D7FF9B" stroke="#F2FFF0"/>
         </svg>
-      <i class="loading-shine" aria-hidden="true"></i></span><p aria-label="Preparing the studio"><span>P</span><span>R</span><span>E</span><span>P</span><span>A</span><span>R</span><span>I</span><span>N</span><span>G</span><span class="loader-space"></span><span>T</span><span>H</span><span>E</span><span class="loader-space"></span><span>S</span><span>T</span><span>U</span><span>D</span><span>I</span><span>O</span></p><div class="loading-track"><i id="loading-progress"></i></div><small><span id="loading-status">Preparing WebGL…</span><span id="loading-percent">00%</span></small></div>
+      <i class="loading-shine" aria-hidden="true"></i></span><p aria-label="Preparing the studio"><span>P</span><span>R</span><span>E</span><span>P</span><span>A</span><span>R</span><span>I</span><span>N</span><span>G</span><span class="loader-space"></span><span>T</span><span>H</span><span>E</span><span class="loader-space"></span><span>S</span><span>T</span><span>U</span><span>D</span><span>I</span><span>O</span></p><div class="loading-track"><i id="loading-progress"></i></div><small><span id="loading-status">Preparing WebGL…</span><span id="loading-percent">00%</span></small><button class="skip-intro" id="skip-intro" type="button">SKIP INTRO</button></div>
   <script>
     (() => {
       const loader = document.getElementById('loading');
@@ -95,7 +96,7 @@
       const percent = document.getElementById('loading-percent');
       if (!loader || !bar || !percent) return;
       const started = performance.now();
-      const minimumDuration = 2500;
+      const minimumDuration = 1200;
       let sceneReady = false;
       let finished = false;
       let progressFrame = 0;
@@ -124,6 +125,7 @@
         loader.classList.add('done');
         window.setTimeout(() => loader.remove(), 320);
       };
+      document.getElementById('skip-intro')?.addEventListener('click', finish);
       window.__studioReady = () => {
         sceneReady = true;
         if (status) status.textContent = 'Calibrating the view…';
@@ -139,7 +141,7 @@
           if (status) status.textContent = 'Opening the portfolio…';
           finish();
         }
-      }, 4000);
+      }, 1200);
     })();
   </script>
   <main class="experience" id="experience" aria-label="Interactive 3D portfolio studio">
