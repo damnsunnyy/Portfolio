@@ -35,6 +35,8 @@ jobs:
           node --check local-first/app.js
           node --input-type=module --check < buildroom/portfolio-data.js
           node --input-type=module --check < buildroom/portfolio-screens.js
+          node --input-type=module --check < buildroom/room.js
+          node --input-type=module --check < buildroom/world.js
           node -e "const fs=require('node:fs'); for (const name of ['LocalVault','HireLens','StudyOS','ShopLocal','HealthDesk','EventPort','CodeCanvas']) JSON.parse(fs.readFileSync('local-first/'+name+'/manifest.webmanifest','utf8'));"
       - name: Remove build dependencies from Pages artifact
         run: rm -rf job-hunt/node_modules
