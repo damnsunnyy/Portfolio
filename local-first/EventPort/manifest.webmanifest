@@ -1,0 +1,17 @@
+{
+  "name": "EventPort",
+  "short_name": "EventPort",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f2eb",
+  "theme_color": "#493d75",
+  "description": "Event creation, RSVPs and calendar export.",
+  "icons": [
+    {
+      "src": "../icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "LocalVault",
+  "short_name": "LocalVault",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f2eb",
+  "theme_color": "#126b57",
+  "description": "Private income, expense and bill tracking.",
+  "icons": [
+    {
+      "src": "../icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

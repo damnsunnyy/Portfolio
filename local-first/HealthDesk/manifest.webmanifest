@@ -1,0 +1,17 @@
+{
+  "name": "HealthDesk",
+  "short_name": "HealthDesk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f2eb",
+  "theme_color": "#28665f",
+  "description": "Private water, sleep and movement logs.",
+  "icons": [
+    {
+      "src": "../icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
