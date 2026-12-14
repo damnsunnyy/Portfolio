@@ -68,3 +68,13 @@ The `assets/project-captures/` directory stores compressed interface previews an
 
 - [LinkedIn](https://linkedin.com/in/shubham-meghani/)
 - [Email](mailto:shubham.meghani.work@gmail.com)
+
+## Project scope and engineering notes
+
+> **Project focus:** Interactive personal portfolio and 3D Buildroom showcasing full-stack, machine-learning, developer-tool and iOS work.
+
+The root page embeds `buildroom/` in an iframe. Audit the embedded experience as well as its wrapper; preserve the existing SM identity, room, camera and interaction code.
+
+### Verification status
+
+Build, automated tests, accessibility, responsive behaviour, deployment availability and Lighthouse metrics must be recorded from an actual run. No score or live availability is asserted until measured.
