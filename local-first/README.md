@@ -19,7 +19,7 @@ Seven distinct, browser-only workbenches inside the Portfolio site. Each has its
 
 ## Shared capabilities
 
-- Responsive layouts with a warm editorial visual system and app-specific accent colours.
+- Seven different layout compositions, individual app icons, and a warm editorial visual system with app-specific accent colours.
 - Light/dark appearance preference shared across the suite.
 - Create, edit, delete, search, filter and sort records.
 - Browser-local persistence with migration from the previous v1 storage keys.
