@@ -26,7 +26,7 @@ for (const name of apps) {
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
   assert.equal(manifest.name, name, name + ' manifest name mismatch');
   assert.ok(manifest.start_url && manifest.scope, name + ' manifest must define start URL and scope');
-  for (const id of requiredIds) assert.match(page, new RegExp('id=["\\']' + id + '["\\']'), name + ' page missing #' + id);
+  for (const id of requiredIds) assert.match(page, new RegExp("id=['\\\"]" + id + "['\\\"]"), name + ' page missing #' + id);
   assert.match(page, /\.\.\/style\.css/);
   assert.match(page, /\.\.\/app\.js/);
   assert.match(page, /manifest\.webmanifest/);
