@@ -618,3 +618,174 @@
 @media (max-width:780px) { .hud-top { height:67px; } .top-actions a { padding:8px 11px; } }
 
 .local-first-section{margin:10px 0 12px}.local-first-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.local-card{min-width:0;padding:8px;border:1px solid #405046;background:#18221d}.local-card b{display:block;font-size:11px;color:#e2f0d7}.local-card p{margin:4px 0 7px;font-size:8px;line-height:1.35;color:#b2beb2}.local-card a{display:inline-block;margin-right:9px;color:#c6e69e;font:8px monospace}.project-controls{display:flex;gap:6px;margin:8px 0}.project-controls input,.project-controls select{min-width:0;width:50%;padding:6px 8px;border:1px solid #405046;background:#151d19;color:#e8eee4;font-size:9px}.project-area{display:block;margin-bottom:3px;color:#a8d77e;font:8px monospace;text-transform:uppercase;letter-spacing:.08em}.project-empty{font-size:10px;color:#b5beb7}@media(max-width:420px){.local-first-grid{grid-template-columns:1fr}}
+
+
+/* FIELD NOTES — warm editorial studio palette */
+:root {
+  --acid: #f06c4e;
+  --blue: #4969d8;
+  --room: #f0e9dc;
+  --ink: #20283a;
+  --muted: #626b78;
+}
+.experience {
+  background:
+    radial-gradient(ellipse at 52% 34%, #f8f1e5 0%, #e2d7c6 43%, #b7b2a7 100%);
+}
+.hud-top {
+  background: linear-gradient(180deg, #20283af2 0%, #20283acc 74%, #20283a00 100%);
+  border-bottom: 1px solid #f0e6d633;
+}
+.brand { color: #fff8ed; }
+.brand small { color: #c5c5c4; }
+.brand-mark {
+  border-color: #f06c4e99;
+  background: linear-gradient(145deg, #35496f, #20283a);
+  box-shadow: 0 8px 24px #20283a40, 0 0 0 1px #f06c4e20;
+}
+.brand-mark svg { filter: drop-shadow(0 3px 5px #11182766); }
+.room-state { color: #e8e4dc; }
+.room-state i,.hint-dot { background: #f06c4e; box-shadow: 0 0 10px #f06c4e80; }
+.scene-title { color: #20283a; text-shadow: 0 2px 18px #fff8ed80; }
+.scene-title>span { color: #4969d8; }
+.scene-title h1 em { color: #e35f43; }
+.scene-title p { color: #4c5668; }
+.top-actions { color: #fff8ed; }
+.top-actions a {
+  border: 1px solid #f06c4e99;
+  border-radius: 4px;
+  padding: 10px 16px;
+  background: #20283a;
+  color: #fff8ed;
+  box-shadow: 0 8px 22px #20283a35;
+}
+.top-actions a:after { color: #f6a184; }
+.top-actions a:hover {
+  background: #4969d8;
+  border-color: #4969d8;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px #20283a40;
+}
+.room-nav {
+  border: 1px solid #ffffff80;
+  border-radius: 7px;
+  background: #20283aeF;
+  box-shadow: 0 16px 40px #20283a40, inset 0 1px #ffffff20;
+  backdrop-filter: blur(18px);
+}
+.room-nav button,.room-nav a { color: #eee9df; border-radius: 4px; }
+.room-nav button span,.room-nav a span { color: #f39a7e; }
+.room-nav button:hover,.room-nav a:hover,.room-nav button.active {
+  color: #fff;
+  background: #4969d8;
+  box-shadow: 0 5px 16px #4969d855;
+}
+.room-nav button:hover .nav-icon,.room-nav a:hover .nav-icon,.room-nav button.active .nav-icon {
+  color: #fff;
+  filter: none;
+}
+.room-nav #reset-camera { border-left-color: #ffffff35; }
+.object-label {
+  border: 1px solid #e56b50;
+  background: #20283aeF;
+  color: #fff8ed;
+  box-shadow: 0 8px 24px #20283a45;
+}
+
+/* Monitor interfaces become editorial product windows, not neon dashboards. */
+.portfolio-screen,.arcade-screen {
+  border: 1px solid #ffffffaa;
+  background: #f5efe4;
+  color: #20283a;
+  box-shadow: 0 0 0 4px #20283a, 0 0 0 5px #f06c4e66, 0 18px 42px #20283a45;
+}
+.portfolio-screen .screen-top,.arcade-screen .screen-top {
+  background: #20283a;
+  border-bottom: 1px solid #ffffff25;
+  color: #f5efe4;
+}
+.portfolio-screen .screen-top span:last-child,.arcade-screen .screen-top span:last-child {
+  color: #f39a7e;
+}
+.portfolio-screen .screen-content {
+  background:
+    radial-gradient(ellipse at 95% 0%, #d9e0f4 0, transparent 45%),
+    linear-gradient(145deg, #fbf7ef, #f0e7d8);
+  color: #20283a;
+  scrollbar-color: #4969d8 #e8dfd2;
+}
+.portfolio-screen .screen-kicker { color: #4969d8; }
+.portfolio-screen .screen-content h2 { color: #20283a; }
+.portfolio-screen .screen-content>p { color: #596273; }
+.portfolio-screen .screen-icons button {
+  background: #fffaf2;
+  border: 1px solid #d9d0c2;
+  color: #20283a;
+}
+.portfolio-screen .screen-icons button:hover {
+  border-color: #4969d8;
+  background: #e9edfa;
+}
+.portfolio-screen .project-row {
+  border: 1px solid #ddd4c6;
+  background: #fffaf2;
+}
+.portfolio-screen .project-row:hover {
+  border-color: #4969d8;
+  background: #edf0fb;
+}
+.portfolio-screen .project-row h3 { color: #20283a; }
+.portfolio-screen .project-row p { color: #596273; }
+.portfolio-screen .project-row a,
+.portfolio-screen .screen-actions a,
+.portfolio-screen .screen-actions button { color: #3657c5; }
+.portfolio-screen .os-window {
+  background: #fffaf2;
+  border: 1px solid #d9d0c2;
+  color: #20283a;
+}
+.portfolio-screen .os-window h3 { color: #20283a; }
+.portfolio-screen .os-window p,
+.portfolio-screen .os-window li { color: #596273; }
+.arcade-screen .arcade-side { color: #20283a; }
+.arcade-screen .arcade-score { color: #3657c5; }
+.arcade-screen .game-modes button {
+  border-color: #cfc5b6;
+  background: #fffaf2;
+  color: #20283a;
+}
+.arcade-screen .game-modes button:hover,
+.arcade-screen .game-modes button.selected {
+  border-color: #4969d8;
+  background: #e9edfa;
+  color: #263d8c;
+}
+.arcade-screen .arcade-side .restart {
+  border: 0;
+  background: #e9684c;
+  color: #fffaf2;
+}
+.portfolio-screen a:focus-visible,
+.portfolio-screen button:focus-visible,
+.arcade-screen button:focus-visible,
+.room-nav button:focus-visible,
+.room-nav a:focus-visible,
+.top-actions a:focus-visible {
+  outline: 2px solid #f06c4e;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .top-actions a { transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
+  .room-nav { transition: box-shadow .25s ease, transform .25s ease; }
+  .room-nav:hover { box-shadow: 0 20px 48px #20283a55, inset 0 1px #ffffff28; }
+  .portfolio-screen .project-row { transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+  .portfolio-screen .project-row:hover { transform: translateY(-2px); }
+}
+@media (max-width: 780px) {
+  .scene-title { text-shadow: 0 2px 14px #fff8edaa; }
+  .top-actions a { padding: 8px 11px; }
+}
+@media (max-width: 420px) {
+  .room-nav { background: #20283af5; }
+  .top-actions a { font-size: 7px; }
+}
