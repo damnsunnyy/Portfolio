@@ -2,11 +2,11 @@
 
 **Live site:** [https://damnsunnyy.github.io/Portfolio/](https://damnsunnyy.github.io/Portfolio/)
 
-A responsive portfolio for Shubham, curated from the public `damnsunnyy` GitHub profile and spanning full-stack applications, applied machine learning, AI prototypes, iOS, and developer tools. The dark, animated hero presents a 3D constellation of the portfolio’s project areas, so no single repository takes the spotlight. The page also includes a selectable tech stack, a GitHub project timeline, project-strength rankings, scroll progress, and live project screenshots. Typefaces load from Google Fonts; technology logos are stored locally.
+A responsive portfolio for Shubham, curated from the public `damnsunnyy` GitHub profile and spanning full-stack applications, applied machine learning, AI prototypes, iOS, and developer tools. The warm editorial studio uses a 3D room, natural wood, paper tones, cobalt details, and restrained coral accents. In-world monitors open project links, while navigation, camera focus, and arcade interactions make the space explorable. The page also includes a selectable tech stack, a GitHub project timeline, project-strength rankings, scroll progress, and live project screenshots. Typefaces load from Google Fonts; technology logos are stored locally.
 
 ## Personalize it
 
-Edit `index.html` to change the name, bio, repository descriptions, timeline, and contact links. Update the page title, description, and social preview metadata in the document head as well. Colors, 3D styling, and motion are in `portfolio-refresh.css`; page interactions live in `script.js`.
+Edit `index.html` to change the name, bio, repository descriptions, timeline, and contact links. Update the page title, description, and social preview metadata in the document head as well. The live 3D experience is in `buildroom/`; scene materials live in `buildroom/world.js`, lighting and camera logic in `buildroom/room.js`, and the responsive studio interface in `buildroom/room-overrides.css`. The earlier editorial page stylesheet remains separate.
 
 ## Featured repositories
 
