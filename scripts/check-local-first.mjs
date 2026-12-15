@@ -28,7 +28,7 @@ for (const name of apps) {
   assert.equal(manifest.name, name, name + ' manifest name mismatch');
   assert.ok(manifest.start_url && manifest.scope, name + ' manifest must define start URL and scope');
   assert.equal(manifest.icons[0].src, 'icon.svg', name + ' manifest must use its own app icon');
-  assert.match(page, /href=\"icon\\.svg\"/);
+  assert.match(page, /href="icon\.svg"/);
   for (const id of requiredIds) assert.match(page, new RegExp("id=['\\\"]" + id + "['\\\"]"), name + ' page missing #' + id);
   assert.match(page, /\.\.\/style\.css/);
   assert.match(page, /\.\.\/app\.js/);
