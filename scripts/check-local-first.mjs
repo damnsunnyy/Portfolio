@@ -15,6 +15,16 @@ assert.match(sw, /new URL\('\.\/', self\.location\.href\)/, 'service worker root
 assert.match(sw, /sm-local-suite-v3/, 'service worker cache must be versioned');
 assert.match(hub, /app-search/);
 assert.match(hub, /app-grid/);
+assert.match(appJs, /sm-' \+ appId \+ '-v1/, 'legacy browser records must migrate');
+assert.match(appJs, /file\.size > 2_000_000/, 'JSON import must enforce a size limit');
+assert.match(appJs, /exportCsv/, 'CSV export must remain available');
+assert.match(appJs, /exportCalendar/, 'calendar export must remain available');
+assert.match(appJs, /rankScore/, 'job role-fit ranking must remain available');
+assert.match(appJs, /renderBasket/, 'stock-aware basket rendering must remain available');
+assert.match(appJs, /refreshPanel/, 'dashboard summaries must refresh after writes');
+assert.match(appJs, /setAttribute\('sandbox', 'allow-scripts'\)/, 'CodeCanvas must run in a sandboxed iframe');
+assert.doesNotMatch(appJs, /allow-same-origin/, 'CodeCanvas must not grant same-origin access');
+assert.match(appJs, /Notification/, 'StudyOS focus completion notifications must remain optional');
 
 for (const name of apps) {
   const directory = root + '/' + name;
