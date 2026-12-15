@@ -45,7 +45,7 @@ const focusPoints = {};
 let currentFocusKey = 'overview';
 
 try {
-  loadingStatus.textContent = 'Building the room geometry…';
+  if (loadingStatus) loadingStatus.textContent = 'Building the room geometry…';
   setupRenderers();
   setupLighting();
   const world = buildWorld({ scene, interactables, focusPoints, addCSSScreen });
@@ -70,7 +70,7 @@ try {
   createArcade({ scene, mats, box, cylinder, interactables, focusPoints, addCSSScreen });
   setupControls();
   setupEvents();
-  loadingStatus.textContent = 'Finishing the room…';
+  if (loadingStatus) loadingStatus.textContent = 'Finishing the room…';
   resize();
   requestAnimationFrame(() => {
     animate();
@@ -78,9 +78,9 @@ try {
 } catch (error) {
   console.error('Buildroom could not start:', error.stack || error);
   const fallback = $('#fallback');
-  const note = fallback.querySelector('p');
+  const note = fallback?.querySelector('p');
   if (note) note.textContent = `3D startup error: ${error?.message || String(error)}. Please refresh once; if it persists, this diagnostic identifies the exact failure.`;
-  fallback.hidden = false;
+  if (fallback) fallback.hidden = false;
   window.__studioFailed?.(error);
 }
 
