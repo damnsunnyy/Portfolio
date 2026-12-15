@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sm-local-suite-v2';
+const CACHE_NAME = 'sm-local-suite-v3';
 const ROOT = new URL('./', self.location.href).pathname;
 const APPS = ['LocalVault', 'HireLens', 'StudyOS', 'ShopLocal', 'HealthDesk', 'EventPort', 'CodeCanvas'];
 const SHELL = [
