@@ -789,3 +789,51 @@
   .room-nav { background: #20283af5; }
   .top-actions a { font-size: 7px; }
 }
+
+
+/* Warm editorial loading and object prompts — override legacy neon defaults. */
+.loading {
+  background: #20283a !important;
+  color: #f5efe4 !important;
+}
+.loading:before {
+  opacity: .18 !important;
+  background-image:
+    radial-gradient(1px 1px at 14% 23%, #f5d6ad 98%, transparent),
+    radial-gradient(1px 1px at 77% 18%, #f5d6ad 98%, transparent),
+    radial-gradient(1px 1px at 68% 78%, #f5d6ad 98%, transparent),
+    radial-gradient(1px 1px at 25% 82%, #f5d6ad 98%, transparent) !important;
+}
+.loading:after {
+  background: radial-gradient(ellipse at center, #e9684c2b, transparent 58%) !important;
+}
+.loading-mark svg { filter: drop-shadow(0 0 14px #e9684c66) !important; }
+.loading-mark:after { border-color: #f0a17d00 !important; }
+.loading p { color: #f5efe4 !important; }
+.loading-track { background: #596273 !important; }
+.loading-track i {
+  background: linear-gradient(90deg, #e9684c, #f2b078) !important;
+  box-shadow: 0 0 12px #e9684c66 !important;
+}
+.loading small { color: #d6cdbf !important; }
+#loading-percent { color: #f2b078 !important; }
+.skip-intro {
+  border-color: #f06c4e99 !important;
+  background: #20283a !important;
+  color: #fff8ed !important;
+}
+.skip-intro:hover { border-color: #f06c4e !important; color: #f2b078 !important; }
+.object-prompt {
+  border-color: #e9684c99 !important;
+  background: linear-gradient(135deg, #20283af5, #2c3548f2) !important;
+  color: #fff8ed !important;
+  box-shadow: 0 8px 30px #20283a55, 0 0 18px #e9684c25 !important;
+}
+.object-prompt:before {
+  background: #e9684c !important;
+  box-shadow: 0 0 0 4px #e9684c25, 0 0 13px #e9684c88 !important;
+}
+.object-prompt:after {
+  background: #20283a !important;
+  border-color: #e9684c99 !important;
+}
