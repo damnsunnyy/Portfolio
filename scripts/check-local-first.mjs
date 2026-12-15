@@ -22,10 +22,13 @@ for (const name of apps) {
   const manifestPath = directory + '/manifest.webmanifest';
   assert.ok(existsSync(pagePath), name + ' page is missing');
   assert.ok(existsSync(manifestPath), name + ' manifest is missing');
+  assert.ok(existsSync(directory + '/icon.svg'), name + ' app icon is missing');
   const page = readFileSync(pagePath, 'utf8');
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
   assert.equal(manifest.name, name, name + ' manifest name mismatch');
   assert.ok(manifest.start_url && manifest.scope, name + ' manifest must define start URL and scope');
+  assert.equal(manifest.icons[0].src, 'icon.svg', name + ' manifest must use its own app icon');
+  assert.match(page, /href=\"icon\\.svg\"/);
   for (const id of requiredIds) assert.match(page, new RegExp("id=['\\\"]" + id + "['\\\"]"), name + ' page missing #' + id);
   assert.match(page, /\.\.\/style\.css/);
   assert.match(page, /\.\.\/app\.js/);
