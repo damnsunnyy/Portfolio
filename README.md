@@ -1,5 +1,7 @@
 # Shubham — personal portfolio
 
+[![Portfolio Pages](https://github.com/damnsunnyy/Portfolio/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/damnsunnyy/Portfolio/actions/workflows/deploy.yml) [![Local-first checks](https://github.com/damnsunnyy/Portfolio/actions/workflows/local-first-checks.yml/badge.svg?branch=main)](https://github.com/damnsunnyy/Portfolio/actions/workflows/local-first-checks.yml)
+
 **Live site:** [https://damnsunnyy.github.io/Portfolio/](https://damnsunnyy.github.io/Portfolio/)
 
 A responsive portfolio for Shubham, curated from the public `damnsunnyy` GitHub profile and spanning full-stack applications, applied machine learning, AI prototypes, iOS, and developer tools. The warm editorial studio uses a 3D room, natural wood, paper tones, cobalt details, and restrained coral accents. In-world monitors open project links, while navigation, camera focus, and arcade interactions make the space explorable. The page also includes a selectable tech stack, a GitHub project timeline, project-strength rankings, scroll progress, and live project screenshots. Typefaces load from Google Fonts; technology logos are stored locally.
@@ -40,6 +42,10 @@ The [interactive Buildroom](https://damnsunnyy.github.io/Portfolio/buildroom/) i
 3. The workflow in `.github/workflows/deploy.yml` deploys the site on every push to `main`. The Pages URL appears in the Actions run and in Settings → Pages.
 
 GitHub Pages serves the portfolio as a static site. Its Actions workflow also builds the Apply Desk bundle before publishing.
+
+## Local-first Studio
+
+The [Local-first Studio](https://damnsunnyy.github.io/Portfolio/local-first/) contains seven focused browser applications: [LocalVault](https://damnsunnyy.github.io/Portfolio/local-first/LocalVault/), [HireLens](https://damnsunnyy.github.io/Portfolio/local-first/HireLens/), [StudyOS](https://damnsunnyy.github.io/Portfolio/local-first/StudyOS/), [ShopLocal](https://damnsunnyy.github.io/Portfolio/local-first/ShopLocal/), [HealthDesk](https://damnsunnyy.github.io/Portfolio/local-first/HealthDesk/), [EventPort](https://damnsunnyy.github.io/Portfolio/local-first/EventPort/), and [CodeCanvas](https://damnsunnyy.github.io/Portfolio/local-first/CodeCanvas/). Each uses a distinct workflow, responsive editorial layout, browser-local persistence, backup/export controls, and offline-aware caching. The suite has dependency-free CI checks for all seven app pages and manifests.
 
 ## Apply Desk
 
