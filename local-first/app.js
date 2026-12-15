@@ -117,7 +117,9 @@
 
   let records;
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+    const current = localStorage.getItem(storageKey);
+    const legacy = current === null ? localStorage.getItem('sm-' + appId + '-v1') : null;
+    const saved = JSON.parse(current || legacy || 'null');
     records = Array.isArray(saved) ? saved.filter((item) => item && typeof item === 'object' && !Array.isArray(item)).map((item) => ({ ...item, id: item.id || makeId() })) : clone(config.samples).map((item) => ({ ...item, id: makeId() }));
   } catch {
     records = clone(config.samples).map((item) => ({ ...item, id: makeId() }));
@@ -267,6 +269,7 @@
   function draw() {
     persist();
     drawStats();
+    if (appId === 'shoplocal' && $('#special').renderBasket) $('#special').renderBasket();
     const list = $('#items');
     list.replaceChildren();
     const query = $('#search').value.trim().toLowerCase();
@@ -348,7 +351,7 @@
         load.addEventListener('click', () => {
           const editor = $('#special');
           const code = editor.querySelector('[name="playground-code"]');
-          if (code) { code.value = record.code || ''; updateCodePreview(); editor.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+          if (code) { code.value = record.code || ''; editor.updateCodePreview(); editor.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
         });
         actions.append(load);
       }
