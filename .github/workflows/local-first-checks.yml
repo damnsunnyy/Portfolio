@@ -1,0 +1,39 @@
+name: Local-first suite checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "local-first/**"
+      - "scripts/check-local-first.mjs"
+      - ".github/workflows/local-first-checks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "local-first/**"
+      - "scripts/check-local-first.mjs"
+      - ".github/workflows/local-first-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: local-first-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: |
+          node --check local-first/app.js
+          node --check local-first/sw.js
+          node --check scripts/check-local-first.mjs
+      - name: Check seven application contracts and manifests
+        run: node scripts/check-local-first.mjs
