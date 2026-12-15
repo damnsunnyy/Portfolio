@@ -1,1 +1,40 @@
-const C='sm-local-suite-v1',R='/Portfolio/local-first/',N=['LocalVault','HireLens','StudyOS','ShopLocal','HealthDesk','EventPort','CodeCanvas'];const F=[R,R+'style.css',R+'app.js',R+'icon.svg',...N.map(x=>R+x+'/'),...N.map(x=>R+x+'/manifest.webmanifest')];self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(a=>Promise.all(a.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(caches.match(e.request).then(x=>x||fetch(e.request).then(r=>{if(r.ok)caches.open(C).then(c=>c.put(e.request,r.clone()));return r}).catch(()=>caches.match(R)))))});
+const CACHE_NAME = 'sm-local-suite-v2';
+const ROOT = new URL('./', self.location.href).pathname;
+const APPS = ['LocalVault', 'HireLens', 'StudyOS', 'ShopLocal', 'HealthDesk', 'EventPort', 'CodeCanvas'];
+const SHELL = [
+  ROOT,
+  ROOT + 'index.html',
+  ROOT + 'style.css',
+  ROOT + 'app.js',
+  ROOT + 'icon.svg',
+  ...APPS.flatMap((name) => [ROOT + name + '/', ROOT + name + '/index.html', ROOT + name + '/manifest.webmanifest'])
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((key) => key.startsWith('sm-local-suite-') && key !== CACHE_NAME).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  event.respondWith(
+    caches.match(request).then((cached) => {
+      if (cached) return cached;
+      return fetch(request).then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      }).catch(() => caches.match(ROOT));
+    })
+  );
+});

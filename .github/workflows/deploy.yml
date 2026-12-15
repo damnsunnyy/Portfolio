@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -30,9 +30,12 @@ jobs:
         run: |
           npm ci --prefix job-hunt
           npm run build --prefix job-hunt
+      - name: Validate local-first pages, app contracts and manifests
+        run: node scripts/check-local-first.mjs
       - name: Validate local-first app JavaScript and manifests
         run: |
           node --check local-first/app.js
+          node --check local-first/sw.js
           node --input-type=module --check < buildroom/portfolio-data.js
           node --input-type=module --check < buildroom/portfolio-screens.js
           node --input-type=module --check < buildroom/room.js
