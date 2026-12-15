@@ -12,7 +12,7 @@ const hub = readFileSync(root + '/index.html', 'utf8');
 assert.match(sharedCss, /prefers-reduced-motion/);
 assert.doesNotMatch(sharedCss, /@import\s+url\(['"]https?:/i, 'local-first styles must not require remote fonts');
 assert.match(sw, /new URL\('\.\/', self\.location\.href\)/, 'service worker root must follow the deployment path');
-assert.match(sw, /sm-local-suite-v2/, 'service worker cache must be versioned');
+assert.match(sw, /sm-local-suite-v3/, 'service worker cache must be versioned');
 assert.match(hub, /app-search/);
 assert.match(hub, /app-grid/);
 
