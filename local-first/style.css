@@ -78,3 +78,69 @@ form button{justify-self:start;margin-top:4px}
 @media(max-width:820px){.hero{grid-template-columns:1fr;gap:20px}.local{max-width:330px}.grid{grid-template-columns:1fr}.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.top,.wrap,.footer{width:calc(100% - 28px)}.top{min-height:62px}.top>strong{display:none}.wrap{padding:28px 0 54px}.hero{padding:24px 0 28px}h1{font-size:clamp(45px,14vw,68px)}.stats{gap:7px}.stat{padding:12px 10px}.stat b{font-size:21px}.grid{gap:12px}.items{grid-template-columns:1fr}.panel{padding:17px}.toolbar{gap:6px}.toolbar button,.toolbar .button{flex:1}.actions button,.actions .button{padding:8px 10px;min-height:36px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+
+/* Each workbench gets a different composition, not just a different accent. */
+body[data-app=localvault] .items{grid-template-columns:1fr}
+body[data-app=localvault] .item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 18px;border-radius:3px;padding:13px 17px}
+body[data-app=localvault] .item h3{grid-column:1}
+body[data-app=localvault] .item .meta{grid-column:1}
+body[data-app=localvault] .item-actions{grid-column:2;grid-row:1 / span 2;margin:0}
+body[data-app=localvault] .stat{border-radius:3px 3px 18px 3px}
+
+body[data-app=hirelens] .grid{grid-template-columns:minmax(250px,.68fr) minmax(0,1.32fr)}
+body[data-app=hirelens] .items{grid-template-columns:1fr}
+body[data-app=hirelens] .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 16px;border-radius:3px 18px 18px 3px}
+body[data-app=hirelens] .item h3,body[data-app=hirelens] .item .meta{grid-column:1}
+body[data-app=hirelens] .item-actions{grid-column:2;grid-row:1 / span 2;align-self:center;justify-content:flex-end;margin:0}
+
+body[data-app=studyos] .grid{grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr)}
+body[data-app=studyos] .grid .panel:first-child{order:2;background:color-mix(in srgb,var(--card) 80%,var(--accent) 8%)}
+body[data-app=studyos] .grid .panel:nth-child(2){order:1}
+body[data-app=studyos] .items{grid-template-columns:1fr}
+body[data-app=studyos] .item{padding:22px;border-radius:3px 3px 28px 3px}
+body[data-app=studyos] .item h3{font-size:22px}
+
+body[data-app=shoplocal] .grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+body[data-app=shoplocal] .items{grid-template-columns:repeat(3,minmax(0,1fr))}
+body[data-app=shoplocal] .item{display:flex;min-height:190px;flex-direction:column;justify-content:space-between;border-radius:18px 4px 18px 4px;background:var(--card)}
+body[data-app=shoplocal] .item h3{font-size:19px}
+body[data-app=shoplocal] .item-actions{margin-top:16px}
+body[data-app=shoplocal] .item-actions button{flex:1}
+
+body[data-app=healthdesk] .grid{grid-template-columns:1fr}
+body[data-app=healthdesk] .grid .panel:first-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+body[data-app=healthdesk] .grid .panel:first-child h2,body[data-app=healthdesk] .grid .panel:first-child form{grid-column:1}
+body[data-app=healthdesk] .grid .panel:first-child .feature{grid-column:2;grid-row:1 / span 3;margin:0;padding:0 0 0 18px;border-top:0;border-left:1px solid var(--line)}
+body[data-app=healthdesk] .items{grid-template-columns:repeat(3,minmax(0,1fr))}
+body[data-app=healthdesk] .stat{border-radius:18px 18px 3px 3px}
+
+body[data-app=eventport] .grid{grid-template-columns:minmax(280px,.78fr) minmax(0,1.22fr)}
+body[data-app=eventport] .items{grid-template-columns:1fr}
+body[data-app=eventport] .item{margin-left:10px;border-radius:0 18px 18px 0}
+body[data-app=eventport] .item:before{left:-11px;width:3px}
+body[data-app=eventport] .item h3{font-size:21px}
+body[data-app=eventport] .item-actions button{border-radius:5px 15px 5px 15px}
+
+body[data-app=codecanvas] .grid{grid-template-columns:1fr}
+body[data-app=codecanvas] .grid .panel:first-child{order:2}
+body[data-app=codecanvas] .grid .panel:nth-child(2){order:1}
+body[data-app=codecanvas] .grid .panel:first-child form{max-width:520px}
+body[data-app=codecanvas] .grid .panel:first-child .feature{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body[data-app=codecanvas] .grid .panel:first-child .feature h2,body[data-app=codecanvas] .grid .panel:first-child .feature .toolbar,body[data-app=codecanvas] .grid .panel:first-child .feature .preview,body[data-app=codecanvas] .grid .panel:first-child .feature .notice{grid-column:1/-1}
+body[data-app=codecanvas] .grid .panel:first-child .feature textarea{min-height:150px;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#171a18;color:#eff1e8;border-color:#343b32}
+body[data-app=codecanvas] .preview{height:390px;border-radius:4px 20px 4px 20px}
+
+@media(max-width:850px){
+  body[data-app=shoplocal] .items,body[data-app=healthdesk] .items{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body[data-app=healthdesk] .grid .panel:first-child{grid-template-columns:1fr}
+  body[data-app=healthdesk] .grid .panel:first-child h2,body[data-app=healthdesk] .grid .panel:first-child form,body[data-app=healthdesk] .grid .panel:first-child .feature{grid-column:1;grid-row:auto}
+  body[data-app=healthdesk] .grid .panel:first-child .feature{margin-top:18px;padding:18px 0 0;border-top:1px solid var(--line);border-left:0}
+}
+@media(max-width:560px){
+  body[data-app=hirelens] .item{display:block}
+  body[data-app=hirelens] .item-actions{justify-content:flex-start;margin-top:12px}
+  body[data-app=shoplocal] .items,body[data-app=healthdesk] .items{grid-template-columns:1fr}
+  body[data-app=codecanvas] .grid .panel:first-child .feature{grid-template-columns:1fr}
+  body[data-app=codecanvas] .preview{height:280px}
+}
