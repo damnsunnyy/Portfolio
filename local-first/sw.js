@@ -7,7 +7,7 @@ const SHELL = [
   ROOT + 'style.css',
   ROOT + 'app.js',
   ROOT + 'icon.svg',
-  ...APPS.flatMap((name) => [ROOT + name + '/', ROOT + name + '/index.html', ROOT + name + '/manifest.webmanifest'])
+  ...APPS.flatMap((name) => [ROOT + name + '/', ROOT + name + '/index.html', ROOT + name + '/manifest.webmanifest', ROOT + name + '/icon.svg'])
 ];
 
 self.addEventListener('install', (event) => {
