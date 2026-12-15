@@ -49,17 +49,17 @@ let rubik;
 let rubikPieces = [];
 
 const mats = {
-  wall: new THREE.MeshStandardMaterial({ color: '#354640', roughness: 0.9 }),
-  wallSide: new THREE.MeshStandardMaterial({ color: '#182925', roughness: 0.88 }),
-  floor: new THREE.MeshStandardMaterial({ color: '#111a18', roughness: 0.34, metalness: 0.18 }),
-  wood: new THREE.MeshStandardMaterial({ color: '#33251f', roughness: 0.46 }),
-  woodTop: new THREE.MeshStandardMaterial({ color: '#8b4f31', roughness: 0.34, metalness: 0.08 }),
-  dark: new THREE.MeshStandardMaterial({ color: '#101b19', roughness: 0.3, metalness: 0.24 }),
-  black: new THREE.MeshStandardMaterial({ color: '#080d0c', roughness: 0.24, metalness: 0.18 }),
-  metal: new THREE.MeshStandardMaterial({ color: '#89958e', metalness: 0.78, roughness: 0.22 }),
-  green: new THREE.MeshStandardMaterial({ color: '#425e4b', roughness: 0.68 }),
-  fabric: new THREE.MeshStandardMaterial({ color: '#3e4944', roughness: 0.94 }),
-  plant: new THREE.MeshStandardMaterial({ color: '#3d7452', roughness: 0.78 }),
+  wall: new THREE.MeshStandardMaterial({ color: '#e7dfd1', roughness: 0.92 }),
+  wallSide: new THREE.MeshStandardMaterial({ color: '#c8bdab', roughness: 0.9 }),
+  floor: new THREE.MeshStandardMaterial({ color: '#263044', roughness: 0.42, metalness: 0.12 }),
+  wood: new THREE.MeshStandardMaterial({ color: '#654633', roughness: 0.48 }),
+  woodTop: new THREE.MeshStandardMaterial({ color: '#c18a5a', roughness: 0.38, metalness: 0.04 }),
+  dark: new THREE.MeshStandardMaterial({ color: '#202a3c', roughness: 0.34, metalness: 0.18 }),
+  black: new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.28, metalness: 0.16 }),
+  metal: new THREE.MeshStandardMaterial({ color: '#a8a39a', metalness: 0.72, roughness: 0.26 }),
+  green: new THREE.MeshStandardMaterial({ color: '#365b4a', roughness: 0.7 }),
+  fabric: new THREE.MeshStandardMaterial({ color: '#c66d50', roughness: 0.9 }),
+  plant: new THREE.MeshStandardMaterial({ color: '#4f8058', roughness: 0.8 }),
 };
 
 function box(parent, name, size, position, material, options = {}) {
