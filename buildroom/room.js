@@ -12,8 +12,8 @@ const cssHost = $('#css3d');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clock = new THREE.Clock();
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#27332f');
-scene.fog = new THREE.Fog('#27332f', 15, 31);
+scene.background = new THREE.Color('#c9c4b8');
+scene.fog = new THREE.Fog('#c9c4b8', 17, 34);
 
 let renderer;
 let cssRenderer;
