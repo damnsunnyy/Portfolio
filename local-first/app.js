@@ -277,7 +277,8 @@
   function draw() {
     persist();
     drawStats();
-    if (appId === 'shoplocal' && $('#special').renderBasket) $('#special').renderBasket();
+    if ($('#special').renderBasket) $('#special').renderBasket();
+    if ($('#special').refreshPanel) $('#special').refreshPanel();
     const list = $('#items');
     list.replaceChildren();
     const query = $('#search').value.trim().toLowerCase();
@@ -315,6 +316,7 @@
       remove.addEventListener('click', () => {
         if (!confirm('Delete "' + primaryText(record) + '"?')) return;
         records = records.filter((item) => item.id !== record.id);
+        if (appId === 'shoplocal') basket.delete(record.id);
         draw();
         notify('Record deleted.');
       });
@@ -479,6 +481,7 @@
       };
       budget.addEventListener('change', update);
       root.append(budget, progress);
+      root.refreshPanel = update;
       update();
     }
 
@@ -572,23 +575,34 @@
         ['Sleep (hours)', 8, 'Sleep target (hours)'],
         ['Workout (minutes)', 30, 'Movement target (minutes)']
       ];
-      targets.forEach(([kind, target, label]) => {
-        const total = records.filter((record) => record.category === kind && record.date === today).reduce((sum, record) => sum + Number(record.value || 0), 0);
-        const line = element('div', 'notice', kind.replace(' (', ' · ').replace(')', '') + ': ' + total + ' / ' + target + (kind === 'Water (ml)' ? ' ml' : kind === 'Sleep (hours)' ? ' h' : ' min'));
-        const track = element('div');
-        track.style.cssText = 'height:7px;margin:-8px 0 12px;background:var(--paper-2);border-radius:9px;overflow:hidden';
-        const fill = element('div');
-        fill.style.cssText = 'height:100%;width:' + Math.min(100, total / target * 100) + '%;background:var(--accent);border-radius:9px;transition:width .4s';
-        track.append(fill);
-        root.append(line, track);
-      });
+      const renderTargets = () => {
+        root.querySelectorAll('.routine-progress').forEach((item) => item.remove());
+        targets.forEach(([kind, target]) => {
+          const total = records.filter((record) => record.category === kind && record.date === today).reduce((sum, record) => sum + Number(record.value || 0), 0);
+          const line = element('div', 'notice routine-progress', kind.replace(' (', ' · ').replace(')', '') + ': ' + total + ' / ' + target + (kind === 'Water (ml)' ? ' ml' : kind === 'Sleep (hours)' ? ' h' : ' min'));
+          const track = element('div', 'routine-progress');
+          track.style.cssText = 'height:7px;margin:-8px 0 12px;background:var(--paper-2);border-radius:9px;overflow:hidden';
+          const fill = element('div');
+          fill.style.cssText = 'height:100%;width:' + Math.min(100, total / target * 100) + '%;background:var(--accent);border-radius:9px;transition:width .4s';
+          track.append(fill);
+          root.append(line, track);
+        });
+      };
+      root.refreshPanel = renderTargets;
+      renderTargets();
       root.append(element('p', 'meta', 'Targets are editable examples, not medical recommendations.'));
     }
 
     if (appId === 'eventport') {
       root.append(element('h2', '', 'Upcoming schedule'));
-      const upcoming = records.filter((record) => String(record.date || '') >= new Date().toISOString().slice(0, 16)).sort((a, b) => String(a.date).localeCompare(String(b.date)));
-      root.append(element('div', 'notice', upcoming.length ? upcoming.map((record) => new Date(record.date).toLocaleString() + ' · ' + record.title).join('  /  ') : 'No upcoming events. Add a date to your next gathering.'));
+      const schedule = element('div', 'notice');
+      const renderSchedule = () => {
+        const upcoming = records.filter((record) => String(record.date || '') >= new Date().toISOString().slice(0, 16)).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+        schedule.textContent = upcoming.length ? upcoming.map((record) => new Date(record.date).toLocaleString() + ' · ' + record.title).join('  /  ') : 'No upcoming events. Add a date to your next gathering.';
+      };
+      root.append(schedule);
+      root.refreshPanel = renderSchedule;
+      renderSchedule();
     }
 
     if (appId === 'codecanvas') {
