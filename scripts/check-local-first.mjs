@@ -19,7 +19,7 @@ assert.match(appJs, /sm-' \+ appId \+ '-v1/, 'legacy browser records must migrat
 assert.match(appJs, /file\.size > 2_000_000/, 'JSON import must enforce a size limit');
 assert.match(appJs, /exportCsv/, 'CSV export must remain available');
 assert.match(appJs, /exportCalendar/, 'calendar export must remain available');
-assert.match(appJs, /rankScore/, 'job role-fit ranking must remain available');
+assert.match(appJs, /Analyse role fit/, 'HireLens role-fit analysis must remain available');
 assert.match(appJs, /renderBasket/, 'stock-aware basket rendering must remain available');
 assert.match(appJs, /refreshPanel/, 'dashboard summaries must refresh after writes');
 assert.match(appJs, /setAttribute\('sandbox', 'allow-scripts'\)/, 'CodeCanvas must run in a sandboxed iframe');
