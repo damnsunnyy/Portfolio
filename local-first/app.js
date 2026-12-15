@@ -100,6 +100,14 @@
 
   const $ = (selector) => document.querySelector(selector);
   const storageKey = 'sm-' + appId + '-v2';
+  const panelLabels = {
+    localvault: ['New transaction', 'Your ledger'], hirelens: ['Add an opportunity', 'Application pipeline'],
+    studyos: ['Create a study card', 'Your study library'], shoplocal: ['Add a catalogue item', 'Product catalogue'],
+    healthdesk: ['Log a routine', 'Your activity log'], eventport: ['Create an event', 'Event calendar'],
+    codecanvas: ['Save a snippet', 'Snippet library']
+  };
+  document.querySelector('.grid .panel h2').textContent = panelLabels[appId][0];
+  document.querySelectorAll('.grid .panel h2')[1].textContent = panelLabels[appId][1];
   const themeKey = 'sm-theme';
   const today = new Date().toISOString().slice(0, 10);
   const clone = (value) => JSON.parse(JSON.stringify(value));
