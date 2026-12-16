@@ -10,6 +10,7 @@ const loadingStatus = $('#loading-status');
 const webglHost = $('#webgl');
 const cssHost = $('#css3d');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let compactLayout = innerWidth < 700 || innerHeight < 560;
 const clock = new THREE.Clock();
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#b6b0a5');
@@ -90,7 +91,7 @@ function setupRenderers() {
   } catch (error) {
     throw new Error(`WebGL is unavailable. ${error.message}`);
   }
-  const isMobile = innerWidth < 700;
+  const isMobile = compactLayout;
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, isMobile ? 1.75 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -147,13 +148,13 @@ function addCSSScreen(element, position, scale, rotation = [0, 0, 0]) {
 
 function setupControls() {
   controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(innerWidth < 700 ? 0.2 : 0, innerWidth < 700 ? 2.4 : 2.7, innerWidth < 700 ? -1.0 : -0.8);
+  controls.target.set(compactLayout ? 0.2 : 0, compactLayout ? 2.4 : 2.7, compactLayout ? -1.0 : -0.8);
   controls.enableDamping = true;
   controls.dampingFactor = 0.075;
   controls.rotateSpeed = 0.38;
   controls.zoomSpeed = 0.72;
   controls.minDistance = 2.0;
-  controls.maxDistance = innerWidth < 700 ? 25 : 17;
+  controls.maxDistance = compactLayout ? 25 : 17;
   controls.minPolarAngle = 0.35;
   controls.maxPolarAngle = Math.PI * 0.49;
   controls.minAzimuthAngle = -1.22;
@@ -304,6 +305,19 @@ function resize() {
   const width = webglHost.clientWidth;
   const height = webglHost.clientHeight;
   if (!width || !height) return;
+  const nextCompactLayout = innerWidth < 700 || innerHeight < 560;
+  if (nextCompactLayout !== compactLayout) {
+    compactLayout = nextCompactLayout;
+    camera.fov = compactLayout ? 70 : 36;
+    originalCameraFov = camera.fov;
+    introCameraFov = camera.fov;
+    camera.position.set(compactLayout ? 0.2 : 3.7, compactLayout ? 8.2 : 5.0, compactLayout ? 23 : 10.7);
+    controls.target.set(compactLayout ? 0.2 : 0, compactLayout ? 2.4 : 2.7, compactLayout ? -1.0 : -0.8);
+    controls.maxDistance = compactLayout ? 25 : 17;
+    controls.update();
+    focusPoints.overview = { position: camera.position.clone(), target: controls.target.clone() };
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, compactLayout ? 1.75 : 2));
+  }
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
   renderer.setSize(width, height, false);
