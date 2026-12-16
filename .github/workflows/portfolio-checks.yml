@@ -1,0 +1,38 @@
+name: Portfolio runtime checks
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "buildroom/**"
+      - "index.html"
+      - ".github/workflows/portfolio-checks.yml"
+  push:
+    branches: [main]
+    paths:
+      - "buildroom/**"
+      - "index.html"
+      - ".github/workflows/portfolio-checks.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  javascript-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - name: Check every studio JavaScript module
+        run: |
+          set -euo pipefail
+          for file in buildroom/*.js; do
+            echo "Checking $file"
+            node --check --input-type=module < "$file"
+          done
