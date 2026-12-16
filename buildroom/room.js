@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS3DObject, CSS3DRenderer } from 'three/addons/renderers/CSS3DRenderer.js';
 import { createArcade } from './arcade.js';
-import { buildWorld } from './world.js?v=field-notes-20261215';
+import { buildWorld } from './world.js?v=studio-20261217';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const loading = $('#loading');
@@ -113,7 +113,7 @@ function setupRenderers() {
   introCameraFov = isMobile ? originalCameraFov : Math.max(28, originalCameraFov * (2 / 3));
   camera.fov = introCameraFov;
   camera.updateProjectionMatrix();
-  camera.position.set(isMobile ? 0.2 : 3.7, isMobile ? 8.2 : 5.0, isMobile ? 23 : 10.7);
+  camera.position.set(isMobile ? 0.2 : 3.7, isMobile ? 8.2 : 5.0, isMobile ? 23 : 12.4);
 }
 
 function setupLighting() {
@@ -311,7 +311,7 @@ function resize() {
     camera.fov = compactLayout ? 70 : 36;
     originalCameraFov = camera.fov;
     introCameraFov = camera.fov;
-    camera.position.set(compactLayout ? 0.2 : 3.7, compactLayout ? 8.2 : 5.0, compactLayout ? 23 : 10.7);
+    camera.position.set(compactLayout ? 0.2 : 3.7, compactLayout ? 8.2 : 5.0, compactLayout ? 23 : 12.4);
     controls.target.set(compactLayout ? 0.2 : 0, compactLayout ? 2.4 : 2.7, compactLayout ? -1.0 : -0.8);
     controls.maxDistance = compactLayout ? 25 : 17;
     controls.update();
