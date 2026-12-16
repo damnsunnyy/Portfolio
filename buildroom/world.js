@@ -49,17 +49,17 @@ let rubik;
 let rubikPieces = [];
 
 const mats = {
-  wall: new THREE.MeshStandardMaterial({ color: '#e7dfd1', roughness: 0.92 }),
-  wallSide: new THREE.MeshStandardMaterial({ color: '#c8bdab', roughness: 0.9 }),
-  floor: new THREE.MeshStandardMaterial({ color: '#263044', roughness: 0.42, metalness: 0.12 }),
-  wood: new THREE.MeshStandardMaterial({ color: '#654633', roughness: 0.48 }),
-  woodTop: new THREE.MeshStandardMaterial({ color: '#c18a5a', roughness: 0.38, metalness: 0.04 }),
-  dark: new THREE.MeshStandardMaterial({ color: '#202a3c', roughness: 0.34, metalness: 0.18 }),
-  black: new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.28, metalness: 0.16 }),
-  metal: new THREE.MeshStandardMaterial({ color: '#a8a39a', metalness: 0.72, roughness: 0.26 }),
-  green: new THREE.MeshStandardMaterial({ color: '#365b4a', roughness: 0.7 }),
-  fabric: new THREE.MeshStandardMaterial({ color: '#c66d50', roughness: 0.9 }),
-  plant: new THREE.MeshStandardMaterial({ color: '#4f8058', roughness: 0.8 }),
+  wall: new THREE.MeshStandardMaterial({ color: '#c9c3b8', roughness: 0.94 }),
+  wallSide: new THREE.MeshStandardMaterial({ color: '#a9a49a', roughness: 0.92 }),
+  floor: new THREE.MeshStandardMaterial({ color: '#1d2935', roughness: 0.72, metalness: 0.04 }),
+  wood: new THREE.MeshStandardMaterial({ color: '#49372d', roughness: 0.62 }),
+  woodTop: new THREE.MeshStandardMaterial({ color: '#9b704f', roughness: 0.56, metalness: 0.02 }),
+  dark: new THREE.MeshStandardMaterial({ color: '#17232e', roughness: 0.48, metalness: 0.12 }),
+  black: new THREE.MeshStandardMaterial({ color: '#0c141c', roughness: 0.38, metalness: 0.12 }),
+  metal: new THREE.MeshStandardMaterial({ color: '#aab0ae', metalness: 0.58, roughness: 0.34 }),
+  green: new THREE.MeshStandardMaterial({ color: '#315c4b', roughness: 0.82 }),
+  fabric: new THREE.MeshStandardMaterial({ color: '#a45f4b', roughness: 0.92 }),
+  plant: new THREE.MeshStandardMaterial({ color: '#3e704e', roughness: 0.86 }),
 };
 
 function box(parent, name, size, position, material, options = {}) {
