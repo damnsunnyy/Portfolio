@@ -90,7 +90,8 @@ function setupRenderers() {
   } catch (error) {
     throw new Error(`WebGL is unavailable. ${error.message}`);
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.6 : 2));
+  const isMobile = innerWidth < 700;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, isMobile ? 1.75 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.04;
@@ -104,15 +105,14 @@ function setupRenderers() {
   cssRenderer.domElement.style.pointerEvents = 'none';
   cssHost.appendChild(cssRenderer.domElement);
 
-  const isMobile = innerWidth < 700;
-  // A tighter, slightly right-of-centre hero composition keeps the room edges
-  // inside the frame instead of exposing the empty world around the set.
-  camera = new THREE.PerspectiveCamera(isMobile ? 54 : 36, 1, 0.1, 100);
+  // Portrait screens need a wider vertical field of view and a pulled-back camera;
+  // the desktop intro zoom is intentionally disabled on mobile to prevent cropping.
+  camera = new THREE.PerspectiveCamera(isMobile ? 70 : 36, 1, 0.1, 100);
   originalCameraFov = camera.fov;
-  introCameraFov = Math.max(28, originalCameraFov * (2 / 3));
+  introCameraFov = isMobile ? originalCameraFov : Math.max(28, originalCameraFov * (2 / 3));
   camera.fov = introCameraFov;
   camera.updateProjectionMatrix();
-  camera.position.set(isMobile ? 0.2 : 3.7, isMobile ? 4.7 : 5.0, isMobile ? 17.5 : 10.7);
+  camera.position.set(isMobile ? 0.2 : 3.7, isMobile ? 8.2 : 5.0, isMobile ? 23 : 10.7);
 }
 
 function setupLighting() {
@@ -147,13 +147,13 @@ function addCSSScreen(element, position, scale, rotation = [0, 0, 0]) {
 
 function setupControls() {
   controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(innerWidth < 700 ? 0.2 : 0, innerWidth < 700 ? 1.25 : 2.7, -0.8);
+  controls.target.set(innerWidth < 700 ? 0.2 : 0, innerWidth < 700 ? 2.4 : 2.7, innerWidth < 700 ? -1.0 : -0.8);
   controls.enableDamping = true;
   controls.dampingFactor = 0.075;
   controls.rotateSpeed = 0.38;
   controls.zoomSpeed = 0.72;
   controls.minDistance = 2.0;
-  controls.maxDistance = 17;
+  controls.maxDistance = innerWidth < 700 ? 25 : 17;
   controls.minPolarAngle = 0.35;
   controls.maxPolarAngle = Math.PI * 0.49;
   controls.minAzimuthAngle = -1.22;
