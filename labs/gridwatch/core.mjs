@@ -14,7 +14,7 @@ export function parseTelemetryCSV(text){
  return valid;
 }
 export function analyseTelemetry(input,{threshold=3.5}={}){
- const rows=input.map(row=>({timestamp:new Date(row.timestamp).toISOString(),time:Date.parse(row.timestamp),value:Number(row.value)})).filter(row=>Number.isFinite(row.time)&&Number.isFinite(row.value)&&row.value>=0).sort((a,b)=>a.time-b.time);
+ const rows=input.map(row=>({timestamp:new Date(row.timestamp).toISOString(),time:Date.parse(row.timestamp),value:Number(row.value),site:String(row.site??''),unit:String(row.unit??'kWh')})).filter(row=>Number.isFinite(row.time)&&Number.isFinite(row.value)&&row.value>=0).sort((a,b)=>a.time-b.time);
  if(rows.length<24)throw new Error('At least 24 valid readings are required.');
  const buckets=Array.from({length:24},()=>[]);
  for(const row of rows)buckets[hourOf(row.time)].push(row.value);
