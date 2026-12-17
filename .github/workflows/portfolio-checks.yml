@@ -16,6 +16,8 @@ on:
       - "buildroom/**"
       - "index.html"
       - "labs/civicsignal/**"
+      - "labs/gridwatch/**"
+      - "labs/e2e/**"
       - ".github/workflows/portfolio-checks.yml"
 
 permissions:
