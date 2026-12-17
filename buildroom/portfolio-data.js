@@ -13,6 +13,7 @@ export const profile = {
 };
 
 export const projects = [
+  { name: 'GridWatch', area: 'Time-series ML', description: 'Energy telemetry intelligence with seasonal baselines, robust anomaly detection, excess-load estimates, and a 24-hour outlook.', repo: 'https://github.com/damnsunnyy/Portfolio/tree/main/labs/gridwatch', live: 'https://damnsunnyy.github.io/Portfolio/labs/gridwatch/' },
   { name: 'CivicSignal', area: 'Applied ML', description: 'Civic operations intelligence: local text classification, duplicate-report discovery, explainable priority scoring, spatial analysis, and CSV workflows.', repo: 'https://github.com/damnsunnyy/Portfolio/tree/main/labs/civicsignal', live: 'https://damnsunnyy.github.io/Portfolio/labs/civicsignal/' },
   { name: 'ModelBench', area: 'Applied ML', description: 'Local-first tabular ML, leakage-safe preprocessing, model comparison, cross-validation, and portable reports.', repo: 'https://github.com/damnsunnyy/ModelBench', live: 'https://damnsunnyy.github.io/ModelBench/' },
   { name: 'Apply Desk', area: 'Full-stack', description: 'Job discovery, résumé preparation, application tracking, account-scoped records, and optional Gmail integration.', repo: 'https://github.com/damnsunnyy/ApplyDesk', live: '' },

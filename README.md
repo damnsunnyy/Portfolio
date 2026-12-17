@@ -4,7 +4,7 @@
 
 **Live site:** [https://damnsunnyy.github.io/Portfolio/](https://damnsunnyy.github.io/Portfolio/)
 
-A responsive engineering portfolio for Shubham, spanning full-stack applications, applied machine learning, local AI prototypes, iOS, and developer tools. The experience opens in an interactive 3D studio with camera focus, in-world monitors, an arcade, and touch-friendly navigation. Below the room is a complete editorial portfolio: six visual case-study cards, a searchable and filterable directory of all 25 project entries, engineering principles, education, internship experience, résumé access, and direct contact links. The design uses a restrained deep-slate, forest-teal, and warm-brass palette with responsive layouts and reduced-motion support.
+A responsive engineering portfolio for Shubham, spanning full-stack applications, applied machine learning, local AI prototypes, iOS, and developer tools. The experience opens in an interactive 3D studio with camera focus, in-world monitors, an arcade, and touch-friendly navigation. Below the room is a complete editorial portfolio: six visual case-study cards, a searchable and filterable directory of all 27 project entries, engineering principles, education, internship experience, résumé access, and direct contact links. The design uses a restrained deep-slate, forest-teal, and warm-brass palette with responsive layouts and reduced-motion support.
 
 ## Personalize it
 
@@ -15,6 +15,9 @@ Edit `index.html` to change the name, bio, repository descriptions, timeline, an
 Ten selected projects are grouped by system scope, technical integration, completeness, and verifiable evidence. This is an editorial guide to resume strength, not a formal code-quality score. Prototypes and collaborator work are identified.
 
 ### Tier 1 — strongest resume anchors
+
+- [CivicSignal](https://damnsunnyy.github.io/Portfolio/labs/civicsignal/) — local-first civic report intelligence with a Naive Bayes classifier, duplicate-candidate detection, explainable priority scoring, and spatial analysis
+- [GridWatch](https://damnsunnyy.github.io/Portfolio/labs/gridwatch/) — energy telemetry analytics with hour-of-day seasonal baselines, robust anomaly detection, and a 24-hour outlook
 
 - [ModelBench](https://github.com/damnsunnyy/ModelBench) — leakage-safe local-first tabular ML experiments, cross-validation, and portable reports
 - [Apply Desk](https://github.com/damnsunnyy/ApplyDesk) — role discovery, resume preparation, and application tracking with account-scoped records

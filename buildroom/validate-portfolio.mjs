@@ -5,7 +5,7 @@ import { projects } from './portfolio-data.js';
 const index = await readFile(new URL('./index.html', import.meta.url), 'utf8');
 const root = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 
-assert.ok(projects.length >= 26, `Expected at least 26 project entries, found ${projects.length}`);
+assert.ok(projects.length >= 27, `Expected at least 27 project entries, found ${projects.length}`);
 const names = projects.map((project) => project.name);
 assert.equal(new Set(names).size, names.length, 'Project names must be unique');
 
@@ -31,10 +31,17 @@ for (const required of [
   '../labs/civicsignal/core.mjs',
   '../labs/civicsignal/README.md',
   '../labs/civicsignal/tests/core.test.mjs',
+  '../labs/gridwatch/index.html',
+  '../labs/gridwatch/styles.css',
+  '../labs/gridwatch/app.js',
+  '../labs/gridwatch/core.mjs',
+  '../labs/gridwatch/README.md',
+  '../labs/gridwatch/tests/core.test.mjs',
 ]) await access(new URL(required, import.meta.url));
 
 for (const image of [
   '../assets/project-captures/civicsignal.svg',
+  '../assets/project-captures/gridwatch.svg',
   '../assets/project-captures/modelbench.jpg',
   '../assets/project-captures/applydesk-live.png',
   '../assets/project-captures/dog-breed-recall.jpg',
@@ -58,5 +65,5 @@ for (const contract of [
   'Skip to projects and contact',
 ]) assert.ok(index.includes(contract), `Missing portfolio page contract: ${contract}`);
 
-assert.ok(root.includes('buildroom/?v=civicsignal-flagship-20261217'), 'Root page must load the current studio document');
+assert.ok(root.includes('buildroom/?v=gridwatch-civicsignal-20261217'), 'Root page must load the current studio document');
 console.log(`Portfolio validation passed: ${projects.length} projects, ${localFirst.length} Local-first apps, featured media, résumé, and page contracts.`);
