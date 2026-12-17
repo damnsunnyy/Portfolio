@@ -29,6 +29,7 @@ try {
 
   const civicCsv = Buffer.from('id,description,ward\nA,Blocked storm drain near school,North\nB,Overflowing garbage collection point,South');
   await page.locator('#csv-file').setInputFiles({ name: 'civic-reports.csv', mimeType: 'text/csv', buffer: civicCsv });
+  await page.waitForFunction(() => document.querySelector('#metric-total')?.textContent === '2');
   assert.equal(await page.locator('#metric-total').textContent(), '2', 'CSV import should replace the civic sample with imported rows');
 
   await page.setViewportSize({ width: 390, height: 844 });
@@ -64,6 +65,7 @@ try {
   );
   const telemetryCsv = Buffer.from(['timestamp,value', ...telemetryRows].join('\n'));
   await page.locator('#file').setInputFiles({ name: 'meter.csv', mimeType: 'text/csv', buffer: telemetryCsv });
+  await page.waitForFunction(() => document.querySelector('#notice')?.textContent.includes('Imported 24 valid readings'));
   assert.match(await page.locator('#total').textContent(), /kWh/, 'GridWatch should accept a valid telemetry CSV');
 
   await page.setViewportSize({ width: 390, height: 844 });
