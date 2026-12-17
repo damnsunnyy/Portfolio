@@ -12,12 +12,17 @@ function populateSites(){
 }
 function currentRows(){const site=$('#site-filter').value;return site==='all'?source:source.filter(row=>String(row.site||'Unlabelled meter')===site);}
 function quality(rows){
- const times=rows.map(row=>Date.parse(row.timestamp)).filter(Number.isFinite).sort((a,b)=>a-b),deltas=times.slice(1).map((time,index)=>time-times[index]),hour=3600000;
- const regular=deltas.filter(delta=>delta>0),median=regular.length?[...regular].sort((a,b)=>a-b)[Math.floor(regular.length/2)]:hour;
- const gaps=regular.filter(delta>median*1.5).length,duplicates=deltas.filter(delta=>delta===0).length;
- const days=times.length>1?((times.at(-1)-times[0])/86400000):0;
+ const timestamps=rows.map(row=>Date.parse(row.timestamp)).filter(Number.isFinite).sort((a,b)=>a-b);
+ const intervals=[];
+ for(let index=1;index<timestamps.length;index++)intervals.push(timestamps[index]-timestamps[index-1]);
+ const positiveIntervals=intervals.filter(value=>value>0);
+ const sortedIntervals=[...positiveIntervals].sort((a,b)=>a-b);
+ const typicalInterval=sortedIntervals.length?sortedIntervals[Math.floor(sortedIntervals.length/2)]:3600000;
+ const gapCount=positiveIntervals.filter(value=>value>typicalInterval*1.5).length;
+ const duplicateCount=intervals.filter(value=>value===0).length;
+ const days=timestamps.length>1?(timestamps.at(-1)-timestamps[0])/86400000:0;
  $('#quality-coverage').textContent=rows.length+' readings · '+days.toFixed(1)+' days';
- $('#quality-gaps').textContent=gaps+' interval gaps · '+duplicates+' duplicates';
+ $('#quality-gaps').textContent=gapCount+' interval gaps · '+duplicateCount+' duplicates';
  $('#quality-sites').textContent=uniqueSites(rows).length+' meter / site label(s)';
 }
 function refresh(){
