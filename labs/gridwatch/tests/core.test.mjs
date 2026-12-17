@@ -5,7 +5,7 @@ test('next-day forecast contains 24 non-negative values',()=>{const result=analy
 test('higher alert threshold cannot create more anomalies',()=>{const rows=generateSampleTelemetry();const sensitive=analyseTelemetry(rows,{threshold:3}),strict=analyseTelemetry(rows,{threshold:4.5});assert.ok(sensitive.summary.anomalyCount>=strict.summary.anomalyCount);});
 test('CSV parser accepts valid readings and sorts timestamps',()=>{
  const records=Array.from({length:24},(_,index)=>`${new Date(Date.UTC(2026,0,1,index)).toISOString()},${(2+index/10).toFixed(2)},North`);
- const rows=parseTelemetryCSV(['timestamp,value,site',...records.reverse()].join('\\n'));
+ const rows=parseTelemetryCSV(['timestamp,value,site',...records.reverse()].join('\n'));
  assert.equal(rows.length,24);
  assert.ok(Date.parse(rows[0].timestamp)<Date.parse(rows[1].timestamp));
 });
