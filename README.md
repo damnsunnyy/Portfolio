@@ -4,7 +4,7 @@
 
 **Live site:** [https://damnsunnyy.github.io/Portfolio/](https://damnsunnyy.github.io/Portfolio/)
 
-A responsive engineering portfolio for Shubham, spanning full-stack applications, applied machine learning, local AI prototypes, iOS, and developer tools. The experience opens in an interactive 3D studio with camera focus, in-world monitors, an arcade, and touch-friendly navigation. Below the room is a complete editorial portfolio: six visual case-study cards, a searchable and filterable directory of all 27 project entries, engineering principles, education, internship experience, résumé access, and direct contact links. The design uses a restrained deep-slate, forest-teal, and warm-brass palette with responsive layouts and reduced-motion support.
+A responsive engineering portfolio for Shubham, spanning full-stack applications, applied machine learning, local AI prototypes, iOS, and developer tools. The experience opens in an interactive 3D studio with camera focus, in-world monitors, an arcade, and touch-friendly navigation. Below the room is a complete editorial portfolio: eight visual case-study cards, a searchable and filterable directory of all 27 project entries, engineering principles, education, internship experience, résumé access, and direct contact links. The design uses a restrained deep-slate, forest-teal, and warm-brass palette with responsive layouts and reduced-motion support.
 
 ## Personalize it
 
