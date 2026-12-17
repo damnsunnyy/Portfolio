@@ -7,6 +7,7 @@ on:
       - "buildroom/**"
       - "index.html"
       - "labs/civicsignal/**"
+      - "labs/gridwatch/**"
       - ".github/workflows/portfolio-checks.yml"
   push:
     branches: [main]
@@ -34,11 +35,11 @@ jobs:
       - name: Check every studio JavaScript module
         run: |
           set -euo pipefail
-          for file in buildroom/*.js labs/civicsignal/app.js labs/civicsignal/core.mjs; do
+          for file in buildroom/*.js labs/civicsignal/app.js labs/civicsignal/core.mjs labs/gridwatch/app.js labs/gridwatch/core.mjs; do
             echo "Checking $file"
             node --check --input-type=module < "$file"
           done
       - name: Test CivicSignal ML and data pipeline
-        run: node --test labs/civicsignal/tests/core.test.mjs
+        run: node --test labs/civicsignal/tests/core.test.mjs labs/gridwatch/tests/core.test.mjs
       - name: Validate portfolio data, assets, and page contracts
         run: node buildroom/validate-portfolio.mjs
