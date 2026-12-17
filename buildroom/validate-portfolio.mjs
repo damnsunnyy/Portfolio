@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import { access, readFile } from 'node:fs/promises';
+import { projects } from './portfolio-data.js';
+
+const index = await readFile(new URL('./index.html', import.meta.url), 'utf8');
+const root = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+
+assert.ok(projects.length >= 25, `Expected at least 25 project entries, found ${projects.length}`);
+const names = projects.map((project) => project.name);
+assert.equal(new Set(names).size, names.length, 'Project names must be unique');
+
+for (const project of projects) {
+  assert.ok(project.name?.trim(), 'Every project needs a name');
+  assert.ok(project.area?.trim(), `${project.name} needs a category`);
+  assert.ok(project.description?.trim(), `${project.name} needs a description`);
+  assert.ok(/^https:\/\//.test(project.repo), `${project.name} needs an HTTPS source URL`);
+  if (project.live) assert.ok(/^https:\/\//.test(project.live), `${project.name} has a non-HTTPS live URL`);
+}
+
+const localFirst = projects.filter((project) => project.area === 'Local-first');
+assert.equal(localFirst.length, 7, `Expected seven Local-first apps, found ${localFirst.length}`);
+
+const applyDesk = projects.find((project) => project.name === 'Apply Desk');
+assert.ok(applyDesk, 'Apply Desk must remain in the project directory');
+assert.equal(applyDesk.live, '', 'Do not publish an ApplyDesk live link while its demo is under maintenance');
+
+for (const image of [
+  '../assets/project-captures/modelbench.jpg',
+  '../assets/project-captures/applydesk-live.png',
+  '../assets/project-captures/dog-breed-recall.jpg',
+  '../assets/project-captures/echo-dashboard.jpg',
+  '../assets/project-captures/sitesentry.jpg',
+  '../assets/project-captures/runscope-live.jpg',
+  '../assets/Shubham-Meghani-Resume-2026.pdf',
+]) {
+  await access(new URL(image, import.meta.url));
+}
+
+for (const contract of [
+  'id="selected-work"',
+  'id="all-work"',
+  'id="project-search"',
+  'id="project-filters"',
+  'id="project-grid"',
+  'id="contact"',
+  'portfolio-sections.js',
+  'aria-live="polite"',
+  'Skip to projects and contact',
+]) assert.ok(index.includes(contract), `Missing portfolio page contract: ${contract}`);
+
+assert.ok(root.includes('buildroom/?v=editorial-portfolio-20261217'), 'Root page must load the current studio document');
+console.log(`Portfolio validation passed: ${projects.length} projects, ${localFirst.length} Local-first apps, featured media, résumé, and page contracts.`);
