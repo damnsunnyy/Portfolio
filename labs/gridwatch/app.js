@@ -87,3 +87,9 @@ $('#export-csv').addEventListener('click',()=>{download(new Blob([exportAnomalie
 $('#export-json').addEventListener('click',()=>{const report={generated_at:new Date().toISOString(),product:'GridWatch',method:'Hour-of-day median profile with modified z-score using median absolute deviation',site_filter:$('#site-filter').value,threshold:Number($('#threshold').value),rate_inr_per_kwh:Number($('#rate').value),summary:result.summary,profile:result.profile,forecast:result.forecast,anomalies:result.anomalies};download(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}),'gridwatch-analysis.json');notice('Analysis report exported.');});
 $('#close-interval').addEventListener('click',()=>$('#interval-detail').hidden=true);
 refresh();
+
+const heroArt=$('.hero-art');
+if(heroArt && matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+ heroArt.addEventListener('pointermove',event=>{const r=heroArt.getBoundingClientRect(),x=(event.clientX-r.left)/r.width,y=(event.clientY-r.top)/r.height;heroArt.style.setProperty('--pointer-x',(x*100)+'%');heroArt.style.setProperty('--pointer-y',(y*100)+'%');heroArt.style.transform='perspective(1100px) rotateX('+((.5-y)*5)+'deg) rotateY('+((x-.5)*7)+'deg)';});
+ heroArt.addEventListener('pointerleave',()=>{heroArt.style.transform='';heroArt.style.setProperty('--pointer-x','50%');heroArt.style.setProperty('--pointer-y','50%');});
+}
