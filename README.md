@@ -4,11 +4,11 @@
 
 **Live site:** [https://damnsunnyy.github.io/Portfolio/](https://damnsunnyy.github.io/Portfolio/)
 
-A responsive portfolio for Shubham, curated from the public `damnsunnyy` GitHub profile and spanning full-stack applications, applied machine learning, AI prototypes, iOS, and developer tools. The warm editorial studio uses a 3D room, natural wood, paper tones, cobalt details, and restrained coral accents. In-world monitors open project links, while navigation, camera focus, and arcade interactions make the space explorable. The page also includes a selectable tech stack, a GitHub project timeline, project-strength rankings, scroll progress, and live project screenshots. Typefaces load from Google Fonts; technology logos are stored locally.
+A responsive engineering portfolio for Shubham, spanning full-stack applications, applied machine learning, local AI prototypes, iOS, and developer tools. The experience opens in an interactive 3D studio with camera focus, in-world monitors, an arcade, and touch-friendly navigation. Below the room is a complete editorial portfolio: six visual case-study cards, a searchable and filterable directory of all 25 project entries, engineering principles, education, internship experience, résumé access, and direct contact links. The design uses a restrained deep-slate, forest-teal, and warm-brass palette with responsive layouts and reduced-motion support.
 
 ## Personalize it
 
-Edit `index.html` to change the name, bio, repository descriptions, timeline, and contact links. Update the page title, description, and social preview metadata in the document head as well. The live 3D experience is in `buildroom/`; scene materials live in `buildroom/world.js`, lighting and camera logic in `buildroom/room.js`, and the responsive studio interface in `buildroom/room-overrides.css`. The earlier editorial page stylesheet remains separate.
+Edit `index.html` to change the name, bio, repository descriptions, timeline, and contact links. Update the page title, description, and social preview metadata in the document head as well. The live 3D experience is in `buildroom/`; scene materials live in `buildroom/world.js`, lighting and camera logic in `buildroom/room.js`, and the responsive studio interface in `buildroom/room-overrides.css`. The scrollable portfolio sections are styled by `buildroom/portfolio-sections.css` and populated by `buildroom/portfolio-sections.js` from `buildroom/portfolio-data.js`.
 
 ## Featured repositories
 
