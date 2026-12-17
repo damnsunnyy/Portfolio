@@ -36,3 +36,5 @@ jobs:
             echo "Checking $file"
             node --check --input-type=module < "$file"
           done
+      - name: Validate portfolio data, assets, and page contracts
+        run: node buildroom/validate-portfolio.mjs
