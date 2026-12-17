@@ -5,7 +5,7 @@ import { projects } from './portfolio-data.js';
 const index = await readFile(new URL('./index.html', import.meta.url), 'utf8');
 const root = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 
-assert.ok(projects.length >= 26, `Expected at least 25 project entries, found ${projects.length}`);
+assert.ok(projects.length >= 26, `Expected at least 26 project entries, found ${projects.length}`);
 const names = projects.map((project) => project.name);
 assert.equal(new Set(names).size, names.length, 'Project names must be unique');
 
