@@ -9,12 +9,12 @@ export function parseTelemetryCSV(text){
  const headers=rows.shift().map(value=>value.trim().toLowerCase());
  if(!headers.includes('timestamp')||!headers.includes('value'))throw new Error('CSV must contain timestamp and value columns.');
  const parsed=rows.filter(values=>values.some(value=>value.trim())).map(values=>Object.fromEntries(headers.map((header,index)=>[header,values[index]??''])));
- const valid=parsed.filter(row=>Number.isFinite(Date.parse(row.timestamp))&&Number.isFinite(Number(row.value))&&row.value!==''&&Number(row.value)>=0).map(row=>({timestamp:new Date(row.timestamp).toISOString(),value:Number(row.value),site:row.site??'',unit:row.unit??'kWh'})).sort((a,b)=>Date.parse(a.timestamp)-Date.parse(b.timestamp));
+ const valid=parsed.filter(row=>Number.isFinite(Date.parse(row.timestamp))&&Number.isFinite(Number(row.value))&&row.value!==''&&Number(row.value)>=0).map(row=>{const unit=String(row.unit||'kWh').trim().toLowerCase(),factor=unit==='wh'?.001:unit==='kwh'?1:unit==='mwh'?1000:NaN;if(!Number.isFinite(factor))throw new Error('Unsupported energy unit: '+unit+'. Use Wh, kWh or MWh.');return {timestamp:new Date(row.timestamp).toISOString(),value:Number(row.value)*factor,site:row.site??'',unit:'kWh'};}).sort((a,b)=>Date.parse(a.timestamp)-Date.parse(b.timestamp));
  if(valid.length<24)throw new Error('Import at least 24 valid readings for a meaningful hourly profile.');
  return valid;
 }
 export function analyseTelemetry(input,{threshold=3.5}={}){
- const rows=input.map(row=>({timestamp:new Date(row.timestamp).toISOString(),time:Date.parse(row.timestamp),value:Number(row.value)})).filter(row=>Number.isFinite(row.time)&&Number.isFinite(row.value)&&row.value>=0).sort((a,b)=>a.time-b.time);
+ const rows=input.map(row=>({timestamp:new Date(row.timestamp).toISOString(),time:Date.parse(row.timestamp),value:Number(row.value),site:String(row.site??''),unit:String(row.unit??'kWh')})).filter(row=>Number.isFinite(row.time)&&Number.isFinite(row.value)&&row.value>=0).sort((a,b)=>a.time-b.time);
  if(rows.length<24)throw new Error('At least 24 valid readings are required.');
  const buckets=Array.from({length:24},()=>[]);
  for(const row of rows)buckets[hourOf(row.time)].push(row.value);
@@ -58,6 +58,6 @@ export function generateSampleTelemetry(){
 }
 export function exportAnomaliesCSV(result){
  const escape=value=>{const text=String(value??'');return /[",\n\r]/.test(text)?`"${text.replaceAll('"','""')}"`:text;};
- const headers=['timestamp','value','seasonal_baseline','robust_z','excess_kwh','hour_utc'];
- return [headers.join(','),...result.anomalies.map(row=>[row.timestamp,row.value,row.baseline,row.robustZ,row.excess,hourOf(row.time)].map(escape).join(','))].join('\n');
+ const headers=['timestamp','site','unit','value_kwh','seasonal_baseline_kwh','robust_z','excess_kwh','hour_utc'];
+ return [headers.join(','),...result.anomalies.map(row=>[row.timestamp,row.site,row.unit,row.value,row.baseline,row.robustZ,row.excess,hourOf(row.time)].map(escape).join(','))].join('\n');
 }

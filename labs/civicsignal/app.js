@@ -6,6 +6,14 @@ const validation = evaluateClassifier();
 let sourceRows = makeSampleIssues();
 let analysed = analyseIssues(sourceRows, model);
 let selectedId = null;
+const selectedIds = new Set();
+const CASE_KEY = 'civicsignal.case-workflow.v1';
+let caseStore = {};
+try { caseStore = JSON.parse(localStorage.getItem(CASE_KEY) || '{}'); } catch { caseStore = {}; }
+const caseFor = id => caseStore[id] || {};
+sourceRows = sourceRows.map(row => ({ ...row, ...caseFor(row.id) }));
+function persistCase(id, patch) { caseStore[id] = { ...caseFor(id), ...patch, updatedAt: new Date().toISOString() }; try { localStorage.setItem(CASE_KEY, JSON.stringify(caseStore)); } catch { notice('Browser storage is unavailable. Export your case report to preserve updates.', true); } }
+function updateCaseStatus(id, status) { const row = sourceRows.find(item => item.id === id); if (!row) return; row.status = status; persistCase(id, { status }); }
 const categories = ['Roads','Water','Sanitation','Drainage','Streetlights','Noise'];
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const notice = (message,error=false) => { $('#notice').textContent=message;$('#notice').classList.toggle('error',error); };
@@ -59,12 +67,17 @@ function renderRows(){
   $('#issue-rows').innerHTML=rows.map(issue=>{
     const riskClass=issue.priority.score>=85?'critical':issue.priority.score>=70?'high':'';
     const age=Math.max(0,Math.floor((Date.now()-Date.parse(issue.created_at))/86400000));
-    return `<tr tabindex="0" data-id="${esc(issue.id)}"><td><strong>${esc(issue.title)}</strong><small>${esc(issue.id)} · ${esc(issue.ward)}</small></td><td>${esc(issue.prediction.category)} <span class="confidence">${Math.round(issue.prediction.confidence*100)}%</span></td><td><span class="pill ${isResolved(issue)?'resolved':''}">${esc(issue.status)}</span></td><td>${age}d</td><td><span class="risk ${riskClass}">${issue.priority.score}/100</span></td></tr>`;
+    return `<tr tabindex="0" data-id="${esc(issue.id)}"><td class="check-cell"><input class="row-select" type="checkbox" data-id="${esc(issue.id)}" aria-label="Select ${esc(issue.id)}" ${selectedIds.has(issue.id)?'checked':''}></td><td><strong>${esc(issue.title)}</strong><small>${esc(issue.id)} · ${esc(issue.ward)}</small></td><td>${esc(issue.prediction.category)} <span class="confidence">${Math.round(issue.prediction.confidence*100)}%</span></td><td><span class="pill ${isResolved(issue)?'resolved':''}">${esc(issue.status)}</span></td><td>${age}d</td><td><span class="risk ${riskClass}">${issue.priority.score}/100</span></td></tr>`;
   }).join('');
   $('#issue-rows').querySelectorAll('tr').forEach(row=>{
-    row.addEventListener('click',()=>showDetail(row.dataset.id));
+    row.addEventListener('click',event=>{if(!event.target.closest('input'))showDetail(row.dataset.id);});
     row.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();showDetail(row.dataset.id);}});
   });
+  const visibleIds = rows.map(row=>row.id);
+  $('#select-visible').checked = visibleIds.length>0 && visibleIds.every(id=>selectedIds.has(id));
+  $('#selection-count').textContent = `${selectedIds.size} selected`;
+  $('#apply-bulk').disabled = selectedIds.size===0;
+  $('#export-selected').disabled = selectedIds.size===0;
 }
 function showDetail(id){
   const issue=analysed.find(item=>item.id===id);if(!issue)return;selectedId=id;
@@ -72,13 +85,14 @@ function showDetail(id){
   $('#detail-description').textContent=issue.description;$('#detail-confidence').textContent=`${(issue.prediction.confidence*100).toFixed(1)}% model confidence`;
   $('#detail-score').textContent=`${issue.priority.score} / 100`;$('#detail-duplicates').textContent=issue.duplicate?`${issue.duplicate.size} candidate reports in cluster ${issue.duplicate.cluster}`:'No likely duplicate found';
   $('#detail-id').textContent=issue.id;
+  const saved=caseFor(id);$('#detail-status').value=saved.status||issue.status;$('#detail-owner').value=saved.owner||'';$('#detail-note').value=saved.note||'';
   $('#detail-reasons').innerHTML=issue.priority.components.map(item=>`<li>${esc(item.label)}: <strong>${item.value.toFixed(1)} points</strong></li>`).join('');
   $('#detail-panel').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
 }
 function loadRows(rows,label){
   if(!rows.length)throw new Error('No usable rows were found in this file.');
   if(rows.length>5000)throw new Error('Please import 5,000 rows or fewer for responsive browser analysis.');
-  sourceRows=rows;selectedId=null;$('#detail-panel').hidden=true;refresh();notice(label);
+  sourceRows=rows.map(row=>({...row,...caseFor(row.id)}));selectedIds.clear();selectedId=null;$('#detail-panel').hidden=true;refresh();notice(label);
 }
 $('#load-sample').addEventListener('click',()=>{loadRows(makeSampleIssues(),'Loaded 30 synthetic civic reports. These are illustrative records, not real municipal complaints.');});
 $('#csv-file').addEventListener('change',async event=>{
@@ -97,6 +111,17 @@ $('#export-report').addEventListener('click',()=>{
 });
 function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
 $('#close-detail').addEventListener('click',()=>{$('#detail-panel').hidden=true;selectedId=null;});
+$('#issue-rows').addEventListener('change',event=>{const checkbox=event.target.closest('.row-select');if(!checkbox)return;if(checkbox.checked)selectedIds.add(checkbox.dataset.id);else selectedIds.delete(checkbox.dataset.id);renderRows();});
+$('#select-visible').addEventListener('change',event=>{for(const row of filteredRows())event.target.checked?selectedIds.add(row.id):selectedIds.delete(row.id);renderRows();});
+$('#apply-bulk').addEventListener('click',()=>{const status=$('#bulk-status').value;for(const id of selectedIds)updateCaseStatus(id,status);selectedIds.clear();refresh();notice(`Updated selected cases to ${status}. Changes are stored locally.`);});
+$('#export-selected').addEventListener('click',()=>{const rows=analysed.filter(issue=>selectedIds.has(issue.id));downloadBlob(new Blob([exportCSV(rows)],{type:'text/csv;charset=utf-8'}),'civicsignal-selected-cases.csv');notice(`Exported ${rows.length} selected cases.`);});
+$('#save-case').addEventListener('click',()=>{if(!selectedId)return;const status=$('#detail-status').value;updateCaseStatus(selectedId,status);persistCase(selectedId,{owner:$('#detail-owner').value.trim(),note:$('#detail-note').value.trim()});refresh();showDetail(selectedId);notice(`Case ${selectedId} updated. This record remains in this browser.`);});
 ['search','category-filter','status-filter','sort-filter'].forEach(id=>$('#'+id).addEventListener(id==='search'?'input':'change',renderRows));
-$('#issue-rows').addEventListener('click',event=>{const row=event.target.closest('tr[data-id]');if(row)showDetail(row.dataset.id);});
+$('#issue-rows').addEventListener('click',event=>{if(event.target.closest('.row-select'))return;const row=event.target.closest('tr[data-id]');if(row)showDetail(row.dataset.id);});
 refresh();
+
+const heroVisual=$('.hero-visual');
+if(heroVisual && matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+ heroVisual.addEventListener('pointermove',event=>{const r=heroVisual.getBoundingClientRect(),x=(event.clientX-r.left)/r.width,y=(event.clientY-r.top)/r.height;heroVisual.style.setProperty('--pointer-x',(x*100)+'%');heroVisual.style.setProperty('--pointer-y',(y*100)+'%');heroVisual.style.transform='perspective(1100px) rotateX('+((.5-y)*5)+'deg) rotateY('+((x-.5)*7)+'deg)';});
+ heroVisual.addEventListener('pointerleave',()=>{heroVisual.style.transform='';heroVisual.style.setProperty('--pointer-x','50%');heroVisual.style.setProperty('--pointer-y','50%');});
+}

@@ -10,4 +10,4 @@ test('CSV parser accepts valid readings and sorts timestamps',()=>{
  assert.ok(Date.parse(rows[0].timestamp)<Date.parse(rows[1].timestamp));
 });
 test('CSV parser rejects missing required columns and short histories',()=>{assert.throws(()=>parseTelemetryCSV('date,usage\n2026-01-01,4'),/timestamp and value/);assert.throws(()=>parseTelemetryCSV('timestamp,value\n2026-01-01T00:00:00Z,4'),/24 valid readings/);});
-test('anomaly export contains explainable score fields',()=>{const result=analyseTelemetry(generateSampleTelemetry());const csv=exportAnomaliesCSV(result);assert.match(csv,/seasonal_baseline,robust_z,excess_kwh/);});
+test('anomaly export contains explainable score fields',()=>{const result=analyseTelemetry(generateSampleTelemetry());const csv=exportAnomaliesCSV(result);assert.match(csv,/seasonal_baseline_kwh,robust_z,excess_kwh/);});
