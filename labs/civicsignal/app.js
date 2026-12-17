@@ -11,6 +11,7 @@ const CASE_KEY = 'civicsignal.case-workflow.v1';
 let caseStore = {};
 try { caseStore = JSON.parse(localStorage.getItem(CASE_KEY) || '{}'); } catch { caseStore = {}; }
 const caseFor = id => caseStore[id] || {};
+sourceRows = sourceRows.map(row => ({ ...row, ...caseFor(row.id) }));
 function persistCase(id, patch) { caseStore[id] = { ...caseFor(id), ...patch, updatedAt: new Date().toISOString() }; try { localStorage.setItem(CASE_KEY, JSON.stringify(caseStore)); } catch { notice('Browser storage is unavailable. Export your case report to preserve updates.', true); } }
 function updateCaseStatus(id, status) { const row = sourceRows.find(item => item.id === id); if (!row) return; row.status = status; persistCase(id, { status }); }
 const categories = ['Roads','Water','Sanitation','Drainage','Streetlights','Noise'];
@@ -91,7 +92,7 @@ function showDetail(id){
 function loadRows(rows,label){
   if(!rows.length)throw new Error('No usable rows were found in this file.');
   if(rows.length>5000)throw new Error('Please import 5,000 rows or fewer for responsive browser analysis.');
-  sourceRows=rows;selectedId=null;$('#detail-panel').hidden=true;refresh();notice(label);
+  sourceRows=rows.map(row=>({...row,...caseFor(row.id)}));selectedIds.clear();selectedId=null;$('#detail-panel').hidden=true;refresh();notice(label);
 }
 $('#load-sample').addEventListener('click',()=>{loadRows(makeSampleIssues(),'Loaded 30 synthetic civic reports. These are illustrative records, not real municipal complaints.');});
 $('#csv-file').addEventListener('change',async event=>{
@@ -112,9 +113,15 @@ function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.
 $('#close-detail').addEventListener('click',()=>{$('#detail-panel').hidden=true;selectedId=null;});
 $('#issue-rows').addEventListener('change',event=>{const checkbox=event.target.closest('.row-select');if(!checkbox)return;if(checkbox.checked)selectedIds.add(checkbox.dataset.id);else selectedIds.delete(checkbox.dataset.id);renderRows();});
 $('#select-visible').addEventListener('change',event=>{for(const row of filteredRows())event.target.checked?selectedIds.add(row.id):selectedIds.delete(row.id);renderRows();});
-$('#apply-bulk').addEventListener('click',()=>{const status=$('#bulk-status').value;for(const id of selectedIds)updateCaseStatus(id,status);selectedIds.clear();refresh();notice(`Updated ${Object.keys(caseStore).length ? 'selected cases' : 'cases'} to ${status}. Changes are stored locally.`);});
+$('#apply-bulk').addEventListener('click',()=>{const status=$('#bulk-status').value;for(const id of selectedIds)updateCaseStatus(id,status);selectedIds.clear();refresh();notice(`Updated selected cases to ${status}. Changes are stored locally.`);});
 $('#export-selected').addEventListener('click',()=>{const rows=analysed.filter(issue=>selectedIds.has(issue.id));downloadBlob(new Blob([exportCSV(rows)],{type:'text/csv;charset=utf-8'}),'civicsignal-selected-cases.csv');notice(`Exported ${rows.length} selected cases.`);});
 $('#save-case').addEventListener('click',()=>{if(!selectedId)return;const status=$('#detail-status').value;updateCaseStatus(selectedId,status);persistCase(selectedId,{owner:$('#detail-owner').value.trim(),note:$('#detail-note').value.trim()});refresh();showDetail(selectedId);notice(`Case ${selectedId} updated. This record remains in this browser.`);});
 ['search','category-filter','status-filter','sort-filter'].forEach(id=>$('#'+id).addEventListener(id==='search'?'input':'change',renderRows));
-$('#issue-rows').addEventListener('click',event=>{const row=event.target.closest('tr[data-id]');if(row)showDetail(row.dataset.id);});
+$('#issue-rows').addEventListener('click',event=>{if(event.target.closest('.row-select'))return;const row=event.target.closest('tr[data-id]');if(row)showDetail(row.dataset.id);});
 refresh();
+
+const heroVisual=$('.hero-visual');
+if(heroVisual && matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+ heroVisual.addEventListener('pointermove',event=>{const r=heroVisual.getBoundingClientRect(),x=(event.clientX-r.left)/r.width,y=(event.clientY-r.top)/r.height;heroVisual.style.setProperty('--pointer-x',(x*100)+'%');heroVisual.style.setProperty('--pointer-y',(y*100)+'%');heroVisual.style.transform='perspective(1100px) rotateX('+((.5-y)*5)+'deg) rotateY('+((x-.5)*7)+'deg)';});
+ heroVisual.addEventListener('pointerleave',()=>{heroVisual.style.transform='';heroVisual.style.setProperty('--pointer-x','50%');heroVisual.style.setProperty('--pointer-y','50%');});
+}
