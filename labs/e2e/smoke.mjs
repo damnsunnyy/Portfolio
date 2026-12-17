@@ -22,6 +22,17 @@ try {
   assert.ok(await page.locator('#issue-rows tr').count() > 0, 'Search should filter civic reports');
   await page.locator('#search').fill('');
 
+  await page.locator('#issue-rows tr').first().locator('.row-select').check();
+  await page.locator('#bulk-status').selectOption('Resolved');
+  await page.locator('#apply-bulk').click();
+  assert.match(await page.locator('#notice').textContent(), /Updated selected cases to Resolved/);
+  await page.locator('#issue-rows tr').first().click();
+  await page.locator('#detail-status').selectOption('In progress');
+  await page.locator('#detail-owner').fill('Roads response team');
+  await page.locator('#detail-note').fill('Inspection scheduled; verify repair after site visit.');
+  await page.locator('#save-case').click();
+  assert.equal(await page.locator('#detail-status').inputValue(), 'In progress');
+
   const civicDownloadPromise = page.waitForEvent('download');
   await page.locator('#export-csv').click();
   const civicDownload = await civicDownloadPromise;
@@ -52,6 +63,12 @@ try {
   assert.equal(await page.locator('#forecast-bars .forecast-item').count(), 12, 'GridWatch should render a 24-hour outlook in 2-hour display bins');
   assert.ok(await page.locator('#chart-lines path').count() >= 3, 'GridWatch should render actual, baseline and forecast curves');
 
+  await page.locator('#target-reduction').fill('35');
+  assert.equal(await page.locator('#target-label').textContent(), '35%');
+  await page.locator('#hour-profile .hour-cell').first().click();
+  assert.match(await page.locator('#hour-detail').textContent(), /UTC.*readings/);
+  await page.locator('#alert-rows tr').first().click();
+  assert.equal(await page.locator('#interval-detail').isVisible(), true);
   await page.locator('#threshold').selectOption('3');
   assert.ok(Number(await page.locator('#anomalies').textContent()) >= 3, 'Lower threshold should preserve or increase detected anomalies');
 
@@ -61,18 +78,22 @@ try {
   assert.equal(energyDownload.suggestedFilename(), 'gridwatch-anomalies.csv');
 
   const telemetryRows = Array.from({ length: 24 }, (_, index) =>
-    `${new Date(Date.UTC(2026, 0, 1, index)).toISOString()},${(3 + index / 20).toFixed(2)}`
+    `${new Date(Date.UTC(2026, 0, 1, index)).toISOString()},${(3000 + index * 20).toFixed(2)},East,Wh`
   );
-  const telemetryCsv = Buffer.from(['timestamp,value', ...telemetryRows].join('\n'));
+  const telemetryCsv = Buffer.from(['timestamp,value,site,unit', ...telemetryRows].join('\n'));
   await page.locator('#file').setInputFiles({ name: 'meter.csv', mimeType: 'text/csv', buffer: telemetryCsv });
   await page.waitForFunction(() => document.querySelector('#notice')?.textContent.includes('Imported 24 valid readings'));
   assert.match(await page.locator('#total').textContent(), /kWh/, 'GridWatch should accept a valid telemetry CSV');
+  assert.equal(await page.locator('#site-filter').inputValue(), 'all');
+  await page.locator('#site-filter').selectOption({ label: 'East' });
+  assert.match(await page.locator('#total').textContent(), /[7-9][0-9]\.\d kWh/, 'Wh values should be normalized to kWh before analysis');
+  assert.match(await page.locator('#quality-sites').textContent(), /1 meter/);
 
   await page.setViewportSize({ width: 390, height: 844 });
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, 'GridWatch should not create page-level horizontal overflow on mobile');
 
   assert.deepEqual(pageErrors, [], `Browser runtime errors: ${pageErrors.join('; ')}`);
-  process.stdout.write('Browser smoke tests passed: CivicSignal and GridWatch interactions, CSV import, exports, charts, and mobile overflow.\n');
+  process.stdout.write('Browser smoke tests passed: CivicSignal case management and bulk operations; GridWatch meter segmentation, unit normalization, interval drilldown, load-shape exploration, scenario planning, exports, charts, and mobile overflow.\n');
 } finally {
   await browser.close();
 }
