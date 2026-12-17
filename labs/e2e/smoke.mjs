@@ -63,7 +63,7 @@ try {
   assert.equal(await page.locator('#forecast-bars .forecast-item').count(), 12, 'GridWatch should render a 24-hour outlook in 2-hour display bins');
   assert.ok(await page.locator('#chart-lines path').count() >= 3, 'GridWatch should render actual, baseline and forecast curves');
 
-  await page.locator('#target-reduction').fill('35');
+  await page.locator('#target-reduction').evaluate(element => { element.value = '35'; element.dispatchEvent(new Event('input', { bubbles: true })); });
   assert.equal(await page.locator('#target-label').textContent(), '35%');
   await page.locator('#hour-profile .hour-cell').first().click();
   assert.match(await page.locator('#hour-detail').textContent(), /UTC.*readings/);
