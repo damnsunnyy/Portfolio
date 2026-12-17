@@ -86,7 +86,12 @@ $('#csv-file').addEventListener('change',async event=>{
   try{const rows=parseCSV(await file.text());loadRows(rows,`Imported ${rows.length} records from ${file.name}. Processing happened locally in this browser.`);}
   catch(error){notice(error.message,true);}finally{event.target.value='';}
 });
-$('#export-csv').addEventListener('click',()=>{\n  const blob=new Blob([exportCSV(analysed)],{type:'text/csv;charset=utf-8'});downloadBlob(blob,'civicsignal-priority-queue.csv');notice('Ranked analysis exported as CSV. Review the file before sharing.');\n});\n$('#export-report').addEventListener('click',()=>{
+$('#export-csv').addEventListener('click',()=>{
+  const blob=new Blob([exportCSV(analysed)],{type:'text/csv;charset=utf-8'});
+  downloadBlob(blob,'civicsignal-priority-queue.csv');
+  notice('Ranked analysis exported as CSV. Review the file before sharing.');
+});
+$('#export-report').addEventListener('click',()=>{
   const report={generated_at:new Date().toISOString(),product:'CivicSignal',model:{type:'Multinomial Naive Bayes',holdout_macro_f1:validation.macroF1,holdout_accuracy:validation.accuracy,holdout_examples:validation.samples,training_data:'Bundled illustrative labelled examples'},methodology:{duplicates:'Jaccard token overlap + geographic proximity + five-day window; candidate matches require human review',priority:'Severity + ageing + repeat reports + unresolved status; transparent heuristic, not a calibrated probability'},summary:{total:analysed.length,open:analysed.filter(issue=>!isResolved(issue)).length,high_priority:analysed.filter(issue=>issue.priority.score>=70&&!isResolved(issue)).length},issues:analysed};
   const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'});downloadBlob(blob,'civicsignal-analysis.json');notice('Analysis report exported. Review the file before sharing; it may contain imported text.');
 });
