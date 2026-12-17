@@ -13,6 +13,7 @@ export const profile = {
 };
 
 export const projects = [
+  { name: 'CivicSignal', area: 'Applied ML', description: 'Civic operations intelligence: local text classification, duplicate-report discovery, explainable priority scoring, spatial analysis, and CSV workflows.', repo: 'https://github.com/damnsunnyy/Portfolio/tree/main/labs/civicsignal', live: 'https://damnsunnyy.github.io/Portfolio/labs/civicsignal/' },
   { name: 'ModelBench', area: 'Applied ML', description: 'Local-first tabular ML, leakage-safe preprocessing, model comparison, cross-validation, and portable reports.', repo: 'https://github.com/damnsunnyy/ModelBench', live: 'https://damnsunnyy.github.io/ModelBench/' },
   { name: 'Apply Desk', area: 'Full-stack', description: 'Job discovery, résumé preparation, application tracking, account-scoped records, and optional Gmail integration.', repo: 'https://github.com/damnsunnyy/ApplyDesk', live: '' },
   { name: 'Stanford Dog Breed Recognition', area: 'Computer vision', description: '120-class EfficientNet-B0 study with saved checkpoints, evaluation, and prediction workflow.', repo: 'https://github.com/damnsunnyy/stanford-dog-breed-recognition', live: '' },

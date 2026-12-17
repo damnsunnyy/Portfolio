@@ -6,12 +6,14 @@ on:
     paths:
       - "buildroom/**"
       - "index.html"
+      - "labs/civicsignal/**"
       - ".github/workflows/portfolio-checks.yml"
   push:
     branches: [main]
     paths:
       - "buildroom/**"
       - "index.html"
+      - "labs/civicsignal/**"
       - ".github/workflows/portfolio-checks.yml"
 
 permissions:
@@ -32,9 +34,11 @@ jobs:
       - name: Check every studio JavaScript module
         run: |
           set -euo pipefail
-          for file in buildroom/*.js; do
+          for file in buildroom/*.js labs/civicsignal/app.js labs/civicsignal/core.mjs; do
             echo "Checking $file"
             node --check --input-type=module < "$file"
           done
+      - name: Test CivicSignal ML and data pipeline
+        run: node --test labs/civicsignal/tests/core.test.mjs
       - name: Validate portfolio data, assets, and page contracts
         run: node buildroom/validate-portfolio.mjs
