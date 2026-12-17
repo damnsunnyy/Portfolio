@@ -37,6 +37,8 @@ for (const required of [
   '../labs/gridwatch/core.mjs',
   '../labs/gridwatch/README.md',
   '../labs/gridwatch/tests/core.test.mjs',
+  '../labs/e2e/package.json',
+  '../labs/e2e/smoke.mjs',
 ]) await access(new URL(required, import.meta.url));
 
 for (const image of [
