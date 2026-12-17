@@ -32,7 +32,17 @@ try {
   assert.equal(await page.locator('#metric-total').textContent(), '2', 'CSV import should replace the civic sample with imported rows');
 
   await page.setViewportSize({ width: 390, height: 844 });
-  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, 'CivicSignal should not create page-level horizontal overflow on mobile');
+  const civicOverflow = await page.evaluate(() => ({
+    viewport: window.innerWidth,
+    document: document.documentElement.scrollWidth,
+    body: document.body.scrollWidth,
+    offenders: [...document.querySelectorAll('body *')].map(element => {
+      const rect = element.getBoundingClientRect();
+      const style = getComputedStyle(element);
+      return { tag: element.tagName, id: element.id, className: typeof element.className === 'string' ? element.className : '', left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width), position: style.position, overflow: style.overflow };
+    }).filter(item => item.width > 0 && item.right > window.innerWidth + 1 && item.position !== 'fixed').slice(0, 12)
+  }));
+  assert.equal(civicOverflow.document > civicOverflow.viewport, false, `CivicSignal mobile overflow: ${JSON.stringify(civicOverflow)}`);
 
   await page.goto(`${origin}/labs/gridwatch/`, { waitUntil: 'domcontentloaded' });
   await page.locator('#total').waitFor();
