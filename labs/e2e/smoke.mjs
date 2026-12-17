@@ -5,7 +5,7 @@ const origin = process.env.PORTFOLIO_TEST_ORIGIN ?? 'http://127.0.0.1:4173';
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true });
 const pageErrors = [];
-page.on('pageerror', error => pageErrors.push(error.message));
+page.on('pageerror', error => { pageErrors.push(error.stack || error.message); process.stderr.write('BROWSER PAGE ERROR: '+(error.stack || error.message)+'\\n'); });
 
 try {
   await page.goto(`${origin}/labs/civicsignal/`, { waitUntil: 'domcontentloaded' });
@@ -58,8 +58,10 @@ try {
 
   await page.goto(`${origin}/labs/gridwatch/`, { waitUntil: 'domcontentloaded' });
   await page.locator('#total').waitFor();
+  await page.waitForFunction(() => document.querySelector('#total')?.textContent !== '—');
   assert.match(await page.locator('#total').textContent(), /kWh/, 'GridWatch should render total consumption');
   assert.ok(Number(await page.locator('#anomalies').textContent()) >= 3, 'GridWatch should detect the injected sample spikes');
+  await page.waitForFunction(() => document.querySelectorAll('#forecast-bars .forecast-item').length === 12, null, { timeout: 8000 });
   assert.equal(await page.locator('#forecast-bars .forecast-item').count(), 12, 'GridWatch should render a 24-hour outlook in 2-hour display bins');
   assert.ok(await page.locator('#chart-lines path').count() >= 3, 'GridWatch should render actual, baseline and forecast curves');
 
