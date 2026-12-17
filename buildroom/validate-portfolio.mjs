@@ -58,5 +58,5 @@ for (const contract of [
   'Skip to projects and contact',
 ]) assert.ok(index.includes(contract), `Missing portfolio page contract: ${contract}`);
 
-assert.ok(root.includes('buildroom/?v=editorial-portfolio-20261217'), 'Root page must load the current studio document');
+assert.ok(root.includes('buildroom/?v=civicsignal-flagship-20261217'), 'Root page must load the current studio document');
 console.log(`Portfolio validation passed: ${projects.length} projects, ${localFirst.length} Local-first apps, featured media, résumé, and page contracts.`);
