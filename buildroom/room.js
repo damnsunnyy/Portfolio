@@ -116,7 +116,7 @@ function setupRenderers() {
   introCameraFov = isMobile ? originalCameraFov : Math.max(28, originalCameraFov * (2 / 3));
   camera.fov = introCameraFov;
   camera.updateProjectionMatrix();
-  camera.position.set(isMobile ? 0.15 : 2.8, isMobile ? 5.2 : 5.15, isMobile ? 14.2 : 13.5);
+  camera.position.set(isMobile ? 0.15 : 2.8, isMobile ? 7.2 : 5.15, isMobile ? 20.5 : 13.5);
 }
 
 function setupLighting() {
@@ -290,7 +290,16 @@ function resetCamera() { focus('overview'); }
 
 function startLensReveal() {
   if (!camera || !controls || originalCameraFov == null) return;
-  if (compactLayout && !reducedMotion) { startMobileTour(); return; }
+  if (compactLayout) {
+    if (reducedMotion) {
+      const finalFrame = mobileTourFrames().at(-1);
+      camera.position.copy(finalFrame.position);
+      controls.target.copy(finalFrame.target);
+      camera.lookAt(controls.target);
+      focusPoints.overview = { position: camera.position.clone(), target: controls.target.clone() };
+    } else startMobileTour();
+    return;
+  }
   const controlsWereEnabled = controls.enabled;
   const startFov = camera.fov;
   const startedAt = performance.now();
@@ -341,7 +350,8 @@ function startMobileTour() {
   const tick = (now) => {
     if (!mobileTourActive) return;
     const progress = Math.min((now - mobileTourStartedAt) / MOBILE_TOUR_DURATION, 1);
-    const segment = Math.min(frames.length - 2, Math.floor(progress * (frames.length - 1)));
+    let segment = frames.findIndex((frame, index) => index < frames.length - 1 && progress >= frame.at && progress <= frames[index + 1].at);
+    if (segment < 0) segment = frames.length - 2;
     const local = (progress - frames[segment].at) / (frames[segment + 1].at - frames[segment].at);
     const eased = local * local * (3 - 2 * local);
     camera.position.lerpVectors(frames[segment].position, frames[segment + 1].position, eased);
@@ -386,7 +396,7 @@ function resize() {
     camera.fov = compactLayout ? 70 : 36;
     originalCameraFov = camera.fov;
     introCameraFov = camera.fov;
-    camera.position.set(compactLayout ? 0.15 : 2.8, compactLayout ? 5.2 : 5.15, compactLayout ? 14.2 : 13.5);
+    camera.position.set(compactLayout ? 0.15 : 2.8, compactLayout ? 7.2 : 5.15, compactLayout ? 20.5 : 13.5);
     controls.target.set(compactLayout ? 0.15 : 0, compactLayout ? 2.45 : 2.75, compactLayout ? -1.1 : -0.9);
     controls.maxDistance = compactLayout ? 19 : 17;
     controls.update();
