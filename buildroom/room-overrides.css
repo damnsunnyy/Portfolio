@@ -940,3 +940,19 @@
 @media (prefers-reduced-motion: reduce) {
   .room-nav, .top-actions a { transition: none !important; }
 }
+
+
+/* Cinematic mobile camera tour controls. */
+.skip-tour{
+  position:absolute;z-index:8;top:calc(76px + env(safe-area-inset-top));right:16px;
+  padding:10px 13px;border:1px solid #d8ad78a8;border-radius:3px;
+  background:#17232ee8;color:#f6efe4;font:700 8px/1.2 var(--mono,monospace);
+  letter-spacing:.16em;opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateY(-6px);transition:opacity .25s ease,transform .25s ease,visibility .25s;
+  backdrop-filter:blur(12px);cursor:pointer;
+}
+.skip-tour.is-visible{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.skip-tour span{margin-left:8px;color:#d8ad78}
+.skip-tour:focus-visible{outline:2px solid #f6efe4;outline-offset:3px}
+@media(max-width:420px){.skip-tour{top:calc(70px + env(safe-area-inset-top));right:12px;padding:9px 11px;font-size:7px}}
+@media(prefers-reduced-motion:reduce){.skip-tour{transition:none}}
