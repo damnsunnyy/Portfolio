@@ -93,3 +93,7 @@
  .scene-title p{font-size:8px!important}
 }
 @media(prefers-reduced-motion:reduce){.scene-title{transition:none!important}}
+
+/* Re-enable the overview intro; the older override hid it unconditionally. */
+.experience > .scene-title,
+.experience > .interaction-hint{display:block!important}
