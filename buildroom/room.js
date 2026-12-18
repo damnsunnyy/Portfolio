@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS3DObject, CSS3DRenderer } from 'three/addons/renderers/CSS3DRenderer.js';
 import { createArcade } from './arcade.js';
-import { buildWorld } from './world.js?v=studio-20261217';
+import { buildWorld } from './world.js?v=graphite-20261218';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const loading = $('#loading');
@@ -13,8 +13,8 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let compactLayout = innerWidth < 700 || innerHeight < 560;
 const clock = new THREE.Clock();
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#b6b0a5');
-scene.fog = new THREE.Fog('#b6b0a5', 20, 38);
+scene.background = new THREE.Color('#171a1c');
+scene.fog = new THREE.Fog('#171a1c', 24, 44);
 
 let renderer;
 let cssRenderer;
@@ -95,7 +95,7 @@ function setupRenderers() {
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, isMobile ? 1.75 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.04;
+  renderer.toneMappingExposure = 0.96;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   webglHost.appendChild(renderer.domElement);
@@ -113,12 +113,12 @@ function setupRenderers() {
   introCameraFov = isMobile ? originalCameraFov : Math.max(28, originalCameraFov * (2 / 3));
   camera.fov = introCameraFov;
   camera.updateProjectionMatrix();
-  camera.position.set(isMobile ? 0.2 : 3.7, isMobile ? 8.2 : 5.0, isMobile ? 23 : 12.4);
+  camera.position.set(isMobile ? 0.15 : 2.8, isMobile ? 7.8 : 5.15, isMobile ? 22.5 : 13.5);
 }
 
 function setupLighting() {
-  scene.add(new THREE.HemisphereLight(0xe3e6df, 0x3a3732, 2.0));
-  const key = new THREE.DirectionalLight(0xffe9cd, 3.1);
+  scene.add(new THREE.HemisphereLight(0xbec2bf, 0x222629, 1.35));
+  const key = new THREE.DirectionalLight(0xd8d5cb, 2.05);
   key.position.set(-5, 9, 6);
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
@@ -130,10 +130,10 @@ function setupLighting() {
   key.shadow.normalBias = 0.025;
   key.shadow.radius = 3;
   scene.add(key);
-  windowLightRef = new THREE.PointLight(0x9bc7bf, 34, 12, 2);
+  windowLightRef = new THREE.PointLight(0x91aaa5, 17, 12, 2);
   windowLightRef.position.set(-4.4, 3.2, -3.3);
   scene.add(windowLightRef);
-  lampLightRef = new THREE.PointLight(0xffc982, 25, 6, 2);
+  lampLightRef = new THREE.PointLight(0xc5b38f, 14, 6, 2);
   lampLightRef.position.set(2.1, 2.55, -1.15);
   scene.add(lampLightRef);
 }
@@ -148,11 +148,11 @@ function addCSSScreen(element, position, scale, rotation = [0, 0, 0]) {
 
 function setupControls() {
   controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(compactLayout ? 0.2 : 0, compactLayout ? 2.4 : 2.7, compactLayout ? -1.0 : -0.8);
+  controls.target.set(compactLayout ? 0.15 : 0, compactLayout ? 2.55 : 2.75, compactLayout ? -1.05 : -0.9);
   controls.enableDamping = true;
   controls.dampingFactor = 0.075;
-  controls.rotateSpeed = 0.38;
-  controls.zoomSpeed = 0.72;
+  controls.rotateSpeed = compactLayout ? 0.48 : 0.56;
+  controls.zoomSpeed = 0.78;
   controls.minDistance = 2.0;
   controls.maxDistance = compactLayout ? 25 : 17;
   controls.minPolarAngle = 0.35;
@@ -160,6 +160,11 @@ function setupControls() {
   controls.minAzimuthAngle = -1.22;
   controls.maxAzimuthAngle = 1.22;
   controls.enablePan = false;
+  controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
+  controls.mouseButtons.MIDDLE = THREE.MOUSE.DOLLY;
+  controls.mouseButtons.RIGHT = THREE.MOUSE.PAN;
+  controls.touches.ONE = THREE.TOUCH.ROTATE;
+  controls.touches.TWO = THREE.TOUCH.DOLLY_PAN;
   controls.update();
   focusPoints.overview = { position: camera.position.clone(), target: controls.target.clone() };
 }
@@ -171,7 +176,12 @@ function setupEvents() {
   renderer.domElement.addEventListener('click', onSceneClick);
   addEventListener('resize', resize);
   addEventListener('keydown', (event) => {
-    if (event.key.toLowerCase() === 'r' && !event.target.closest('input,textarea,button,a')) resetCamera();
+    const target = event.target;
+    if (target?.closest?.('input,textarea,select,button,a,[contenteditable="true"]')) return;
+    const key = event.key.toLowerCase();
+    if (key === 'r' || key === '0') { event.preventDefault(); resetCamera(); return; }
+    const destinations = { '1': 'overview', '2': 'leftScreen', '3': 'rightScreen', '4': 'arcade', '5': 'spotify' };
+    if (destinations[key]) { event.preventDefault(); focus(destinations[key]); }
   });
   $('#reset-camera').addEventListener('click', resetCamera);
   document.querySelectorAll('[data-focus]').forEach((button) => button.addEventListener('click', () => focus(button.dataset.focus)));
@@ -311,8 +321,8 @@ function resize() {
     camera.fov = compactLayout ? 70 : 36;
     originalCameraFov = camera.fov;
     introCameraFov = camera.fov;
-    camera.position.set(compactLayout ? 0.2 : 3.7, compactLayout ? 8.2 : 5.0, compactLayout ? 23 : 12.4);
-    controls.target.set(compactLayout ? 0.2 : 0, compactLayout ? 2.4 : 2.7, compactLayout ? -1.0 : -0.8);
+    camera.position.set(compactLayout ? 0.15 : 2.8, compactLayout ? 7.8 : 5.15, compactLayout ? 22.5 : 13.5);
+    controls.target.set(compactLayout ? 0.15 : 0, compactLayout ? 2.55 : 2.75, compactLayout ? -1.05 : -0.9);
     controls.maxDistance = compactLayout ? 25 : 17;
     controls.update();
     focusPoints.overview = { position: camera.position.clone(), target: controls.target.clone() };
@@ -333,8 +343,8 @@ function animate() {
   if (chair) chair.rotation.y += delta * 0.085;
   if (rubik && !activeTurn) rubik.rotation.y += delta * 0.055;
   if (steamUniform) steamUniform.uTime.value += delta;
-  if (windowLightRef) windowLightRef.intensity = 33 + Math.sin(elapsed * 0.42) * 1.3;
-  if (lampLightRef) lampLightRef.intensity = 24 + Math.sin(elapsed * 0.8 + 1.4) * 0.7;
+  if (windowLightRef) windowLightRef.intensity = 16 + Math.sin(elapsed * 0.42) * 0.8;
+  if (lampLightRef) lampLightRef.intensity = 13 + Math.sin(elapsed * 0.8 + 1.4) * 0.6;
   neonLights.forEach(({ light, base }, index) => {
     light.intensity = base * (0.88 + 0.12 * Math.sin(elapsed * 1.15 + index * 1.7));
   });
