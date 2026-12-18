@@ -1,79 +1,230 @@
-# Shubham — personal portfolio
+<div align="center">
 
-[![Portfolio Pages](https://github.com/damnsunnyy/Portfolio/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/damnsunnyy/Portfolio/actions/workflows/deploy.yml) [![Local-first checks](https://github.com/damnsunnyy/Portfolio/actions/workflows/local-first-checks.yml/badge.svg?branch=main)](https://github.com/damnsunnyy/Portfolio/actions/workflows/local-first-checks.yml)
+<a href="https://damnsunnyy.github.io/Portfolio/">
+  <img src="assets/portfolio-preview.svg" alt="Shubham Meghani — Interactive Engineering Portfolio" width="100%">
+</a>
 
-**Live site:** [https://damnsunnyy.github.io/Portfolio/](https://damnsunnyy.github.io/Portfolio/)
+# Shubham Meghani · Interactive Portfolio
 
-A responsive engineering portfolio for Shubham, spanning full-stack applications, applied machine learning, local AI prototypes, iOS, and developer tools. The experience opens in an interactive 3D studio with camera focus, in-world monitors, an arcade, and touch-friendly navigation. Below the room is a complete editorial portfolio: eight visual case-study cards, a searchable and filterable directory of all 27 project entries, engineering principles, education, internship experience, résumé access, and direct contact links. The design uses a restrained deep-slate, forest-teal, and warm-brass palette with responsive layouts and reduced-motion support.
+**Applied machine learning · Data products · Full-stack engineering · Interactive 3D**
 
-## Personalize it
+[![GitHub Pages](https://img.shields.io/github/actions/workflow/status/damnsunnyy/Portfolio/deploy.yml?branch=main&label=pages%20deploy&logo=githubactions&logoColor=white&style=flat-square)](https://github.com/damnsunnyy/Portfolio/actions/workflows/deploy.yml)
+[![Portfolio checks](https://img.shields.io/github/actions/workflow/status/damnsunnyy/Portfolio/portfolio-checks.yml?branch=main&label=runtime%20checks&logo=githubactions&logoColor=white&style=flat-square)](https://github.com/damnsunnyy/Portfolio/actions/workflows/portfolio-checks.yml)
+[![Local-first checks](https://img.shields.io/github/actions/workflow/status/damnsunnyy/Portfolio/local-first-checks.yml?branch=main&label=local-first%20checks&logo=githubactions&logoColor=white&style=flat-square)](https://github.com/damnsunnyy/Portfolio/actions/workflows/local-first-checks.yml)
+[![GitHub last commit](https://img.shields.io/github/last-commit/damnsunnyy/Portfolio?style=flat-square&color=8da99a)](https://github.com/damnsunnyy/Portfolio/commits/main)
 
-Edit `index.html` to change the name, bio, repository descriptions, timeline, and contact links. Update the page title, description, and social preview metadata in the document head as well. The live 3D experience is in `buildroom/`; scene materials live in `buildroom/world.js`, lighting and camera logic in `buildroom/room.js`, and the responsive studio interface in `buildroom/room-overrides.css`. The scrollable portfolio sections are styled by `buildroom/portfolio-sections.css` and populated by `buildroom/portfolio-sections.js` from `buildroom/portfolio-data.js`.
+**[Enter the live portfolio ↗](https://damnsunnyy.github.io/Portfolio/)** · **[Open the 3D studio ↗](https://damnsunnyy.github.io/Portfolio/buildroom/)** · **[Explore the Local-first Studio ↗](https://damnsunnyy.github.io/Portfolio/local-first/)**
 
-## Featured repositories
+Pune, India · MCA — Data Science & AI, MIT World Peace University (2025–2027)
 
-Ten selected projects are grouped by system scope, technical integration, completeness, and verifiable evidence. This is an editorial guide to resume strength, not a formal code-quality score. Prototypes and collaborator work are identified.
+</div>
 
-### Tier 1 — strongest resume anchors
+---
 
-- [CivicSignal](https://damnsunnyy.github.io/Portfolio/labs/civicsignal/) — local-first civic report intelligence with a Naive Bayes classifier, duplicate-candidate detection, explainable priority scoring, and spatial analysis
-- [GridWatch](https://damnsunnyy.github.io/Portfolio/labs/gridwatch/) — energy telemetry analytics with hour-of-day seasonal baselines, robust anomaly detection, and a 24-hour outlook
+## The experience
 
-- [ModelBench](https://github.com/damnsunnyy/ModelBench) — leakage-safe local-first tabular ML experiments, cross-validation, and portable reports
-- [Apply Desk](https://github.com/damnsunnyy/ApplyDesk) — role discovery, resume preparation, and application tracking with account-scoped records
-- [Stanford Dog Breed Recognition](https://github.com/damnsunnyy/stanford-dog-breed-recognition) — 120-class EfficientNet-B0 study with a saved checkpoint, single-image top-k prediction CLI, and 82.26% top-1 accuracy / 81.22% macro F1 on the official held-out test split
-- [SANA / Echo](https://github.com/damnsunnyy/Echo) — local voice-assistant prototype joining speech recognition, Ollama, FastAPI, and React/Electron
+This repository contains a portfolio built as an explorable software studio, not just a static landing page.
 
-### Tier 2 — broad systems and specialist builds
+- **Interactive 3D room:** Three.js environment with camera focus points, clickable in-world monitors, an arcade, a turning Rubik's cube, and a procedural shell-textured carpet.
+- **Editorial portfolio:** selected case studies, a searchable and filterable project directory, engineering approach, education, experience, résumé, and contact links.
+- **Applied ML labs:** CivicSignal for civic-report triage and GridWatch for energy telemetry analysis. Both run locally in the browser and include sample data, import/export workflows, and explainable methods.
+- **Local-first suite:** seven independent browser tools with local persistence and portable backups.
+- **Progressive fallback:** the project directory and contact information remain available if the 3D engine cannot start; reduced-motion preferences are respected.
 
-- [DocsFlow](https://github.com/damnsunnyy/google-docs-clone) — collaborative document editor with authentication, live sync, and export
-- [Prime Video Clone](https://github.com/damnsunnyy/amazon-prime-video-clone) — Django streaming app with catalog, accounts, watchlists, ratings, and tests
-- [InsightX](https://github.com/Shubham01-shubh/InsightX) — **collaborator project:** CSV/JSON cleaning and analytics workspace
-- [SiteSentry](https://github.com/damnsunnyy/SiteSentry) — explainable website audits and portable reports
-- [RunScope](https://github.com/damnsunnyy/RunScope) — GitHub Actions health metrics with workflow details and tested calculations
+## Start here
 
-### Tier 3 — focused applications and tools
+<table>
+<tr>
+<td width="50%" valign="top">
 
-- [HTML DOM Visualizer](https://github.com/damnsunnyy/HTML-DOM-Visualizer) — custom HTML parser and searchable tree
+### [CivicSignal](https://damnsunnyy.github.io/Portfolio/labs/civicsignal/)
 
-The [interactive Buildroom](https://damnsunnyy.github.io/Portfolio/buildroom/) is part of this portfolio: an explorable Three.js room with interactive HTML monitors, a playable arcade, a turning Rubik’s cube, and a procedural shader carpet. The earlier CSS project map remains at [`buildroom/map.html`](buildroom/map.html).
+**Civic operations intelligence**
 
-## Publish on GitHub Pages
+- Six-class Naive Bayes text classification
+- Duplicate-report candidate discovery
+- Explainable priority scoring
+- Spatial and temporal exploration
+- Case assignment, notes, bulk status updates
+- CSV import/export; browser-local processing
 
-1. Push these files to the `main` branch of `damnsunnyy/Portfolio`.
-2. In the repository, open **Settings → Pages** and choose **GitHub Actions** as the build and deployment source.
-3. The workflow in `.github/workflows/deploy.yml` deploys the site on every push to `main`. The Pages URL appears in the Actions run and in Settings → Pages.
+[Launch app ↗](https://damnsunnyy.github.io/Portfolio/labs/civicsignal/) · [Source](labs/civicsignal/)
 
-GitHub Pages serves the portfolio as a static site. Its Actions workflow also builds the Apply Desk bundle before publishing.
+</td>
+<td width="50%" valign="top">
+
+### [GridWatch](https://damnsunnyy.github.io/Portfolio/labs/gridwatch/)
+
+**Energy telemetry intelligence**
+
+- Multi-meter/site segmentation
+- Wh / kWh / MWh normalisation
+- Hour-of-day seasonal baselines
+- Robust anomaly detection and interval drilldown
+- 24-hour reference outlook
+- Efficiency scenario estimates and CSV/JSON export
+
+[Launch app ↗](https://damnsunnyy.github.io/Portfolio/labs/gridwatch/) · [Source](labs/gridwatch/)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [ModelBench](https://github.com/damnsunnyy/ModelBench)
+
+**Local-first tabular ML**
+
+Leakage-safe preprocessing, model comparison, cross-validation, and portable Macro F1 / R² reports.
+
+[Repository ↗](https://github.com/damnsunnyy/ModelBench) · [Live demo ↗](https://damnsunnyy.github.io/ModelBench/)
+
+</td>
+<td width="50%" valign="top">
+
+### [Stanford Dog Breed Recognition](https://github.com/damnsunnyy/stanford-dog-breed-recognition)
+
+**120-class computer vision**
+
+EfficientNet-B0 study with 82.26% top-1 accuracy and 81.22% macro F1 on the official held-out test split.
+
+[Repository ↗](https://github.com/damnsunnyy/stanford-dog-breed-recognition)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [Apply Desk](https://github.com/damnsunnyy/ApplyDesk)
+
+**Job-search and application workspace**
+
+Role discovery, résumé preparation, account-scoped application records, browser-assisted autofill, and optional Gmail integration.
+
+[Repository ↗](https://github.com/damnsunnyy/ApplyDesk)
+
+<sub>The public demo is currently under maintenance; source only.</sub>
+
+</td>
+<td width="50%" valign="top">
+
+### [SANA / Echo](https://github.com/damnsunnyy/Echo)
+
+**Local voice-assistant prototype**
+
+Speech recognition, Ollama responses, FastAPI events, and a React/Electron interface.
+
+[Repository ↗](https://github.com/damnsunnyy/Echo)
+
+</td>
+</tr>
+</table>
+
+**More projects:** [DocsFlow](https://github.com/damnsunnyy/google-docs-clone) · [Prime Video Clone](https://github.com/damnsunnyy/amazon-prime-video-clone) · [InsightX](https://github.com/Shubham01-shubh/InsightX) · [SiteSentry](https://github.com/damnsunnyy/SiteSentry) · [RunScope](https://github.com/damnsunnyy/RunScope) · [NexaCampus](https://github.com/damnsunnyy/StudentManagementSystem) · [RoadTrip](https://github.com/damnsunnyy/RoadTrip) · [RepoRadar](https://github.com/damnsunnyy/RepoRadar) · [HTML DOM Visualizer](https://github.com/damnsunnyy/HTML-DOM-Visualizer)
+
+Browse the [complete portfolio directory](https://damnsunnyy.github.io/Portfolio/buildroom/#all-work) for all 27 project entries.
 
 ## Local-first Studio
 
-The [Local-first Studio](https://damnsunnyy.github.io/Portfolio/local-first/) contains seven focused browser applications: [LocalVault](https://damnsunnyy.github.io/Portfolio/local-first/LocalVault/), [HireLens](https://damnsunnyy.github.io/Portfolio/local-first/HireLens/), [StudyOS](https://damnsunnyy.github.io/Portfolio/local-first/StudyOS/), [ShopLocal](https://damnsunnyy.github.io/Portfolio/local-first/ShopLocal/), [HealthDesk](https://damnsunnyy.github.io/Portfolio/local-first/HealthDesk/), [EventPort](https://damnsunnyy.github.io/Portfolio/local-first/EventPort/), and [CodeCanvas](https://damnsunnyy.github.io/Portfolio/local-first/CodeCanvas/). Each uses a distinct workflow, responsive editorial layout, browser-local persistence, backup/export controls, and offline-aware caching. The suite has dependency-free CI checks for all seven app pages and manifests.
+Seven browser-based tools, each with its own workflow and page:
 
-## Apply Desk
+| App | Purpose |
+|---|---|
+| [LocalVault](local-first/LocalVault/) | Income, expense, and recurring-bill tracking |
+| [HireLens](local-first/HireLens/) | Job pipeline and skill-overlap review |
+| [StudyOS](local-first/StudyOS/) | Notes, flashcards, tasks, and focus sessions |
+| [ShopLocal](local-first/ShopLocal/) | Local catalogue, stock, basket, and WhatsApp order draft |
+| [HealthDesk](local-first/HealthDesk/) | Private water, sleep, and movement logs |
+| [EventPort](local-first/EventPort/) | Events, RSVPs, and calendar export |
+| [CodeCanvas](local-first/CodeCanvas/) | HTML/CSS/JS playground with sandboxed preview |
 
-Open the standalone [Apply Desk live app](https://damnsunnyy.github.io/ApplyDesk/). It helps users search roles, prepare a role-focused résumé, and track applications and shortlist/interview signals. Each account's rows are isolated with database row-level security. The optional [Chrome helper](browser-helper/README.md) can capture pages, log an open email, and fill clear profile fields; it never submits applications.
+Records are stored in the browser. Apps provide JSON backup/restore; no account or remote database is required.
 
-## Live demos
+[Open the Local-first Studio ↗](https://damnsunnyy.github.io/Portfolio/local-first/)
 
-- [RunScope](https://damnsunnyy.github.io/RunScope/) — live read-only GitHub Actions health dashboard
-- [SiteSentry live demo](https://damnsunnyy.github.io/SiteSentry/)
-- [ModelBench live demo](https://damnsunnyy.github.io/ModelBench/)
-- [HTML DOM Visualizer](https://damnsunnyy.github.io/HTML-DOM-Visualizer/)
+## Engineering and implementation
 
-## Resume
+| Area | Implementation |
+|---|---|
+| 3D environment | Three.js, WebGL, CSS3DRenderer, OrbitControls |
+| Portfolio UI | HTML, CSS, JavaScript modules |
+| Applied ML | Naive Bayes, robust statistics, seasonal baselines, model evaluation |
+| Browser apps | Local storage, import/export, service-worker caching |
+| Quality | Node test runner, Playwright smoke tests, JavaScript syntax checks, asset/page contracts |
+| Delivery | GitHub Actions and GitHub Pages |
 
-The public portfolio includes [Shubham Meghani’s one-page Data Scientist I resume PDF](assets/Shubham-Meghani-Resume-2026.pdf), with a matching [HTML source](assets/resume-source.html).
+### Repository layout
 
-## Commit register
+```text
+.
+├── index.html                 # GitHub Pages entry point
+├── assets/                    # Résumé, preview artwork, project captures
+├── buildroom/                 # Three.js room and editorial portfolio
+├── labs/
+│   ├── civicsignal/            # Civic operations ML workbench
+│   ├── gridwatch/              # Energy telemetry workbench
+│   └── e2e/                    # Playwright browser smoke tests
+├── local-first/                # Seven independent browser apps
+├── scripts/                    # Local-first contract checks
+└── .github/workflows/          # Deploy and validation workflows
+```
 
-The [2026 commit register](assets/commit-register-2026.xlsx) is a December 7 snapshot of local Git history for Portfolio, ApplyDesk, and Stanford Dog Breed Recognition, covering January 1 through December 7, 2026. It records author and committer names as stored in Git; some listed commits may not be pushed to GitHub, so this is not a GitHub contribution export.
+## Run and validate locally
 
-## Project imagery
+The portfolio is a static site. The two interactive ML labs and the seven local-first apps do not require a backend.
 
-The `assets/project-captures/` directory stores compressed interface previews and research figures used by the selected project cards.
+```bash
+# Serve the repository root (Python 3)
+python -m http.server 4173
+```
 
-## Contact
+Open [http://localhost:4173](http://localhost:4173).
 
-- [LinkedIn](https://linkedin.com/in/shubham-meghani/)
+Run the dependency-free checks:
+
+```bash
+node buildroom/validate-portfolio.mjs
+node scripts/check-local-first.mjs
+node --test labs/civicsignal/tests/core.test.mjs labs/gridwatch/tests/core.test.mjs
+```
+
+Run the browser smoke suite (requires Node.js and Playwright):
+
+```bash
+cd labs/e2e
+npm install
+npx playwright install chromium
+cd ../..
+python -m http.server 4173
+# In another terminal:
+node labs/e2e/smoke.mjs
+```
+
+GitHub Actions runs the relevant checks on pull requests and deploys the site from `main`.
+
+## Accuracy notes
+
+- CivicSignal and GridWatch are local-first prototypes using synthetic sample data; they are not connected to municipal or industrial systems.
+- CivicSignal duplicate groups are review candidates, not confirmed duplicates. Priority scores are decision-support heuristics, not official service SLAs.
+- GridWatch forecasts are seasonal reference values, not weather-aware or operational dispatch forecasts. Scenario savings are estimates, not guarantees.
+- InsightX is a collaborator project.
+- Apply Desk is source-linked only while its public demo is under maintenance.
+- The Local-first apps store records in the current browser profile; clearing browser data can remove them. Export backups when needed.
+
+## Résumé and contact
+
+- [One-page résumé (PDF)](assets/Shubham-Meghani-Resume-2026.pdf)
+- [Portfolio résumé page](https://damnsunnyy.github.io/Portfolio/buildroom/resume.html)
+- [GitHub](https://github.com/damnsunnyy)
+- [LinkedIn](https://www.linkedin.com/in/shubham-meghani/)
 - [Email](mailto:shubham.meghani.work@gmail.com)
+
+---
+
+<div align="center">
+
+**Built with intent. Shipped with care.**
+
+[Live portfolio ↗](https://damnsunnyy.github.io/Portfolio/)
+
+</div>

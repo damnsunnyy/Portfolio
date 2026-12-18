@@ -90,3 +90,28 @@ if (grid && search && filters && results) {
   renderFilters();
   renderProjects();
 }
+
+// Subtle pointer-driven depth on featured case studies. Touch and reduced-motion
+// users keep the static layout; no animation loop or external library is needed.
+const canTilt = matchMedia('(hover: hover) and (pointer: fine)').matches
+  && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (canTilt) {
+  document.querySelectorAll('.featured-card').forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      const bounds = card.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
+      card.style.setProperty('--card-pointer-x', `${(x * 100).toFixed(1)}%`);
+      card.style.setProperty('--card-pointer-y', `${(y * 100).toFixed(1)}%`);
+      card.style.setProperty('--card-tilt-x', `${((0.5 - y) * 3.2).toFixed(2)}deg`);
+      card.style.setProperty('--card-tilt-y', `${((x - 0.5) * 4.2).toFixed(2)}deg`);
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--card-tilt-x', '0deg');
+      card.style.setProperty('--card-tilt-y', '0deg');
+      card.style.setProperty('--card-pointer-x', '50%');
+      card.style.setProperty('--card-pointer-y', '50%');
+    });
+  });
+}

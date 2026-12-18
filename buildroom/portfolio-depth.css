@@ -1,0 +1,99 @@
+/* Portfolio depth layer: restrained 2.5D surfaces, pointer light and motion-safe transitions. */
+.portfolio-intro{position:relative;isolation:isolate}
+.portfolio-intro::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;top:8%;right:-9%;
+  width:min(54vw,680px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#b6c8b21a 0 1px,transparent 1.5px),
+    radial-gradient(circle at 50% 50%,transparent 48%,#c2b18c19 48.2%,transparent 48.7%),
+    radial-gradient(circle at 50% 50%,transparent 64%,#9caaa511 64.2%,transparent 64.7%);
+  background-size:22px 22px,100% 100%,100% 100%;
+  mask-image:radial-gradient(circle,black 20%,transparent 72%);
+  transform:rotate(-17deg);
+}
+.intro-grid{position:relative}
+.intro-grid h2{text-wrap:balance;text-shadow:0 14px 50px #0008}
+.intro-copy{position:relative}
+.intro-copy::before{
+  content:"";display:block;width:52px;height:1px;margin-bottom:18px;
+  background:linear-gradient(90deg,var(--folio-gold),transparent);
+}
+.proof-strip div{position:relative;overflow:hidden}
+.proof-strip div::after{
+  content:"";position:absolute;inset:auto 18px 0 0;height:1px;
+  background:linear-gradient(90deg,#d8bd8370,transparent);
+  transform:scaleX(.35);transform-origin:left;transition:transform .35s ease;
+}
+.proof-strip div:hover::after{transform:scaleX(1)}
+.featured-card{
+  position:relative;transform-style:preserve-3d;
+  transform:perspective(1100px) rotateX(var(--card-tilt-x,0deg)) rotateY(var(--card-tilt-y,0deg)) translateY(0);
+  background:radial-gradient(420px circle at var(--card-pointer-x,50%) var(--card-pointer-y,50%),#d8bd8310,transparent 65%),linear-gradient(145deg,#15221f,#101a19);
+  transition:transform .18s ease-out,border-color .25s,box-shadow .25s;
+  will-change:transform;
+}
+.featured-card::before{
+  content:"";position:absolute;z-index:3;inset:0;pointer-events:none;border-radius:inherit;
+  opacity:0;background:radial-gradient(360px circle at var(--card-pointer-x,50%) var(--card-pointer-y,50%),#e6f5e52a,transparent 68%);
+  transition:opacity .25s;
+}
+.featured-card:hover{transform:perspective(1100px) rotateX(var(--card-tilt-x,0deg)) rotateY(var(--card-tilt-y,0deg)) translateY(-4px)}
+.featured-card:hover::before{opacity:1}
+.featured-card .featured-image{transform:translateZ(12px);transform-style:preserve-3d}
+.featured-card .featured-body{transform:translateZ(18px)}
+.featured-card-wide{transform-style:preserve-3d}
+.featured-card-wide:hover{box-shadow:0 28px 70px #0007,0 0 0 1px #d8bd8320}
+.project-card{
+  position:relative;overflow:hidden;transform-style:preserve-3d;
+  background:radial-gradient(260px circle at 100% 0,#9fc9b70b,transparent 65%),linear-gradient(145deg,#14221e,#101918);
+}
+.project-card::after{
+  content:"";position:absolute;top:0;right:0;width:74px;height:74px;pointer-events:none;
+  background:linear-gradient(135deg,transparent 49%,#d8bd8310 50%,transparent 51%);
+}
+.project-card:focus-within{border-color:var(--folio-teal);box-shadow:0 0 0 3px #9fc9b714}
+.card-links a:focus-visible,.project-card-links a:focus-visible,.text-link:focus-visible{
+  outline:2px solid var(--folio-gold);outline-offset:4px;border-radius:2px;
+}
+.section-heading h2{text-wrap:balance}
+@media(max-width:760px){
+  .portfolio-intro::before{top:2%;right:-34%;width:85vw;opacity:.6}
+  .featured-card,.featured-card-wide{transform:none!important;will-change:auto}
+  .featured-card::before{display:none}
+}
+@media(hover:none),(pointer:coarse){
+  .featured-card:hover,.project-card:hover{transform:none}
+  .proof-strip div:hover::after{transform:scaleX(.35)}
+}
+@media(prefers-reduced-motion:reduce){
+  .featured-card,.featured-card::before,.proof-strip div::after{transition:none!important}
+  .featured-card{transform:none!important;will-change:auto}
+}
+
+/* The studio intro is a real overlay, not just an unused style hook. */
+.scene-title{
+  max-width:min(330px,calc(100vw - 36px));
+  padding:15px 18px 16px;
+  border:1px solid #c2b18c45;
+  border-radius:7px;
+  background:linear-gradient(145deg,#171d1de8,#111617d9);
+  box-shadow:0 18px 50px #0008,inset 0 1px #ffffff12;
+  backdrop-filter:blur(14px);
+  transform:translateZ(30px);
+  transition:opacity .28s ease,transform .28s ease;
+}
+.scene-title>span{font-size:7px!important;line-height:1.7;letter-spacing:.15em!important}
+.scene-title h1{margin:9px 0 8px!important;font-size:clamp(34px,4.4vw,58px)!important;line-height:.91!important;letter-spacing:-.07em!important}
+.scene-title p{max-width:285px!important;margin:0!important;font-size:10px!important;line-height:1.6!important}
+.scene-title.is-dismissed{opacity:0;transform:translate3d(0,-9px,30px);pointer-events:none}
+.interaction-hint{padding:8px 11px;border:1px solid #c2b18c38;border-radius:4px;background:#171d1dd9;backdrop-filter:blur(10px);font-size:7px!important;letter-spacing:.12em!important}
+@media(max-width:780px){
+ .scene-title{top:76px!important;left:14px!important;max-width:min(275px,calc(100vw - 28px));padding:11px 13px 12px}
+ .scene-title h1{font-size:clamp(29px,7.5vw,38px)!important}
+ .scene-title>span{font-size:6px!important;letter-spacing:.1em!important}
+ .scene-title p{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){.scene-title{transition:none!important}}
+
+/* Re-enable the overview intro; the older override hid it unconditionally. */
+.experience > .scene-title,
+.experience > .interaction-hint{display:block!important}
