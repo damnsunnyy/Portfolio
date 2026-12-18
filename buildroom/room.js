@@ -95,7 +95,7 @@ function setupRenderers() {
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, isMobile ? 1.75 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.04;
+  renderer.toneMappingExposure = 0.96;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   webglHost.appendChild(renderer.domElement);
@@ -322,7 +322,7 @@ function resize() {
     originalCameraFov = camera.fov;
     introCameraFov = camera.fov;
     camera.position.set(compactLayout ? 0.15 : 2.8, compactLayout ? 7.8 : 5.15, compactLayout ? 22.5 : 13.5);
-    controls.target.set(compactLayout ? 0.2 : 0, compactLayout ? 2.4 : 2.7, compactLayout ? -1.0 : -0.8);
+    controls.target.set(compactLayout ? 0.15 : 0, compactLayout ? 2.55 : 2.75, compactLayout ? -1.05 : -0.9);
     controls.maxDistance = compactLayout ? 25 : 17;
     controls.update();
     focusPoints.overview = { position: camera.position.clone(), target: controls.target.clone() };
@@ -343,8 +343,8 @@ function animate() {
   if (chair) chair.rotation.y += delta * 0.085;
   if (rubik && !activeTurn) rubik.rotation.y += delta * 0.055;
   if (steamUniform) steamUniform.uTime.value += delta;
-  if (windowLightRef) windowLightRef.intensity = 33 + Math.sin(elapsed * 0.42) * 1.3;
-  if (lampLightRef) lampLightRef.intensity = 24 + Math.sin(elapsed * 0.8 + 1.4) * 0.7;
+  if (windowLightRef) windowLightRef.intensity = 16 + Math.sin(elapsed * 0.42) * 0.8;
+  if (lampLightRef) lampLightRef.intensity = 13 + Math.sin(elapsed * 0.8 + 1.4) * 0.6;
   neonLights.forEach(({ light, base }, index) => {
     light.intensity = base * (0.88 + 0.12 * Math.sin(elapsed * 1.15 + index * 1.7));
   });
