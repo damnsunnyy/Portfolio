@@ -67,5 +67,8 @@ for (const contract of [
   'Skip to projects and contact',
 ]) assert.ok(index.includes(contract), `Missing portfolio page contract: ${contract}`);
 
-assert.ok(root.includes('buildroom/?v=gridwatch-civicsignal-20261217'), 'Root page must load the current studio document');
+assert.ok(root.includes('buildroom/?v=graphite-studio-20261218'), 'Root page must load the current graphite studio document');
+assert.ok(root.includes('theme-color\" content=\"#17191b\"'), 'Root page browser chrome must use the graphite theme');
+assert.ok(index.includes('graphite-studio.css?v=graphite-20261218'), 'Studio page must load the graphite visual system');
+assert.ok(index.includes('theme-color\" content=\"#17191b\"'), 'Studio page browser chrome must use the graphite theme');
 console.log(`Portfolio validation passed: ${projects.length} projects, ${localFirst.length} Local-first apps, featured media, résumé, and page contracts.`);
