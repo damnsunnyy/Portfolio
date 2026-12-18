@@ -264,7 +264,6 @@ body { overflow-x:clip; }
   }
   .room-nav .nav-icon,.room-nav .nav-icon svg { width:17px !important; height:17px !important; display:grid; place-items:center; }
   .room-nav button b,.room-nav a b { display:block !important; font-size:6px !important; line-height:1 !important; letter-spacing:.08em; }
-  .room-nav button[data-focus="spotify"] { display:none !important; }
   .room-nav a[href*="github.com"],.room-nav a[href*="linkedin.com"],
   .room-nav a[href="resume.html"],.room-nav a[href="#portfolio-content"] { display:none !important; }
   .room-nav #reset-camera { min-width:42px !important; width:42px; flex-basis:42px !important; height:48px !important; margin-left:3px !important; border-left:1px solid #ffffff20 !important; }
