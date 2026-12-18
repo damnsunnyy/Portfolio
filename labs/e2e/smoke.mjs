@@ -105,6 +105,15 @@ try {
   await page.locator('#experience').waitFor();
   assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#17191b');
   assert.equal(await page.locator('link[href*="graphite-studio.css"]').evaluate(link => Boolean(link.sheet && link.sheet.cssRules.length > 0)), true, 'Graphite theme stylesheet should load');
+  assert.equal(await page.locator('link[href*="portfolio-depth.css"]').evaluate(link => Boolean(link.sheet && link.sheet.cssRules.length > 0)), true, 'Portfolio 2.5D visual layer should load');
+  assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://damnsunnyy.github.io/Portfolio/assets/portfolio-preview.svg', 'Social preview metadata should point to the checked-in portfolio artwork');
+  const featuredCard = page.locator('.featured-card').first();
+  await featuredCard.scrollIntoViewIfNeeded();
+  const cardBounds = await featuredCard.boundingBox();
+  await page.mouse.move(cardBounds.x + cardBounds.width * 0.9, cardBounds.y + cardBounds.height * 0.2);
+  assert.notEqual(await featuredCard.evaluate(element => element.style.getPropertyValue('--card-tilt-y')), '', 'Desktop featured cards should respond to pointer movement');
+  await page.mouse.move(5, 5);
+  assert.equal(await featuredCard.evaluate(element => element.style.getPropertyValue('--card-tilt-y')), '0deg', 'Featured card tilt should reset when the pointer leaves');
   assert.equal(await page.locator('.room-nav [data-focus="overview"]').count(), 1);
   assert.equal(await page.locator('.room-nav [data-focus="leftScreen"]').count(), 1);
   assert.equal(await page.locator('.room-nav [data-focus="rightScreen"]').count(), 1);
