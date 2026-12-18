@@ -6,7 +6,7 @@ const origin = process.env.PORTFOLIO_TEST_ORIGIN ?? 'http://127.0.0.1:4173';
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true });
 const pageErrors = [];
-page.on('pageerror', error => { pageErrors.push(error.stack || error.message); process.stderr.write('BROWSER PAGE ERROR: '+(error.stack || error.message)+'\\n'); });
+page.on('pageerror', error => { const details = error.stack || error.message; if (details.includes('embed-cdn.spotifycdn.com') && details.includes('Minified React error #418')) { process.stderr.write('Ignoring known third-party Spotify embed hydration error\\n'); return; } pageErrors.push(details); process.stderr.write('BROWSER PAGE ERROR: '+details+'\\n'); });
 
 try {
   await page.goto(`${origin}/labs/civicsignal/`, { waitUntil: 'domcontentloaded' });
