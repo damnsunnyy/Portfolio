@@ -101,12 +101,12 @@ try {
   assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#17191b', 'Root entry should use graphite browser chrome');
   assert.ok((await page.locator('iframe[title*="interactive 3D portfolio"]').getAttribute('src')).includes('graphite-studio-20261218'), 'Root entry should load the cache-busted graphite studio');
   assert.equal(await page.locator('body').evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(21, 23, 25)');
+  assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://damnsunnyy.github.io/Portfolio/assets/portfolio-preview.svg', 'Social preview metadata should point to the checked-in portfolio artwork');
   await page.goto(`${origin}/buildroom/`, { waitUntil: 'domcontentloaded' });
   await page.locator('#experience').waitFor();
   assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#17191b');
   assert.equal(await page.locator('link[href*="graphite-studio.css"]').evaluate(link => Boolean(link.sheet && link.sheet.cssRules.length > 0)), true, 'Graphite theme stylesheet should load');
   assert.equal(await page.locator('link[href*="portfolio-depth.css"]').evaluate(link => Boolean(link.sheet && link.sheet.cssRules.length > 0)), true, 'Portfolio 2.5D visual layer should load');
-  assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://damnsunnyy.github.io/Portfolio/assets/portfolio-preview.svg', 'Social preview metadata should point to the checked-in portfolio artwork');
   const featuredCard = page.locator('.featured-card').first();
   await featuredCard.scrollIntoViewIfNeeded();
   const cardBounds = await featuredCard.boundingBox();
