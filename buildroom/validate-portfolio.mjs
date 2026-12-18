@@ -72,7 +72,8 @@ for (const contract of [
 ]) assert.ok(index.includes(contract), `Missing portfolio page contract: ${contract}`);
 
 assert.ok(root.includes('buildroom/?v=graphite-studio-20261218'), 'Root page must load the current graphite studio document');
-assert.ok(root.includes('/assets/portfolio-preview.svg'), 'Root social preview must reference the checked-in preview asset');
+assert.ok(root.includes('/assets/portfolio-preview.svg') && !root.includes('neon-studio.svg'), 'Root social preview metadata must use the checked-in preview asset');
+assert.equal((root.match(/portfolio-preview\\.svg/g) || []).length, 2, 'Open Graph and Twitter preview metadata must both reference the checked-in asset');
 assert.ok(preview.includes('<title') && preview.includes('<desc') && preview.includes('viewBox=\"0 0 1200 630\"'), 'Social preview must have accessible metadata and 1200×630 dimensions');
 assert.ok(index.includes('portfolio-depth.css?v=visual-quality-20261218'), 'Studio must load the portfolio depth layer');
 assert.ok(depthCss.includes('prefers-reduced-motion:reduce') && depthCss.includes('rotateY(var(--card-tilt-y'), 'Portfolio depth layer must support motion preferences and 3D card tilt');
