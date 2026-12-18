@@ -122,7 +122,7 @@ Speech recognition, Ollama responses, FastAPI events, and a React/Electron inter
 
 **More projects:** [DocsFlow](https://github.com/damnsunnyy/google-docs-clone) · [Prime Video Clone](https://github.com/damnsunnyy/amazon-prime-video-clone) · [InsightX](https://github.com/Shubham01-shubh/InsightX) · [SiteSentry](https://github.com/damnsunnyy/SiteSentry) · [RunScope](https://github.com/damnsunnyy/RunScope) · [NexaCampus](https://github.com/damnsunnyy/StudentManagementSystem) · [RoadTrip](https://github.com/damnsunnyy/RoadTrip) · [RepoRadar](https://github.com/damnsunnyy/RepoRadar) · [HTML DOM Visualizer](https://github.com/damnsunnyy/HTML-DOM-Visualizer)
 
-Browse the [complete portfolio directory](https://damnsunnyy.github.io/Portfolio/#all-work) for all 27 project entries.
+Browse the [complete portfolio directory](https://damnsunnyy.github.io/Portfolio/buildroom/#all-work) for all 27 project entries.
 
 ## Local-first Studio
 
