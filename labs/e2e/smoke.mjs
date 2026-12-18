@@ -94,6 +94,42 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, 'GridWatch should not create page-level horizontal overflow on mobile');
 
+  // Portfolio studio visual-system and responsive-navigation smoke checks.
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(`${origin}/buildroom/`, { waitUntil: 'domcontentloaded' });
+  await page.locator('#experience').waitFor();
+  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#17191b');
+  assert.equal(await page.locator('link[href*="graphite-studio.css"]').evaluate(link => Boolean(link.sheet && link.sheet.cssRules.length > 0)), true, 'Graphite theme stylesheet should load');
+  assert.equal(await page.locator('.room-nav [data-focus="overview"]').count(), 1);
+  assert.equal(await page.locator('.room-nav [data-focus="leftScreen"]').count(), 1);
+  assert.equal(await page.locator('.room-nav [data-focus="rightScreen"]').count(), 1);
+  assert.equal(await page.locator('.top-actions a[href="resume.html"]').isVisible(), true, 'Résumé action should remain available');
+  await page.waitForFunction(() => window.__studioHasRendered === true || document.querySelector('#fallback')?.hidden === false, null, { timeout: 12000 });
+  const studioRendered = await page.evaluate(() => window.__studioHasRendered === true);
+  if (studioRendered) {
+    await page.locator('body').click({ position: { x: 700, y: 500 } });
+    await page.keyboard.press('3');
+    assert.equal(await page.locator('.room-nav [data-focus="rightScreen"]').getAttribute('class').then(value => value?.includes('active')), true, 'Keyboard shortcut 3 should focus Projects');
+    await page.keyboard.press('r');
+    assert.equal(await page.locator('.room-nav [data-focus="overview"]').getAttribute('class').then(value => value?.includes('active')), true, 'R should restore the overview camera');
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(250);
+  const portfolioMobile = await page.evaluate(() => ({
+    viewport: window.innerWidth,
+    document: document.documentElement.scrollWidth,
+    body: document.body.scrollWidth,
+    dockOverflow: getComputedStyle(document.querySelector('.room-nav')).overflowX,
+    resumeVisible: Boolean(document.querySelector('.top-actions a[href="resume.html"]')?.getClientRects().length),
+    hiddenSocialShortcuts: [...document.querySelectorAll('.room-nav a[href*="github.com"],.room-nav a[href*="linkedin.com"]')].every(link => getComputedStyle(link).display === 'none')
+  }));
+  assert.equal(portfolioMobile.document > portfolioMobile.viewport, false, `Portfolio mobile horizontal overflow: ${JSON.stringify(portfolioMobile)}`);
+  assert.equal(portfolioMobile.body > portfolioMobile.viewport, false, `Portfolio body overflow: ${JSON.stringify(portfolioMobile)}`);
+  assert.equal(portfolioMobile.dockOverflow, 'auto', 'Mobile navigation should use its own horizontally scrollable dock');
+  assert.equal(portfolioMobile.resumeVisible, true, 'Résumé should remain available in the mobile header');
+  assert.equal(portfolioMobile.hiddenSocialShortcuts, true, 'Secondary social links should not crowd the mobile dock');
+
   assert.deepEqual(pageErrors, [], `Browser runtime errors: ${pageErrors.join('; ')}`);
   process.stdout.write('Browser smoke tests passed: CivicSignal case management and bulk operations; GridWatch meter segmentation, unit normalization, interval drilldown, load-shape exploration, scenario planning, exports, charts, and mobile overflow.\n');
 } finally {
