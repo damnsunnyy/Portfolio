@@ -36,6 +36,7 @@
   opacity:0;background:radial-gradient(360px circle at var(--card-pointer-x,50%) var(--card-pointer-y,50%),#e6f5e52a,transparent 68%);
   transition:opacity .25s;
 }
+.featured-card:hover{transform:perspective(1100px) rotateX(var(--card-tilt-x,0deg)) rotateY(var(--card-tilt-y,0deg)) translateY(-4px)}
 .featured-card:hover::before{opacity:1}
 .featured-card .featured-image{transform:translateZ(12px);transform-style:preserve-3d}
 .featured-card .featured-body{transform:translateZ(18px)}
