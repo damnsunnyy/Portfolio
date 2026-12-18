@@ -68,3 +68,28 @@
   .featured-card,.featured-card::before,.proof-strip div::after{transition:none!important}
   .featured-card{transform:none!important;will-change:auto}
 }
+
+/* The studio intro is a real overlay, not just an unused style hook. */
+.scene-title{
+  max-width:min(330px,calc(100vw - 36px));
+  padding:15px 18px 16px;
+  border:1px solid #c2b18c45;
+  border-radius:7px;
+  background:linear-gradient(145deg,#171d1de8,#111617d9);
+  box-shadow:0 18px 50px #0008,inset 0 1px #ffffff12;
+  backdrop-filter:blur(14px);
+  transform:translateZ(30px);
+  transition:opacity .28s ease,transform .28s ease;
+}
+.scene-title>span{font-size:7px!important;line-height:1.7;letter-spacing:.15em!important}
+.scene-title h1{margin:9px 0 8px!important;font-size:clamp(34px,4.4vw,58px)!important;line-height:.91!important;letter-spacing:-.07em!important}
+.scene-title p{max-width:285px!important;margin:0!important;font-size:10px!important;line-height:1.6!important}
+.scene-title.is-dismissed{opacity:0;transform:translate3d(0,-9px,30px);pointer-events:none}
+.interaction-hint{padding:8px 11px;border:1px solid #c2b18c38;border-radius:4px;background:#171d1dd9;backdrop-filter:blur(10px);font-size:7px!important;letter-spacing:.12em!important}
+@media(max-width:780px){
+ .scene-title{top:76px!important;left:14px!important;max-width:min(275px,calc(100vw - 28px));padding:11px 13px 12px}
+ .scene-title h1{font-size:clamp(29px,7.5vw,38px)!important}
+ .scene-title>span{font-size:6px!important;letter-spacing:.1em!important}
+ .scene-title p{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){.scene-title{transition:none!important}}
