@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="t d">
+<title id="t">Shubham Meghani — Interactive Engineering Portfolio</title>
+<desc id="d">A cinematic graphite engineering studio with a three-dimensional workstation, floating project windows, and data visualisations.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101416"/><stop offset=".55" stop-color="#202729"/><stop offset="1" stop-color="#111817"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#3c4948"/><stop offset="1" stop-color="#172120"/></linearGradient>
+ <linearGradient id="mint" x2="1" y2="1"><stop stop-color="#d9f5e5"/><stop offset=".55" stop-color="#82b9a6"/><stop offset="1" stop-color="#3d766b"/></linearGradient>
+ <linearGradient id="brass" x2="1" y2="1"><stop stop-color="#f2dfb6"/><stop offset="1" stop-color="#a88f63"/></linearGradient>
+ <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#c6d9ce" stroke-opacity=".09"/></pattern>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="12"/><feOffset dy="15"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1200" height="630" rx="24" fill="url(#bg)"/><rect width="1200" height="630" rx="24" fill="url(#grid)"/>
+<path d="M0 480 450 220 900 480 1200 305M0 555 450 295 900 555 1200 380" fill="none" stroke="#b6d3c4" stroke-opacity=".12"/>
+<text x="68" y="86" fill="#b5c9bf" font-family="monospace" font-size="13" letter-spacing="4">SOFTWARE / APPLIED ML / PRODUCT ENGINEERING</text>
+<text x="64" y="230" fill="#f2f0e8" font-family="Arial,sans-serif" font-size="70" font-weight="700" letter-spacing="-4">SHUBHAM</text>
+<text x="64" y="306" fill="#f2f0e8" font-family="Arial,sans-serif" font-size="70" font-weight="700" letter-spacing="-4">MEGHANI</text>
+<rect x="70" y="342" width="62" height="3" rx="1.5" fill="url(#brass)"/>
+<text x="70" y="380" fill="#aebbb4" font-family="monospace" font-size="13" letter-spacing="1.6">BUILDING SYSTEMS THAT MAKE SIGNALS USEFUL.</text>
+<text x="70" y="425" fill="#87968f" font-family="monospace" font-size="11" letter-spacing="2">PUNE, INDIA  ·  PORTFOLIO 2026</text>
+<g transform="translate(760 295)" filter="url(#shadow)">
+ <path d="M0-190 220-65 220 150 0 275-220 150-220-65Z" fill="#182321" stroke="#9ab8a8" stroke-opacity=".5"/>
+ <path d="M0-190 0 48-220-65Z" fill="#314c44" stroke="#9ac7b1"/>
+ <path d="M0-190 220-65 0 48Z" fill="#37414b" stroke="#aeb9c0"/>
+ <path d="M-220-65 0 48 0 275-220 150Z" fill="#1d3932" stroke="#83b6a1"/>
+ <path d="M0 48 220-65 220 150 0 275Z" fill="#202b30" stroke="#a3b0a8"/>
+ <path d="M-160-105 0-195 160-105 0-15Z" fill="#0c1418" stroke="#c3d7cb" stroke-opacity=".55"/>
+ <path d="M-124-104-58-142M-124-78-25-135M-124-51-63-86" stroke="#9be0c2" stroke-width="5" stroke-linecap="round"/>
+ <path d="M45-140 120-98 86-79" fill="none" stroke="#c4b18c" stroke-width="4"/>
+ <circle r="32" fill="#0b1718" stroke="url(#mint)" stroke-width="4"/><circle r="10" fill="#c7f0db"/>
+ <ellipse rx="290" ry="100" fill="none" stroke="#b2d1c2" stroke-opacity=".4" transform="rotate(-26)"/>
+</g>
+<g transform="translate(930 110)" filter="url(#shadow)">
+ <path d="M0 24 115-42 230 24 115 90Z" fill="url(#glass)" stroke="#b5c9bd"/>
+ <path d="M0 24 115 90 115 200 0 134Z" fill="#182523" stroke="#8fb7a5"/>
+ <path d="M115 90 230 24 230 134 115 200Z" fill="#242f32" stroke="#aab7b0"/>
+ <path d="M24 35 80 4 112 23 165-8 205 14" fill="none" stroke="#9de0c1" stroke-width="4"/>
+ <circle cx="80" cy="4" r="5" fill="#ead6aa"/><circle cx="165" cy="-8" r="5" fill="#b8c4bd"/>
+ <text x="115" y="130" fill="#d7e5dc" font-family="monospace" font-size="10" text-anchor="middle">LIVE SIGNAL</text>
+</g>
+<g transform="translate(1080 520)"><circle r="36" fill="#141d1d" stroke="url(#brass)"/><text y="6" fill="#e8d6b3" text-anchor="middle" font-family="monospace" font-size="16">SM</text></g>
+</svg>
