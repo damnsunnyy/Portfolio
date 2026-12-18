@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright';
 
 const origin = process.env.PORTFOLIO_TEST_ORIGIN ?? 'http://127.0.0.1:4173';
@@ -106,6 +107,8 @@ try {
   assert.equal(await page.locator('.top-actions a[href="resume.html"]').isVisible(), true, 'Résumé action should remain available');
   await page.waitForFunction(() => window.__studioHasRendered === true || document.querySelector('#fallback')?.hidden === false, null, { timeout: 12000 });
   const studioRendered = await page.evaluate(() => window.__studioHasRendered === true);
+  mkdirSync('artifacts', { recursive: true });
+  await page.screenshot({ path: 'artifacts/portfolio-desktop.png', fullPage: false });
   if (studioRendered) {
     await page.locator('body').click({ position: { x: 700, y: 500 } });
     await page.keyboard.press('3');
@@ -116,6 +119,7 @@ try {
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(250);
+  await page.screenshot({ path: 'artifacts/portfolio-mobile.png', fullPage: false });
   const portfolioMobile = await page.evaluate(() => ({
     viewport: window.innerWidth,
     document: document.documentElement.scrollWidth,
