@@ -80,6 +80,8 @@ assert.ok(!readme.includes('Open the standalone [Apply Desk live app]'), 'README
 assert.equal((root.match(/portfolio-preview\.svg/g) || []).length, 2, 'Open Graph and Twitter preview metadata must both reference the checked-in asset');
 assert.ok(preview.includes('<title') && preview.includes('<desc') && preview.includes('viewBox=\"0 0 1200 630\"'), 'Social preview must have accessible metadata and 1200×630 dimensions');
 assert.ok(index.includes('portfolio-depth.css?v=visual-quality-20261218'), 'Studio must load the portfolio depth layer');
+assert.ok(index.includes('id=\"skip-tour\"'), 'Studio must provide a skip control for the mobile camera tour');
+assert.ok((await readFile(new URL('./room.js', import.meta.url), 'utf8')).includes('MOBILE_TOUR_DURATION = 5600'), 'Mobile camera tour must run for a deliberate 5.6-second reveal');
 assert.ok(depthCss.includes('prefers-reduced-motion:reduce') && depthCss.includes('rotateY(var(--card-tilt-y'), 'Portfolio depth layer must support motion preferences and 3D card tilt');
 assert.ok(root.includes('theme-color\" content=\"#17191b\"'), 'Root page browser chrome must use the graphite theme');
 assert.ok(index.includes('graphite-studio.css?v=graphite-20261218'), 'Studio page must load the graphite visual system');
