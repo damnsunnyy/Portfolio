@@ -41,6 +41,10 @@ let ambienceNodes = [];
 let focusAnimation = 0;
 let originalCameraFov = null;
 let introCameraFov = null;
+let mobileTourActive = false;
+let mobileTourFrame = 0;
+let mobileTourStartedAt = 0;
+const MOBILE_TOUR_DURATION = 5600;
 const interactables = [];
 const focusPoints = {};
 let currentFocusKey = 'overview';
@@ -106,14 +110,13 @@ function setupRenderers() {
   cssRenderer.domElement.style.pointerEvents = 'none';
   cssHost.appendChild(cssRenderer.domElement);
 
-  // Portrait screens need a wider vertical field of view and a pulled-back camera;
-  // the desktop intro zoom is intentionally disabled on mobile to prevent cropping.
+  // Portrait screens use a closer composition; the mobile camera tour reveals the room after loading.
   camera = new THREE.PerspectiveCamera(isMobile ? 70 : 36, 1, 0.1, 100);
   originalCameraFov = camera.fov;
   introCameraFov = isMobile ? originalCameraFov : Math.max(28, originalCameraFov * (2 / 3));
   camera.fov = introCameraFov;
   camera.updateProjectionMatrix();
-  camera.position.set(isMobile ? 0.15 : 2.8, isMobile ? 7.8 : 5.15, isMobile ? 22.5 : 13.5);
+  camera.position.set(isMobile ? 0.15 : 2.8, isMobile ? 7.2 : 5.15, isMobile ? 20.5 : 13.5);
 }
 
 function setupLighting() {
@@ -148,13 +151,13 @@ function addCSSScreen(element, position, scale, rotation = [0, 0, 0]) {
 
 function setupControls() {
   controls = new OrbitControls(camera, renderer.domElement);
-  controls.target.set(compactLayout ? 0.15 : 0, compactLayout ? 2.55 : 2.75, compactLayout ? -1.05 : -0.9);
+  controls.target.set(compactLayout ? 0.15 : 0, compactLayout ? 2.45 : 2.75, compactLayout ? -1.1 : -0.9);
   controls.enableDamping = true;
   controls.dampingFactor = 0.075;
   controls.rotateSpeed = compactLayout ? 0.48 : 0.56;
   controls.zoomSpeed = 0.78;
   controls.minDistance = 2.0;
-  controls.maxDistance = compactLayout ? 25 : 17;
+  controls.maxDistance = compactLayout ? 19 : 17;
   controls.minPolarAngle = 0.35;
   controls.maxPolarAngle = Math.PI * 0.49;
   controls.minAzimuthAngle = -1.22;
@@ -170,7 +173,7 @@ function setupControls() {
 }
 
 function setupEvents() {
-  renderer.domElement.addEventListener('pointerdown', onPointerDown);
+  renderer.domElement.addEventListener('pointerdown', (event) => { if (mobileTourActive) skipMobileTour(); onPointerDown(event); });
   renderer.domElement.addEventListener('pointerup', onPointerUp);
   renderer.domElement.addEventListener('pointercancel', () => { pointerStart = null; });
   renderer.domElement.addEventListener('click', onSceneClick);
@@ -184,6 +187,7 @@ function setupEvents() {
     if (destinations[key]) { event.preventDefault(); focus(destinations[key]); }
   });
   $('#reset-camera').addEventListener('click', resetCamera);
+  $('#skip-tour')?.addEventListener('click', skipMobileTour);
   document.querySelectorAll('[data-focus]').forEach((button) => button.addEventListener('click', () => focus(button.dataset.focus)));
 
 }
@@ -286,6 +290,16 @@ function resetCamera() { focus('overview'); }
 
 function startLensReveal() {
   if (!camera || !controls || originalCameraFov == null) return;
+  if (compactLayout) {
+    if (reducedMotion) {
+      const finalFrame = mobileTourFrames().at(-1);
+      camera.position.copy(finalFrame.position);
+      controls.target.copy(finalFrame.target);
+      camera.lookAt(controls.target);
+      focusPoints.overview = { position: camera.position.clone(), target: controls.target.clone() };
+    } else startMobileTour();
+    return;
+  }
   const controlsWereEnabled = controls.enabled;
   const startFov = camera.fov;
   const startedAt = performance.now();
@@ -310,6 +324,67 @@ function startLensReveal() {
 }
 window.addEventListener('studio:reveal', startLensReveal, { once: true });
 
+function mobileTourFrames() {
+  const v = (x, y, z) => new THREE.Vector3(x, y, z);
+  return [
+    { position: v(0.15, 7.2, 20.5), target: v(0.15, 2.55, -1.1), at: 0 },
+    { position: v(-2.7, 5.9, 16.1), target: v(-0.45, 2.5, -1.3), at: 0.34 },
+    { position: v(2.15, 5.05, 13.2), target: v(0.25, 2.35, -1.2), at: 0.72 },
+    { position: v(0.15, 5.25, 14.0), target: v(0.15, 2.45, -1.1), at: 1 }
+  ];
+}
+
+function startMobileTour() {
+  if (!compactLayout || reducedMotion || mobileTourActive) return;
+  if (focusAnimation) cancelAnimationFrame(focusAnimation);
+  const frames = mobileTourFrames();
+  const finalFrame = frames[frames.length - 1];
+  mobileTourActive = true;
+  mobileTourStartedAt = performance.now();
+  controls.enabled = false;
+  currentFocusKey = 'overview';
+  $('#skip-tour')?.classList.add('is-visible');
+  $('#skip-tour')?.setAttribute('aria-hidden', 'false');
+  $('.scene-title')?.classList.remove('is-dismissed');
+
+  const tick = (now) => {
+    if (!mobileTourActive) return;
+    const progress = Math.min((now - mobileTourStartedAt) / MOBILE_TOUR_DURATION, 1);
+    let segment = frames.findIndex((frame, index) => index < frames.length - 1 && progress >= frame.at && progress <= frames[index + 1].at);
+    if (segment < 0) segment = frames.length - 2;
+    const local = (progress - frames[segment].at) / (frames[segment + 1].at - frames[segment].at);
+    const eased = local * local * (3 - 2 * local);
+    camera.position.lerpVectors(frames[segment].position, frames[segment + 1].position, eased);
+    controls.target.lerpVectors(frames[segment].target, frames[segment + 1].target, eased);
+    camera.lookAt(controls.target);
+    if (progress < 1) mobileTourFrame = requestAnimationFrame(tick);
+    else {
+      camera.position.copy(finalFrame.position);
+      controls.target.copy(finalFrame.target);
+      camera.lookAt(controls.target);
+      finishMobileTour();
+    }
+  };
+  mobileTourFrame = requestAnimationFrame(tick);
+}
+
+function finishMobileTour() {
+  mobileTourActive = false;
+  if (mobileTourFrame) cancelAnimationFrame(mobileTourFrame);
+  mobileTourFrame = 0;
+  controls.enabled = true;
+  focusPoints.overview = { position: camera.position.clone(), target: controls.target.clone() };
+  $('#skip-tour')?.classList.remove('is-visible');
+  $('#skip-tour')?.setAttribute('aria-hidden', 'true');
+  document.querySelectorAll('[data-focus]').forEach((button) => button.classList.toggle('active', button.dataset.focus === 'overview'));
+}
+
+function skipMobileTour() {
+  if (!mobileTourActive) return;
+  finishMobileTour();
+  playTone(520, 0.025);
+}
+
 function resize() {
   if (!renderer || !camera) return;
   const width = webglHost.clientWidth;
@@ -321,9 +396,9 @@ function resize() {
     camera.fov = compactLayout ? 70 : 36;
     originalCameraFov = camera.fov;
     introCameraFov = camera.fov;
-    camera.position.set(compactLayout ? 0.15 : 2.8, compactLayout ? 7.8 : 5.15, compactLayout ? 22.5 : 13.5);
-    controls.target.set(compactLayout ? 0.15 : 0, compactLayout ? 2.55 : 2.75, compactLayout ? -1.05 : -0.9);
-    controls.maxDistance = compactLayout ? 25 : 17;
+    camera.position.set(compactLayout ? 0.15 : 2.8, compactLayout ? 7.2 : 5.15, compactLayout ? 20.5 : 13.5);
+    controls.target.set(compactLayout ? 0.15 : 0, compactLayout ? 2.45 : 2.75, compactLayout ? -1.1 : -0.9);
+    controls.maxDistance = compactLayout ? 19 : 17;
     controls.update();
     focusPoints.overview = { position: camera.position.clone(), target: controls.target.clone() };
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, compactLayout ? 1.75 : 2));

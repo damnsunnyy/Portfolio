@@ -136,6 +136,13 @@ try {
   }
 
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${origin}/buildroom/`, { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => window.__studioHasRendered === true || document.querySelector('#fallback')?.hidden === false, null, { timeout: 12000 });
+  assert.equal(await page.locator('#skip-tour').count(), 1, 'Mobile studio should provide an accessible camera-tour skip control');
+  await page.waitForFunction(() => document.querySelector('#skip-tour')?.classList.contains('is-visible') === true, null, { timeout: 3000 });
+  assert.equal(await page.locator('#skip-tour').isVisible(), true, 'The 5.6-second mobile camera tour should expose its skip control');
+  await page.waitForFunction(() => !document.querySelector('#skip-tour')?.classList.contains('is-visible'), null, { timeout: 7000 });
+  assert.equal(await page.locator('#skip-tour').getAttribute('aria-hidden'), 'true', 'The skip control should leave the accessibility tree after the tour');
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(250);
   await page.screenshot({ path: 'artifacts/portfolio-mobile.png', fullPage: false });
