@@ -33,7 +33,7 @@ This repository contains a portfolio built as an explorable software studio, not
 
 ## Start here
 
-<<table>
+<table>
 <tr>
 <td width="50%" valign="top">
 
