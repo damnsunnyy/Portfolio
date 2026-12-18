@@ -107,6 +107,10 @@ try {
   assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#17191b');
   assert.equal(await page.locator('link[href*="graphite-studio.css"]').evaluate(link => Boolean(link.sheet && link.sheet.cssRules.length > 0)), true, 'Graphite theme stylesheet should load');
   assert.equal(await page.locator('link[href*="portfolio-depth.css"]').evaluate(link => Boolean(link.sheet && link.sheet.cssRules.length > 0)), true, 'Portfolio 2.5D visual layer should load');
+  assert.equal(await page.locator('.scene-title').count(), 1, 'Studio must display its name and engineering focus');
+  assert.equal(await page.locator('.scene-title').isVisible(), true, 'Studio introduction should be visible in overview');
+  assert.match(await page.locator('.scene-title').textContent(), /Shubham[\\s\\S]*Meghani/);
+  assert.equal(await page.locator('.interaction-hint').isVisible(), true, 'Studio should explain the room interaction');
   assert.equal(await page.locator('.room-nav [data-focus="overview"]').count(), 1);
   assert.equal(await page.locator('.room-nav [data-focus="leftScreen"]').count(), 1);
   assert.equal(await page.locator('.room-nav [data-focus="rightScreen"]').count(), 1);
