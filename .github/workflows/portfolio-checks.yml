@@ -57,3 +57,10 @@ jobs:
           node labs/e2e/smoke.mjs
       - name: Validate portfolio data, assets, and page contracts
         run: node buildroom/validate-portfolio.mjs
+      - name: Upload desktop and mobile portfolio previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-visual-review
+          path: artifacts/portfolio-*.png
+          if-no-files-found: ignore
