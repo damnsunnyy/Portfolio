@@ -95,8 +95,12 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false, 'GridWatch should not create page-level horizontal overflow on mobile');
 
-  // Portfolio studio visual-system and responsive-navigation smoke checks.
+  // Portfolio entry shell and studio visual-system / responsive-navigation checks.
   await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(`${origin}/`, { waitUntil: 'domcontentloaded' });
+  assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#17191b', 'Root entry should use graphite browser chrome');
+  assert.ok((await page.locator('iframe[title*="interactive 3D portfolio"]').getAttribute('src')).includes('graphite-studio-20261218'), 'Root entry should load the cache-busted graphite studio');
+  assert.equal(await page.locator('body').evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(21, 23, 25)');
   await page.goto(`${origin}/buildroom/`, { waitUntil: 'domcontentloaded' });
   await page.locator('#experience').waitFor();
   assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#17191b');
