@@ -107,13 +107,6 @@ try {
   assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#17191b');
   assert.equal(await page.locator('link[href*="graphite-studio.css"]').evaluate(link => Boolean(link.sheet && link.sheet.cssRules.length > 0)), true, 'Graphite theme stylesheet should load');
   assert.equal(await page.locator('link[href*="portfolio-depth.css"]').evaluate(link => Boolean(link.sheet && link.sheet.cssRules.length > 0)), true, 'Portfolio 2.5D visual layer should load');
-  const featuredCard = page.locator('.featured-card').first();
-  await featuredCard.scrollIntoViewIfNeeded();
-  const cardBounds = await featuredCard.boundingBox();
-  await page.mouse.move(cardBounds.x + cardBounds.width * 0.9, cardBounds.y + cardBounds.height * 0.2);
-  assert.notEqual(await featuredCard.evaluate(element => element.style.getPropertyValue('--card-tilt-y')), '', 'Desktop featured cards should respond to pointer movement');
-  await page.mouse.move(5, 5);
-  assert.equal(await featuredCard.evaluate(element => element.style.getPropertyValue('--card-tilt-y')), '0deg', 'Featured card tilt should reset when the pointer leaves');
   assert.equal(await page.locator('.room-nav [data-focus="overview"]').count(), 1);
   assert.equal(await page.locator('.room-nav [data-focus="leftScreen"]').count(), 1);
   assert.equal(await page.locator('.room-nav [data-focus="rightScreen"]').count(), 1);
@@ -122,6 +115,14 @@ try {
   const studioRendered = await page.evaluate(() => window.__studioHasRendered === true);
   mkdirSync('artifacts', { recursive: true });
   await page.screenshot({ path: 'artifacts/portfolio-desktop.png', fullPage: false });
+  const featuredCard = page.locator('.featured-card').first();
+  await featuredCard.scrollIntoViewIfNeeded();
+  const cardBounds = await featuredCard.boundingBox();
+  await page.mouse.move(cardBounds.x + cardBounds.width * 0.9, cardBounds.y + cardBounds.height * 0.2);
+  assert.notEqual(await featuredCard.evaluate(element => element.style.getPropertyValue('--card-tilt-y')), '', 'Desktop featured cards should respond to pointer movement');
+  await page.mouse.move(5, 5);
+  assert.equal(await featuredCard.evaluate(element => element.style.getPropertyValue('--card-tilt-y')), '0deg', 'Featured card tilt should reset when the pointer leaves');
+  await page.evaluate(() => window.scrollTo(0, 0));
   if (studioRendered) {
     await page.locator('body').click({ position: { x: 700, y: 500 } });
     await page.keyboard.press('3');
@@ -131,6 +132,7 @@ try {
   }
 
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(250);
   await page.screenshot({ path: 'artifacts/portfolio-mobile.png', fullPage: false });
   const portfolioMobile = await page.evaluate(() => ({
