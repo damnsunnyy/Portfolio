@@ -77,7 +77,7 @@ assert.ok(root.includes('/assets/portfolio-preview.svg') && !root.includes('neon
 assert.ok(readme.includes('assets/portfolio-preview.svg') && readme.includes('runtime%20checks'), 'Repository README must display the custom preview and dynamic workflow badges');
 assert.ok(readme.includes('Apply Desk') && readme.includes('public demo is currently under maintenance'), 'README must not promote the Apply Desk demo while it is under maintenance');
 assert.ok(!readme.includes('Open the standalone [Apply Desk live app]'), 'README must not claim Apply Desk has a working public demo');
-assert.equal((root.match(/portfolio-preview\\.svg/g) || []).length, 2, 'Open Graph and Twitter preview metadata must both reference the checked-in asset');
+assert.equal((root.match(/portfolio-preview\.svg/g) || []).length, 2, 'Open Graph and Twitter preview metadata must both reference the checked-in asset');
 assert.ok(preview.includes('<title') && preview.includes('<desc') && preview.includes('viewBox=\"0 0 1200 630\"'), 'Social preview must have accessible metadata and 1200×630 dimensions');
 assert.ok(index.includes('portfolio-depth.css?v=visual-quality-20261218'), 'Studio must load the portfolio depth layer');
 assert.ok(depthCss.includes('prefers-reduced-motion:reduce') && depthCss.includes('rotateY(var(--card-tilt-y'), 'Portfolio depth layer must support motion preferences and 3D card tilt');
