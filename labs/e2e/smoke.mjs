@@ -111,7 +111,8 @@ try {
   assert.equal(await page.locator('link[href*="portfolio-depth.css"]').evaluate(link => Boolean(link.sheet && link.sheet.cssRules.length > 0)), true, 'Portfolio 2.5D visual layer should load');
   assert.equal(await page.locator('.scene-title').count(), 1, 'Studio must retain one introduction overlay');
   assert.equal(await page.locator('.scene-title').isVisible(), true, 'Studio introduction should be visible in overview');
-  assert.match(await page.locator('.scene-title').textContent(), /Offline AI\\.[\\s\\S]*Local-first tools\\.[\\s\\S]*Sana[\\s\\S]*ApplyDesk/);
+  const heroCopy = await page.locator('.scene-title').textContent();
+  for (const phrase of ['Offline AI.', 'Local-first tools.', 'Sana', 'ApplyDesk']) assert.ok(heroCopy.includes(phrase), `First screen must include ${phrase}`);
   assert.equal(await page.locator('.scene-title .scene-work-link').getAttribute('href'), '#selected-work', 'The first-screen action should lead to selected work');
   assert.equal(await page.locator('.scene-title .scene-work-link').evaluate(element => element.getBoundingClientRect().height >= 44), true, 'The main action must meet the 44px touch target');
   assert.equal(await page.locator('.scene-title').evaluate(element => getComputedStyle(element).backdropFilter), 'none', 'The first-screen panel must be solid, not frosted glass');
