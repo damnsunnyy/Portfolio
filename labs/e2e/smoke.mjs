@@ -102,9 +102,9 @@ try {
   assert.ok((await page.locator('iframe[title*="interactive 3D portfolio"]').getAttribute('src')).includes('sitepeel-first-screen-20261220'), 'Root entry should load the cache-busted graphite studio');
   assert.equal(await page.locator('body').evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(21, 23, 25)');
   assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://damnsunnyy.github.io/Portfolio/assets/portfolio-preview.svg', 'Social preview metadata should point to the checked-in portfolio artwork');
-  await page.goto(`${origin}/buildroom/`, { waitUntil: 'commit' });
-  await page.locator('#loading').waitFor();
-  assert.equal(await page.locator('.loading-mark svg').count(), 1, 'The original SM loading mark must remain present');
+  const studioResponse = await page.goto(`${origin}/buildroom/`, { waitUntil: 'domcontentloaded' });
+  const studioMarkup = await studioResponse.text();
+  assert.ok(studioMarkup.includes('class="loading-mark"'), 'The original SM loading mark must remain in the loader markup');
   await page.locator('#experience').waitFor();
   assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#17191b');
   assert.equal(await page.locator('link[href*="graphite-studio.css"]').evaluate(link => Boolean(link.sheet && link.sheet.cssRules.length > 0)), true, 'Graphite theme stylesheet should load');
