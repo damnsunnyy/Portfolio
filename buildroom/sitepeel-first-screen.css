@@ -73,7 +73,7 @@
 .scene-projects p {
   margin: 0;
   color: var(--site-muted);
-  font: 400 13px/1.5 "Fira Sans", sans-serif;
+  font: 500 13px/1.5 "Fira Sans", sans-serif;
   letter-spacing: 0;
 }
 .scene-work-link {
@@ -191,7 +191,7 @@
   .scene-projects { grid-template-columns: 1fr; gap: 10px; margin-bottom: 14px; }
   .scene-projects article { padding-top: 8px; }
   .scene-projects h2 { font-size: 15px; }
-  .scene-projects p { font-size: 11px; line-height: 1.4; }
+  .scene-projects p { font-size: 11px; font-weight: 500; line-height: 1.4; }
   .scene-work-link { min-height: 44px; }
   .scene-title .scene-related { margin-top: 9px !important; font-size: 11px !important; }
   .interaction-hint { max-width: calc(100vw - 28px); font-size: 11px !important; }
