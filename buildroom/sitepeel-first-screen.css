@@ -41,7 +41,7 @@
   max-width: 520px;
   margin: 0 0 15px !important;
   color: var(--site-ink) !important;
-  font: 600 clamp(48px, 5.7vw, 76px)/.98 "Fira Sans Condensed", sans-serif !important;
+  font: 600 clamp(48px, 4.7vw, 66px)/.98 "Fira Sans Condensed", sans-serif !important;
   letter-spacing: -.005em !important;
   text-wrap: balance;
 }
@@ -73,7 +73,7 @@
 .scene-projects p {
   margin: 0;
   color: var(--site-muted);
-  font: 400 12px/1.5 "Fira Sans", sans-serif;
+  font: 400 13px/1.5 "Fira Sans", sans-serif;
   letter-spacing: 0;
 }
 .scene-work-link {
@@ -172,6 +172,7 @@
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
+.object-label:empty { display: none !important; }
 .object-prompt:before { background: var(--site-accent) !important; box-shadow: none !important; }
 .object-prompt:after { background: var(--site-surface) !important; border-color: var(--site-line) !important; }
 @media (hover: hover) and (pointer: fine) {
