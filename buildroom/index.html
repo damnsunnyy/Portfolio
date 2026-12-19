@@ -15,6 +15,10 @@
   <link rel="stylesheet" href="portfolio-sections.css?v=editorial-20261217">
   <link rel="stylesheet" href="graphite-studio.css?v=graphite-20261218">
   <link rel="stylesheet" href="portfolio-depth.css?v=visual-quality-20261218">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Fira+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sitepeel-first-screen.css?v=20261220-1">
   <style>
     .fallback[hidden]{display:none}
     .skip-intro{position:absolute;z-index:3;top:18px;right:18px;padding:9px 12px;border:1px solid #b8d7c866;border-radius:4px;background:#111b18;color:#e7f3e9;font:8px var(--mono);letter-spacing:.12em;cursor:pointer}.skip-intro:hover{border-color:#c7eea1;color:#c7eea1}.skip-intro:focus-visible{outline:2px solid #c7eea1;outline-offset:3px}
@@ -173,12 +177,24 @@
       
       <div class="top-actions"><a href="resume.html" target="_blank" rel="noopener noreferrer" aria-label="Open Shubham Meghani Resume">Resume</a></div>
     </header>
-  <div class="scene-title" aria-label="Portfolio introduction">
-    <span>SOFTWARE / APPLIED ML / PRODUCT ENGINEERING</span>
-    <h1>Shubham<br><em>Meghani</em></h1>
-    <p>Building systems that make signals useful.</p>
-  </div>
-  <div class="interaction-hint"><span class="hint-dot" aria-hidden="true"></span>DRAG TO EXPLORE <b>·</b> CLICK OBJECTS TO OPEN</div>
+  <section class="scene-title" aria-label="Portfolio introduction" aria-labelledby="scene-heading">
+    <p class="scene-kicker">Shubham Meghani <span>Pune, India</span></p>
+    <h1 id="scene-heading">Offline AI.<br>Local-first tools.</h1>
+    <p class="scene-summary">I build software that keeps useful work close to the machine, without making a cloud account the centre of the experience.</p>
+    <div class="scene-projects" aria-label="Featured engineering work">
+      <article>
+        <h2>Sana</h2>
+        <p>Offline voice assistant built with Ollama, FastAPI and Whisper.</p>
+      </article>
+      <article>
+        <h2>ApplyDesk</h2>
+        <p>No-sign-in localhost workflow for paid remote-internship discovery, with chat, logs and metrics in one index.html. Built with n8n, Docker and local Ollama.</p>
+      </article>
+    </div>
+    <a class="scene-work-link" href="#selected-work">Explore selected work <span aria-hidden="true">↘</span></a>
+    <p class="scene-related">Related project: <a href="https://github.com/damnsunnyy/Echo" target="_blank" rel="noopener noreferrer">Echo on GitHub</a></p>
+  </section>
+  <div class="interaction-hint"><span class="hint-dot" aria-hidden="true"></span>Drag to look around. Select objects to explore.</div>
   <nav class="room-nav" aria-label="Portfolio shortcuts">
       <button type="button" data-focus="overview" aria-label="Studio"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><b>STUDIO</b></button>
       <button type="button" data-focus="leftScreen" aria-label="About"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c.6-3.6 3-5.4 7-5.4s6.4 1.8 7 5.4"/></svg></span><b>ABOUT</b></button>
