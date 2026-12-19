@@ -107,9 +107,14 @@ try {
   assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#17191b');
   assert.equal(await page.locator('link[href*="graphite-studio.css"]').evaluate(link => Boolean(link.sheet && link.sheet.cssRules.length > 0)), true, 'Graphite theme stylesheet should load');
   assert.equal(await page.locator('link[href*="portfolio-depth.css"]').evaluate(link => Boolean(link.sheet && link.sheet.cssRules.length > 0)), true, 'Portfolio 2.5D visual layer should load');
-  assert.equal(await page.locator('.scene-title').count(), 1, 'Studio must display its name and engineering focus');
+  assert.equal(await page.locator('.loading-mark svg').count(), 1, 'The original SM loading mark must remain present');
+  assert.equal(await page.locator('.scene-title').count(), 1, 'Studio must retain one introduction overlay');
   assert.equal(await page.locator('.scene-title').isVisible(), true, 'Studio introduction should be visible in overview');
-  assert.match(await page.locator('.scene-title').textContent(), /Shubham[\\s\\S]*Meghani/);
+  assert.match(await page.locator('.scene-title').textContent(), /Offline AI\\.[\\s\\S]*Local-first tools\\.[\\s\\S]*Sana[\\s\\S]*ApplyDesk/);
+  assert.equal(await page.locator('.scene-title .scene-work-link').getAttribute('href'), '#selected-work', 'The first-screen action should lead to selected work');
+  assert.equal(await page.locator('.scene-title .scene-work-link').evaluate(element => element.getBoundingClientRect().height >= 44), true, 'The main action must meet the 44px touch target');
+  assert.equal(await page.locator('.scene-title').evaluate(element => getComputedStyle(element).backdropFilter), 'none', 'The first-screen panel must be solid, not frosted glass');
+  assert.equal(await page.locator('.scene-title h1').evaluate(element => getComputedStyle(element).fontFamily.includes('Fira Sans Condensed')), true, 'The headline must use Fira Sans Condensed');
   assert.equal(await page.locator('.interaction-hint').isVisible(), true, 'Studio should explain the room interaction');
   assert.equal(await page.locator('.room-nav [data-focus="overview"]').count(), 1);
   assert.equal(await page.locator('.room-nav [data-focus="leftScreen"]').count(), 1);
