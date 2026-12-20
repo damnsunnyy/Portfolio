@@ -32,6 +32,10 @@ function makePortfolioScreen(type) {
   root.tabIndex = 0;
   root.setAttribute('role', 'group');
   root.addEventListener('pointerdown', (event) => event.stopPropagation());
+  root.addEventListener('click', (event) => {
+    if (event.target.closest('button,a,input,select,textarea,[contenteditable="true"]')) return;
+    window.dispatchEvent(new CustomEvent('studio:focus', { detail: { key: type === 'about' ? 'leftScreen' : 'rightScreen' } }));
+  });
   root.addEventListener('wheel', (event) => event.stopPropagation());
   root.addEventListener('touchstart', (event) => event.stopPropagation(), { passive: true });
   root.innerHTML = `<div class="screen-top"><span>${type === 'about' ? 'SHUBHAM / PROFILE' : 'WORKSPACE / PROJECT INDEX'}</span><span>● STUDIO SESSION</span></div><div class="screen-content"></div>`;
