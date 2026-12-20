@@ -94,7 +94,7 @@
 .project-search input { width:100%; min-width:0; border:0; outline:0; background:transparent; color:var(--site-ink); font:400 15px "Fira Sans",sans-serif; }
 .project-search input::placeholder { color:var(--site-muted); }
 .project-search:focus-within { border-color:var(--site-ink); box-shadow:0 0 0 2px #ec6a2a55; }
-.project-filters { display:flex; flex-wrap:wrap; gap:7px; }
+.project-filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(108px,max-content)); gap:7px; }
 .project-filters button {
   min-height:38px; padding:0 12px; border:1px solid var(--site-line); border-radius:2px;
   background:var(--site-surface); color:var(--site-ink); font:500 13px "Fira Sans",sans-serif;
