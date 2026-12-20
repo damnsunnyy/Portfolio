@@ -55,6 +55,7 @@ for (const image of [
   '../assets/project-captures/runscope-live.jpg',
   '../assets/Shubham-Meghani-Resume-2026.pdf',
   './portfolio-depth.css',
+  './sitepeel-rest.css',
   '../assets/portfolio-preview.svg',
 ]) {
   await access(new URL(image, import.meta.url));
@@ -84,4 +85,11 @@ assert.ok(depthCss.includes('prefers-reduced-motion:reduce') && depthCss.include
 assert.ok(root.includes('theme-color\" content=\"#17191b\"'), 'Root page browser chrome must use the graphite theme');
 assert.ok(index.includes('graphite-studio.css?v=graphite-20261218'), 'Studio page must load the graphite visual system');
 assert.ok(index.includes('theme-color\" content=\"#17191b\"'), 'Studio page browser chrome must use the graphite theme');
+assert.ok(index.includes('Software built close to the problem.'), 'The redesigned editorial introduction must be present');
+assert.ok(index.includes('Paid remote fresher or junior roles'), 'The owner-approved role preferences must be visible');
+assert.ok(index.includes('<h3>Sana</h3>') && index.includes('<h3>ApplyDesk</h3>'), 'The two owner-confirmed lead projects must be featured');
+assert.ok(index.includes('82.26% top-1 accuracy and 81.22% macro F1'), 'Dog Breed Recognition metrics must remain exact');
+assert.ok(index.includes('[OWNER: confirm outcomes and personal contribution for the remaining case studies.]'), 'Unconfirmed case-study outcomes must remain explicitly marked');
+assert.ok(index.includes('sitepeel-rest.css?v=20261220-1'), 'The full-page Sitepeel design layer must load');
+assert.ok(!index.includes('class="proof-strip"'), 'The unsourced headline metric strip must be removed');
 console.log(`Portfolio validation passed: ${projects.length} projects, ${localFirst.length} Local-first apps, featured media, résumé, and page contracts.`);
