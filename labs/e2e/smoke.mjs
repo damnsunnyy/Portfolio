@@ -140,7 +140,6 @@ try {
   const studioRendered = await page.evaluate(() => window.__studioHasRendered === true);
   mkdirSync('artifacts', { recursive: true });
   await page.screenshot({ path: 'artifacts/portfolio-desktop.png', fullPage: false });
-  await page.screenshot({ path: 'artifacts/portfolio-full-desktop.png', fullPage: true });
   const featuredCard = page.locator('.featured-card').first();
   await featuredCard.scrollIntoViewIfNeeded();
   const cardBounds = await featuredCard.boundingBox();
@@ -161,7 +160,6 @@ try {
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(250);
   await page.screenshot({ path: 'artifacts/portfolio-mobile.png', fullPage: false });
-  await page.screenshot({ path: 'artifacts/portfolio-full-mobile.png', fullPage: true });
   const portfolioMobile = await page.evaluate(() => ({
     viewport: window.innerWidth,
     document: document.documentElement.scrollWidth,
