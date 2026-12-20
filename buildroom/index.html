@@ -16,6 +16,10 @@
   <link rel="stylesheet" href="graphite-studio.css?v=graphite-20261218">
   <link rel="stylesheet" href="portfolio-depth.css?v=visual-quality-20261218">
   <style>
+    /* The 3D studio is the portfolio homepage; do not show a second editorial landing page below it. */
+    html, body { width:100%; height:100%; overflow:hidden; }
+    .experience { height:100svh !important; min-height:100svh !important; max-height:none !important; }
+    .portfolio-content { display:none !important; }
     .fallback[hidden]{display:none}
     .skip-intro{position:absolute;z-index:3;top:18px;right:18px;padding:9px 12px;border:1px solid #b8d7c866;border-radius:4px;background:#111b18;color:#e7f3e9;font:8px var(--mono);letter-spacing:.12em;cursor:pointer}.skip-intro:hover{border-color:#c7eea1;color:#c7eea1}.skip-intro:focus-visible{outline:2px solid #c7eea1;outline-offset:3px}
     .loading{z-index:9999;background:#050505;isolation:isolate;overflow:hidden}
