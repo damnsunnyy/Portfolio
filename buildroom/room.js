@@ -183,6 +183,10 @@ function setupEvents() {
     const destinations = { '1': 'overview', '2': 'leftScreen', '3': 'rightScreen', '4': 'arcade', '5': 'spotify' };
     if (destinations[key]) { event.preventDefault(); focus(destinations[key]); }
   });
+  addEventListener('studio:focus', (event) => {
+    const key = event.detail?.key;
+    if (key === 'leftScreen' || key === 'rightScreen') focus(key);
+  });
   $('#reset-camera').addEventListener('click', resetCamera);
   document.querySelectorAll('[data-focus]').forEach((button) => button.addEventListener('click', () => focus(button.dataset.focus)));
 
