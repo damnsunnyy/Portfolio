@@ -166,3 +166,43 @@
   .button,.sitepeel-featured .featured-card,.sitepeel-featured .featured-image img,.project-filters button { transition:none!important; }
   .button:active { transform:none; }
 }
+
+/* Explicit contrast guard: neutralise the older graphite component tokens below the room. */
+#portfolio-content, #portfolio-content .portfolio-intro, #portfolio-content .selected-work,
+#portfolio-content .all-work, #portfolio-content .engineering-approach,
+#portfolio-content .background-section, #portfolio-content .contact-section {
+  color:#0f1c2a!important;
+}
+#portfolio-content .portfolio-intro h2,
+#portfolio-content .section-heading h2,
+#portfolio-content .contact-panel h2,
+#portfolio-content .approach-grid h3,
+#portfolio-content .background-card h3 { color:#0f1c2a!important; }
+#portfolio-content .intro-copy p,
+#portfolio-content .section-heading>p,
+#portfolio-content .featured-body p,
+#portfolio-content .project-card p,
+#portfolio-content .approach-grid p,
+#portfolio-content .background-card p,
+#portfolio-content .background-card>span,
+#portfolio-content .contact-panel p { color:#4c5967!important; }
+#portfolio-content .availability-row { background:#ec6a2a!important; color:#0f1c2a!important; }
+#portfolio-content .availability-row h3,
+#portfolio-content .availability-row p { color:#0f1c2a!important; }
+#portfolio-content .button-primary { background:#ec6a2a!important; border-color:#ec6a2a!important; color:#0f1c2a!important; }
+#portfolio-content .button-quiet { background:#fff!important; color:#0f1c2a!important; }
+#portfolio-content .sitepeel-featured .featured-card {
+  background:#fff!important; color:#0f1c2a!important; border-color:#c2ccd6!important;
+}
+#portfolio-content .sitepeel-featured .featured-body h3 { color:#0f1c2a!important; }
+#portfolio-content .sitepeel-featured .card-meta,
+#portfolio-content .sitepeel-featured .card-meta span+span { color:#4c5967!important; }
+#portfolio-content .project-card { background:transparent!important; color:#0f1c2a!important; }
+#portfolio-content .project-card h3 { color:#0f1c2a!important; }
+#portfolio-content .project-card-top,
+#portfolio-content .project-card-top span:last-child { color:#4c5967!important; }
+#portfolio-content .approach-grid article,
+#portfolio-content .background-card { background:transparent!important; }
+#portfolio-content .contact-panel { background:transparent!important; }
+#portfolio-content .portfolio-footer,
+#portfolio-content .portfolio-footer a { color:#4c5967!important; }
