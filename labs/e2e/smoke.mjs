@@ -113,6 +113,20 @@ try {
   assert.equal(await page.locator('.scene-title').isVisible(), true, 'Studio introduction should be visible in overview');
   const heroCopy = await page.locator('.scene-title').textContent();
   for (const phrase of ['Offline AI.', 'Local-first tools.', 'Sana', 'ApplyDesk']) assert.ok(heroCopy.includes(phrase), `First screen must include ${phrase}`);
+  const featuredCopy = await page.locator('#selected-work').textContent();
+  for (const phrase of ['Sana', 'ApplyDesk', 'Dog Breed Recognition', '82.26% top-1 accuracy', '81.22% macro F1', '[OWNER: confirm outcomes']) assert.ok(featuredCopy.includes(phrase), `Selected work must retain ${phrase}`);
+  assert.equal(await page.locator('#selected-work .featured-card').count(), 8, 'Selected work should show the eight authored case studies');
+  assert.equal(await page.locator('#selected-work .featured-card-sana').count(), 1, 'Sana must be the lead case study');
+  assert.equal(await page.locator('#selected-work .featured-card-applydesk').count(), 1, 'ApplyDesk must be the second owner-confirmed case study');
+  assert.equal(await page.locator('.proof-strip').count(), 0, 'The old row of unsupported headline metrics must be removed');
+  assert.equal(await page.locator('.portfolio-intro .availability-row').count(), 1, 'The next-role criteria must be explicit');
+  assert.equal(await page.locator('#all-work').isVisible(), true, 'The searchable project index must remain');
+  assert.equal(await page.locator('#approach').isVisible(), true, 'The engineering approach section must remain');
+  assert.equal(await page.locator('#background').isVisible(), true, 'Education and experience must remain');
+  assert.equal(await page.locator('#contact').isVisible(), true, 'Contact links must remain');
+  const brokenAnchors = await page.locator('.portfolio-content a').evaluateAll(links => links.filter(link => !link.getAttribute('href') || link.getAttribute('href') === '#').map(link => link.outerHTML));
+  assert.deepEqual(brokenAnchors, [], 'Every portfolio link must have a destination');
+  assert.equal(await page.locator('.portfolio-content').evaluate(element => getComputedStyle(element).backdropFilter), 'none', 'Portfolio content must not use frosted glass');
   assert.equal(await page.locator('.scene-title .scene-work-link').getAttribute('href'), '#selected-work', 'The first-screen action should lead to selected work');
   assert.equal(await page.locator('.scene-title .scene-work-link').evaluate(element => element.getBoundingClientRect().height >= 44), true, 'The main action must meet the 44px touch target');
   assert.equal(await page.locator('.scene-title').evaluate(element => getComputedStyle(element).backdropFilter), 'none', 'The first-screen panel must be solid, not frosted glass');
@@ -126,6 +140,7 @@ try {
   const studioRendered = await page.evaluate(() => window.__studioHasRendered === true);
   mkdirSync('artifacts', { recursive: true });
   await page.screenshot({ path: 'artifacts/portfolio-desktop.png', fullPage: false });
+  await page.screenshot({ path: 'artifacts/portfolio-full-desktop.png', fullPage: true });
   const featuredCard = page.locator('.featured-card').first();
   await featuredCard.scrollIntoViewIfNeeded();
   const cardBounds = await featuredCard.boundingBox();
@@ -146,6 +161,7 @@ try {
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(250);
   await page.screenshot({ path: 'artifacts/portfolio-mobile.png', fullPage: false });
+  await page.screenshot({ path: 'artifacts/portfolio-full-mobile.png', fullPage: true });
   const portfolioMobile = await page.evaluate(() => ({
     viewport: window.innerWidth,
     document: document.documentElement.scrollWidth,
