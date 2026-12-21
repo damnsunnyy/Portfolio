@@ -25,7 +25,7 @@ assert.equal(localFirst.length, 7, `Expected seven Local-first apps, found ${loc
 
 const applyDesk = projects.find((project) => project.name === 'Apply Desk');
 assert.ok(applyDesk, 'Apply Desk must remain in the project directory');
-assert.equal(applyDesk.live, '', 'Do not publish an ApplyDesk live link while its demo is under maintenance');
+assert.equal(applyDesk.live, 'https://damnsunnyy.github.io/ApplyDesk/', 'ApplyDesk must link to its repaired public demo');
 
 for (const required of [
   '../labs/civicsignal/index.html',
@@ -72,7 +72,7 @@ for (const contract of [
   'Skip to projects and contact',
 ]) assert.ok(index.includes(contract), `Missing portfolio page contract: ${contract}`);
 
-assert.ok(root.includes('buildroom/?v=graphite-studio-20261218'), 'Root page must load the current graphite studio document');
+assert.ok(root.includes('buildroom/?v=room-only-20261220'), 'Root page must load the current graphite studio document');
 assert.ok(root.includes('/assets/portfolio-preview.svg') && !root.includes('neon-studio.svg'), 'Root social preview metadata must use the checked-in preview asset');
 assert.ok(readme.includes('assets/portfolio-preview.svg') && readme.includes('runtime%20checks'), 'Repository README must display the custom preview and dynamic workflow badges');
 assert.ok(readme.includes('Apply Desk') && readme.includes('public demo is currently under maintenance'), 'README must not promote the Apply Desk demo while it is under maintenance');

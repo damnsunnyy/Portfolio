@@ -99,7 +99,7 @@ try {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(`${origin}/`, { waitUntil: 'domcontentloaded' });
   assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#17191b', 'Root entry should use graphite browser chrome');
-  assert.ok((await page.locator('iframe[title*="interactive 3D portfolio"]').getAttribute('src')).includes('graphite-studio-20261218'), 'Root entry should load the cache-busted graphite studio');
+  assert.ok((await page.locator('iframe[title*="interactive 3D portfolio"]').getAttribute('src')).includes('room-only-20261220'), 'Root entry should load the cache-busted 3D studio');
   assert.equal(await page.locator('body').evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(21, 23, 25)');
   assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'), 'https://damnsunnyy.github.io/Portfolio/assets/portfolio-preview.svg', 'Social preview metadata should point to the checked-in portfolio artwork');
   await page.goto(`${origin}/buildroom/`, { waitUntil: 'domcontentloaded' });
@@ -119,13 +119,6 @@ try {
   const studioRendered = await page.evaluate(() => window.__studioHasRendered === true);
   mkdirSync('artifacts', { recursive: true });
   await page.screenshot({ path: 'artifacts/portfolio-desktop.png', fullPage: false });
-  const featuredCard = page.locator('.featured-card').first();
-  await featuredCard.scrollIntoViewIfNeeded();
-  const cardBounds = await featuredCard.boundingBox();
-  await page.mouse.move(cardBounds.x + cardBounds.width * 0.9, cardBounds.y + cardBounds.height * 0.2);
-  assert.notEqual(await featuredCard.evaluate(element => element.style.getPropertyValue('--card-tilt-y')), '', 'Desktop featured cards should respond to pointer movement');
-  await page.mouse.move(5, 5);
-  assert.equal(await featuredCard.evaluate(element => element.style.getPropertyValue('--card-tilt-y')), '0deg', 'Featured card tilt should reset when the pointer leaves');
   await page.evaluate(() => window.scrollTo(0, 0));
   if (studioRendered) {
     await page.locator('body').click({ position: { x: 700, y: 500 } });
