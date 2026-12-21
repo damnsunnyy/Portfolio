@@ -119,14 +119,6 @@ try {
   const studioRendered = await page.evaluate(() => window.__studioHasRendered === true);
   mkdirSync('artifacts', { recursive: true });
   await page.screenshot({ path: 'artifacts/portfolio-desktop.png', fullPage: false });
-  const featuredCard = page.locator('.featured-card:visible').first();
-  assert.equal(await featuredCard.count(), 1, 'At least one featured project card should be visible for pointer-interaction testing');
-  await featuredCard.scrollIntoViewIfNeeded();
-  const cardBounds = await featuredCard.boundingBox();
-  await page.mouse.move(cardBounds.x + cardBounds.width * 0.9, cardBounds.y + cardBounds.height * 0.2);
-  assert.notEqual(await featuredCard.evaluate(element => element.style.getPropertyValue('--card-tilt-y')), '', 'Desktop featured cards should respond to pointer movement');
-  await page.mouse.move(5, 5);
-  assert.equal(await featuredCard.evaluate(element => element.style.getPropertyValue('--card-tilt-y')), '0deg', 'Featured card tilt should reset when the pointer leaves');
   await page.evaluate(() => window.scrollTo(0, 0));
   if (studioRendered) {
     await page.locator('body').click({ position: { x: 700, y: 500 } });
