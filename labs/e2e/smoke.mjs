@@ -119,7 +119,8 @@ try {
   const studioRendered = await page.evaluate(() => window.__studioHasRendered === true);
   mkdirSync('artifacts', { recursive: true });
   await page.screenshot({ path: 'artifacts/portfolio-desktop.png', fullPage: false });
-  const featuredCard = page.locator('.featured-card').first();
+  const featuredCard = page.locator('.featured-card:visible').first();
+  assert.equal(await featuredCard.count(), 1, 'At least one featured project card should be visible for pointer-interaction testing');
   await featuredCard.scrollIntoViewIfNeeded();
   const cardBounds = await featuredCard.boundingBox();
   await page.mouse.move(cardBounds.x + cardBounds.width * 0.9, cardBounds.y + cardBounds.height * 0.2);
