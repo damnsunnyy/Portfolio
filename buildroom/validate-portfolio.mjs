@@ -25,7 +25,7 @@ assert.equal(localFirst.length, 7, `Expected seven Local-first apps, found ${loc
 
 const applyDesk = projects.find((project) => project.name === 'Apply Desk');
 assert.ok(applyDesk, 'Apply Desk must remain in the project directory');
-assert.equal(applyDesk.live, '', 'Do not publish an ApplyDesk live link while its demo is under maintenance');
+assert.equal(applyDesk.live, 'https://damnsunnyy.github.io/ApplyDesk/', 'ApplyDesk must link to its repaired public demo');
 
 for (const required of [
   '../labs/civicsignal/index.html',
